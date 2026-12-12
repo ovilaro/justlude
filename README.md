@@ -34,18 +34,34 @@ code change).
 
 ## Screenshots
 
-iPhone, iOS 26 — the shelf, search, game and book detail (light and dark) and Settings.
+iPhone, iOS 26 — shelf, search, filters and sort, game and book detail, Settings; the dark theme
+comes last.
 
 <p align="center">
   <img src="docs/screenshots/shelf-light.jpg" width="240" alt="The Not Started shelf: a masonry grid of game and book covers">
+  <img src="docs/screenshots/shelf-scrolled.jpg" width="240" alt="The same shelf scrolled, with several games and books">
   <img src="docs/screenshots/search-results.jpg" width="240" alt="Search results for a game, with a scope control and an add button per result">
+</p>
+<p align="center">
+  <img src="docs/screenshots/filter-sheet.jpg" width="240" alt="The filter sheet with Games and Books toggles">
+  <img src="docs/screenshots/sort-menu.jpg" width="240" alt="The sort menu: by date added or modified, ascending or descending">
+  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings: appearance, About and export/import">
+</p>
+<p align="center">
   <img src="docs/screenshots/detail-game-top.jpg" width="240" alt="A game detail screen: cover, status control and description">
+  <img src="docs/screenshots/detail-game-bottom.jpg" width="240" alt="The lower part of a game detail: storyline and metadata">
 </p>
 <p align="center">
   <img src="docs/screenshots/detail-book-top.jpg" width="240" alt="A book detail screen: cover, status control and description">
-  <img src="docs/screenshots/detail-dark-top.jpg" width="240" alt="The same detail screen in dark mode">
-  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings: appearance, About and export/import">
+  <img src="docs/screenshots/detail-book-excerpt.jpg" width="240" alt="A book's excerpt, first sentence and subjects">
+  <img src="docs/screenshots/detail-book-metadata.jpg" width="240" alt="A book's metadata table: publisher, ISBN, pages and characters">
 </p>
+<p align="center">
+  <img src="docs/screenshots/detail-dark-top.jpg" width="240" alt="A detail screen in dark mode: cover, status control and description">
+  <img src="docs/screenshots/detail-dark-bottom.jpg" width="240" alt="The dark-mode detail continued: storyline and metadata">
+</p>
+
+## What it does
 
 ## What it does
 
