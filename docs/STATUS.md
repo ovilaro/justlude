@@ -42,12 +42,20 @@ always-visible bar and a status change that pops the detail (fixed in `a56caa8`,
 60+10 green; ADR 0023 reversed) — and the Pages deploy fails until Pages is enabled in the
 repository settings (an owner action).
 
+Round 4, reviewing the round-3 build, raised **two items, both still proposed**: book covers that
+fall back to Open Library's OLID redirect (measured ~2 s against ~0.5 s for a cover ID, and the
+edition document already carries the cover ID) and a status change that should pop to the new
+status tab instead of the old shelf. They are logged in
+[`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md); no fix is implemented yet.
+
 ## Next action
 
 **The owner's visual pass on the round-3 build, then the M1 TestFlight cut.** Check that the bar
 stays put on push/pop and that a status change returns to the shelf, that it still collapses on
 scroll, then the rounds 1–2 checks (share to WhatsApp/Messages/Notes, hosted privacy link, covers
-in airplane mode, both themes). Pages is enabled, so the hosted privacy URL should resolve. Then
+in airplane mode, both themes). Decide the **two round-4 items** first — cover IDs and the tab
+after a status change are both small and neither is a release blocker; if they land, the cut waits
+for one more device pass. Pages is enabled, so the hosted privacy URL should resolve. Then
 the external TestFlight prerequisites
 — test information, the privacy-policy URL
 (<https://ovilaro.github.io/mosaic-native/privacy/>), App Privacy answers — and the first external

@@ -26,7 +26,9 @@ row's control. Round 3, on the round-2 build, found **two follow-ups**: the bar 
 fast on a slow interactive pop (the shell is back on the SwiftUI `TabView` with an always-visible
 bar and a pop on status change, verified on the device and committed (`a56caa8`); ADR 0023
 reversed) and the Pages deploy failed until Pages was enabled in the repository settings (done, no
-code change).
+code change). A fourth review, on the round-3 build, raised **two items, both still proposed**: book
+covers that fall back to Open Library's slow OLID redirect, and a status change that should land on
+the new status tab. Neither blocks the cut on its own.
 **AND0** (Android) and **SER1** (sync service) have not started. The documents in
 [`docs/`](docs/) are the source of truth.
 

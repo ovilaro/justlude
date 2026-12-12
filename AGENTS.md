@@ -24,8 +24,9 @@ empty states), search (debounce, cancellation, scopes, paging, add/remove), deta
 About / export-import (the §6 file through `fileExporter`, strict all-or-nothing replace-on-import,
 acknowledgement and privacy screens) — and the **M1 QA rounds 1–3** fixes in [`docs/qa/`](docs/qa/)
 are in (round 3 reversed the UIKit shell: the bar is always visible and a status change pops the
-detail), so the next task is the **M1 TestFlight cut** after the owner's visual pass. **IOS8 is
-split**: IOS8a
+detail). **Round 4 is open with two proposed items** — slow OLID cover loads and a status change
+that should select the new tab — so the next task is the **M1 TestFlight cut** after the owner's
+visual pass and a decision on whether those two land first. **IOS8 is split**: IOS8a
 closes M1; IOS8b (danger zone, sync settings polish, accessibility) comes after IOS10. The Android
 app and the sync service have not started. [`docs/STATUS.md`](docs/STATUS.md) is the authority for
 the current phase and next action; keep this summary in step with it. Do not assume a file exists
