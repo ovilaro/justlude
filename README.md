@@ -16,7 +16,7 @@ and the device suite runs **60 unit tests and 10 UI tests** green. **IOS8 is spl
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code.
 
-Two hands-on device passes on 2026-12-11: round 1 found **eight UI/UX issues** in the
+Three hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
 Refresh Date, the delete confirmation and an empty share — and all eight are fixed. Round 2
 re-tested those fixes and found **four follow-ups**, all fixed: the tab bar's late return (a UIKit
@@ -31,6 +31,21 @@ code change).
 [`docs/`](docs/) are the source of truth.
 
 ---
+
+## Screenshots
+
+iPhone, iOS 26 — the shelf, search, game and book detail (light and dark) and Settings.
+
+<p align="center">
+  <img src="docs/screenshots/shelf-light.jpg" width="240" alt="The Not Started shelf: a masonry grid of game and book covers">
+  <img src="docs/screenshots/search-results.jpg" width="240" alt="Search results for a game, with a scope control and an add button per result">
+  <img src="docs/screenshots/detail-game-top.jpg" width="240" alt="A game detail screen: cover, status control and description">
+</p>
+<p align="center">
+  <img src="docs/screenshots/detail-book-top.jpg" width="240" alt="A book detail screen: cover, status control and description">
+  <img src="docs/screenshots/detail-dark-top.jpg" width="240" alt="The same detail screen in dark mode">
+  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings: appearance, About and export/import">
+</p>
 
 ## What it does
 
