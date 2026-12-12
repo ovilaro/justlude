@@ -175,8 +175,8 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - `updated_at` is sync metadata; `modified_at` is user-facing.
 - Every write that changes content also updates `updated_at` and recomputes the `display` snapshot.
 - Deterministic ids: `UUIDv5(namespace, "<category>:<apiId>")` (`data-contract.md` §3).
-- App IDs: iOS `app.mosaic-native.ios`, Android `app.mosaic_native.android` (Android IDs allow only
-  letters, digits and underscores, so they cannot match character-for-character).
+- App IDs: `app.ovilaro.mosaic` on both stores; the same string is valid as an iOS bundle id and
+  an Android application id, and the test bundles add `.tests`/`.uitests`.
 
 ## 7. Testing bar
 

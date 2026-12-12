@@ -187,7 +187,7 @@ are encrypted before sending and decrypted after receiving.
   user-visible failure mode and a retry where retry is meaningful.
 - **Time.** Server receipt order is the authority for conflict resolution; device clocks are
   only for user-facing sort and for the dates shown when a conflict is queued for the user.
-- **Logging.** iOS: `os.Logger` with subsystem `app.mosaic-native.ios`. Server: structured JSON
+- **Logging.** iOS: `os.Logger` with subsystem `app.ovilaro.mosaic`. Server: structured JSON
   with request id, never payload content, never the sync key.
 - **Privacy.** No analytics, no tracking, no personal accounts: no email, name or password. The
   server sees a random hash, a ciphertext size and IPs (7-day retention). Declared in the privacy

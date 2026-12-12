@@ -55,7 +55,7 @@ machines at once without touching the same files.
 | Toolchain | Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20 | matches the sibling Flutter project's toolchain |
 | Sync | offline first, client in **M2** | `NoopSync` until then |
 | Conflicts | same queue + decision screen as iOS (`data-contract.md` §5.1); automatic cases by server `rev` | never auto-resolved |
-| Package | `app.mosaic_native.android` | Android ids cannot use hyphens, so this is not character-identical to the iOS bundle id |
+| Package | `app.ovilaro.mosaic` | the same identifier as iOS; it contains only characters both stores accept |
 | Sharing | `FileProvider` + `ACTION_SEND` | covers as JPEG, text fallback |
 | Fonts | Inter bundled in `res/font` | brand consistency; Motion Expressiveness comes from shape/motion |
 
@@ -489,8 +489,8 @@ Gradle 9.5/AGP/Kotlin, version catalog, four modules, Hilt wiring, `MosaicTheme`
 toggle stub), empty `NavHost`, CI workflow, `local.properties` → BuildConfig, `.gitignore` check,
 placeholder app icon from the Flutter art, `shared/fixtures` exposed to tests through a Gradle
 `sourceSets` `srcDir` (no checked-in copy).
-The applicationId is `app.mosaic_native.android`: Android IDs allow only letters, digits and
-underscores, so the iOS bundle id's hyphen cannot be reused verbatim.
+The applicationId is `app.ovilaro.mosaic`, identical to the iOS bundle id: it uses only letters,
+digits and dots, so one string is valid on both platforms.
 
 **Accept:** `./gradlew :app:assembleDebug testDebugUnitTest lintDebug` green; app launches to an
 empty shell with four tabs.

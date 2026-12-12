@@ -5,7 +5,7 @@ import os
 
 /// Store diagnostics: error kinds only, never item content.
 private let collectionLogger = Logger(
-    subsystem: "app.mosaic-native.ios",
+    subsystem: "app.ovilaro.mosaic",
     category: "collection"
 )
 

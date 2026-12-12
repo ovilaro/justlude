@@ -4,7 +4,7 @@ import Observation
 import os
 
 private let searchLogger = Logger(
-    subsystem: "app.mosaic-native.ios",
+    subsystem: "app.ovilaro.mosaic",
     category: "search"
 )
 

@@ -1,6 +1,6 @@
 name: Mosaic
 options:
-  bundleIdPrefix: app.mosaic-native
+  bundleIdPrefix: app.ovilaro
   createIntermediateGroups: true
   deploymentTarget:
     iOS: "26.0"
@@ -70,7 +70,7 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_BUNDLE_IDENTIFIER: app.mosaic-native.ios.tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.mosaic.tests
         GENERATE_INFOPLIST_FILE: YES
     configFiles:
       Debug: Signing.xcconfig
@@ -86,7 +86,7 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_BUNDLE_IDENTIFIER: app.mosaic-native.ios.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.mosaic.uitests
         GENERATE_INFOPLIST_FILE: YES
     configFiles:
       Debug: Signing.xcconfig

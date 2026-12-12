@@ -5,7 +5,7 @@ import os
 
 /// Detail diagnostics: error kinds only, never item content.
 private let detailLogger = Logger(
-    subsystem: "app.mosaic-native.ios",
+    subsystem: "app.ovilaro.mosaic",
     category: "detail"
 )
 

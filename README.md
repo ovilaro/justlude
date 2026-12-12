@@ -154,8 +154,9 @@ extractable; that is accepted for this personal app. If it is ever distributed b
 use, IGDB authentication moves behind a small proxy instead.
 
 Device builds read the signing team from the gitignored `ios/Local.xcconfig` (see
-[`docs/ios-plan.md`](docs/ios-plan.md) §4.3). The iOS app id is `app.mosaic-native.ios`; Android
-uses `app.mosaic_native.android`, because Android ids allow no hyphens.
+[`docs/ios-plan.md`](docs/ios-plan.md) §4.3). The app id is `app.ovilaro.mosaic` on both
+platforms — letters, digits and dots are the characters both stores accept — with `.tests` and
+`.uitests` for the iOS test bundles.
 
 ## Build and test
 

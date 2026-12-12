@@ -2,7 +2,7 @@ import os
 import SwiftUI
 
 private let bootstrapLogger = Logger(
-    subsystem: "app.mosaic-native.ios",
+    subsystem: "app.ovilaro.mosaic",
     category: "bootstrap"
 )
 
