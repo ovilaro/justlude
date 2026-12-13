@@ -158,6 +158,7 @@ mosaic-native/
 | [`docs/architecture.md`](docs/architecture.md) | system diagram, repo layout, runtime topology, ADR index |
 | [`docs/data-contract.md`](docs/data-contract.md) | payload envelope, DDL, deterministic ids, merge rules, export format |
 | [`docs/ios-plan.md`](docs/ios-plan.md) | iOS implementation brief: decisions, phases, Liquid Glass UI, test plan |
+| [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md) | the remaining M1 cut: repo fixes, code findings, round-4 items, device pass, store steps |
 | [`docs/android-plan.md`](docs/android-plan.md) | Android implementation brief: modules, Room, Retrofit, M3 Expressive |
 | [`docs/parity.md`](docs/parity.md) | the 27 Flutter defects not to reproduce, mapped to the phases that test them |
 | [`docs/qa/`](docs/qa/) | hands-on QA rounds, one file per platform and pass: options, decision, what shipped |

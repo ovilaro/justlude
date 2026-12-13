@@ -1,0 +1,212 @@
+# M1 — TestFlight cut: remaining work
+
+The working plan for the M1 cut, written 2026-12-13. Machine-local facts (Apple accounts, team
+IDs, certificates, device inventory) live in the gitignored `.machine/<hostname>.md`, not here —
+this document is the public, sanitised copy.
+
+**State:** the iOS slice IOS0a–IOS8a is complete. Fast lane 109 tests green, contract verifier
+green (1,303 checks), device suite last green at 60 unit + 10 UI (QA round 3), hosted privacy URL
+live. Two external reviews (11 and 12 December) found **no Critical or High defects**; their
+three code findings are folded in below as §1b, and nothing they found reorders this plan. Both
+reviews ran on Linux and executed no tests — the pre-cut test run (§1b step 4, §2) is what makes
+their "tested" claims real. The two **round-4 QA items** are still `proposed` in
+[`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md) and slot in as §1c.
+
+**Signing:** the paid team is set up on the development machine — membership, certificates and
+`ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
+and team). Nothing about Apple blocks the archive. Details in the machine note.
+
+---
+
+## 1. Repo fixes from the December review — ~2 h
+
+These are the three findings plus the two documentation consequences. They need no Apple account
+and can run at any point.
+
+1. **`AGENTS.md` §3 wording.** "No hostnames" contradicts six tracked files that carry the public
+   Pages URL (`Strings.swift`, `PrivacyPolicyTests.swift`, `docs/publishing.md`, `STATUS.md`,
+   `site/`). Change it to "no *private ops* hostnames, IPs, SSH details or absolute paths; a
+   public product URL is fine" — or words to that effect.
+2. **Contract CI.** Add `.github/workflows/contract.yml`: `ubuntu-latest`, `actions/checkout`,
+   `python3 shared/scripts/verify_contract.py`. Runs on push and PR in about 15 seconds and puts
+   a green badge on the repo. No Node, no Xcode, no secrets.
+3. **Licences.** Add a row to `docs/licenses.md` for GitHub Actions / Pages (infrastructure, used
+   by CI and the privacy page) — the repo's own rule requires it.
+4. **README.** Add `site/` to the repository-layout tree and, once the workflow is green, the CI
+   badge under the status line.
+5. **Record the iOS-CI decision.** Add ADR 0024 to the `architecture.md` index: contract CI only
+   for M1; iOS UI CI deferred because macOS runners are expensive and the development machine is
+   modest. The review's point was not "add iOS CI" but "make the deferral a decision, not
+   silence".
+6. **Verify.** `python3 shared/scripts/verify_contract.py`, `swift test --package-path
+   ios/Packages/MosaicCore`, and the Actions run on the branch. Commit docs and CI separately
+   (`docs: …`, `ci: …`).
+
+## 1b. Code findings from the 11 December external review — ~1–2 h
+
+Three findings, re-verified line-by-line against the tree on 13 December: no code has changed
+since `c45715c` (only docs commits), so all three still stand. Fix them before the archive —
+each is small, none touches the data contract, and F-1 directly de-risks the TestFlight cohort's
+first impression on a flaky connection.
+
+1. **F-1 (Medium) — no retry/backoff for Open Library 429/5xx.** `OpenLibraryClient.get`
+   (`Networking/OpenLibraryClient.swift:131–146`) throws on the first non-2xx, so one transient
+   throttle fails a whole search source or one of the two detail fan-out requests (landing the
+   item in `.failed` until a manual Retry). Fix: one bounded retry — only for 429…599, only
+   once, ~500 ms pause, never on cancellation, limiter acquire kept outside the retry loop; keep
+   the log-and-rethrow shape otherwise. (`IGDBClient` already re-auths once on 401; this gives
+   OL the equivalent resilience.) Test with the existing `URLProtocolStub`: a 429→200 sequence
+   succeeds, a 429→429 sequence still fails cleanly.
+2. **F-2 (Low) — detail failure path leaves the VM's item stale against the store.** On fetch
+   failure `DetailViewModel` (`:179–181`) copies only `detailState = .failed` onto its local
+   `item`, while the store write (`ItemRepository.setDetailState`) also advances `updatedAt` and
+   sets `dirty` — the success path mirrors all of it. Nothing reads those fields today, so this
+   is a trap, not a visible bug. Fix: mirror `updatedAt` and `dirty` on the failure path
+   (`modifiedAt` stays untouched — user-facing) and lock it with one assertion in
+   `DetailViewModelTests`.
+3. **F-3 (Low) — picker failures reported as "not a valid Mosaic file".**
+   `SettingsView.importSelected` (`:158–164`) maps every non-cancellation `.fileImporter`
+   failure to the invalid-file notice, blaming the file for what is usually a picker/sandbox
+   error (the file was never read). Fix: route non-cancel picker failures to the existing
+   read-failed copy (or a new "couldn't open that file" string) and reserve the invalid-file
+   notice for `prepareImport` validation outcomes. One user-visible string changes → update
+   the strings file and the test that asserts the mapping.
+
+4. **Verify on the Mac.** The review executed nothing (Linux, no toolchain): run
+   `swift test --package-path ios/Packages/MosaicCore` and the full `xcodebuild test` app suite
+   after the fixes, and record the results — this is also the run the review asked for. §1's
+   verification and this one collapse into the same run.
+
+## 1c. Round-4 QA items — decide, then fix (~1–2 h)
+
+[`docs/STATUS.md`](STATUS.md) gates the cut on deciding the two round-4 items first. Both are
+small and neither blocks release; if accepted they are code changes like §1b and join the same
+test run and the §2 device pass.
+
+1. **Cover IDs over the OLID redirect (item 1, `proposed`).** Book covers pay a ~2 s
+   `covers.openlibrary.org/b/olid/…` redirect versus ~0.5 s for a cover-ID URL, and the edition
+   document already carries `covers: [id]` — it is stored verbatim but `OpenLibraryEdition`
+   never decodes it. Fix: add `covers` to `OpenLibraryEdition` and extend the cover precedence
+   in `DisplayDerivation.book` to first search edition `cover_i` → any other search edition
+   `cover_i` → `book.edition.covers` → OLID. Add fixtures for an OLID-only book and one whose
+   cover comes from the edition, and add the new step to `data-contract.md` §1.1 (which
+   `parity.md` row 16 points at) in the same change.
+2. **A status change selects the new status tab (item 2, `proposed`).** The pop lands on the
+   old shelf where the item no longer is. Fix: let the detail reach the shell (callback or
+   selection binding through `CollectionView`) and after a successful change pop, then select
+   `AppTab.bucket(newStatus)`. This deliberately reverses round 3's deferral: update
+   `AGENTS.md` §6 and the owning sentences in `ios-plan.md` §9.3 and §9.6, close both round-4
+   rows as `fixed (<commit>)` with their final solutions, and extend the UI test
+   `testDetailChangesStatusAndDeletesTheItem` to assert the new tab is selected and shows the
+   item.
+
+Deciding `wontfix` on either item means skipping its fix but still closing the QA row.
+
+## 2. Owner visual pass on the fixed build — 30–45 min
+
+Install on a connected iPhone with the paid team — a one-year profile rather than a
+short-lived development one — which keeps the slow simulator out of it. Do it **before**
+uploading, so the TestFlight build is the one you approved. Round 4 already reviewed the
+round-3 build; this pass covers the §1b/§1c fixes and the app-id rename, which needs a device
+pass either way.
+
+- Bar stays put on push/pop, still minimises on scroll, and a status change pops back to the shelf
+  and selects the new status tab (if §1c item 2 landed).
+- Book covers appear in under a second on first view (if §1c item 1 landed); search still works
+  when Open Library throttles once (if §1b F-1 landed).
+- Share to Messages, WhatsApp and Notes still: text arrives as text, cover as an image (the
+  rounds 1–2 regression checks held in round 4).
+- The hosted privacy link opens from Settings.
+- Covers render in airplane mode; both themes look right.
+- The app id reads `app.ovilaro.mosaic` on the device (Settings → About / device install screen).
+- Result: if something is found, open a dated `docs/qa/` round; if not, say "pass" in `STATUS.md`.
+
+## 3. Store setup and the build — about 45 minutes
+
+The bundle id is **`app.ovilaro.mosaic`** (rename committed in `d4e9414`: `Signing.xcconfig`,
+`project.yml`, the logger subsystems and the docs that name the id). The old development id is
+unused and needs no cleanup; account state lives in the machine note.
+
+1. **Register `app.ovilaro.mosaic`** under the paid team — a new string no other team holds.
+2. **App Store Connect record:** iOS, name `Mosaic`, bundle ID `app.ovilaro.mosaic`, SKU
+   `ovilaro-mosaic-ios`, primary language English. Accept any agreement prompt in *Agreements,
+   Tax, and Banking* before uploading.
+3. **Archive** version `0.1.0`, build `1`, automatic signing. Export compliance is already
+   answered — `ITSAppUsesNonExemptEncryption = NO` in `project.yml`.
+4. **Upload** from Xcode Organizer and wait for processing.
+5. **Test Information:** short beta description, feedback address, privacy URL
+   <https://ovilaro.github.io/mosaic-native/privacy/>.
+6. **App Privacy answers:** "no data collected" — matches the manifest, the policy page and the
+   in-app statement. Required for the App Store later; cheap to do now.
+7. **Internal first:** add the owner's Apple ID as an internal tester and install from
+   TestFlight — the real end-to-end proof of distribution signing.
+8. **External:** add the external group and submit for **Beta App Review** (usually a day or
+   two).
+9. **Date the cut.** Builds expire after 90 days; note the date in `STATUS.md`.
+
+TestFlight external testing does **not** require App Store screenshots; those belong to the App
+Store submission. Screenshots are a *portfolio* task, not an M1 gate.
+
+### If something goes wrong
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| "No signing certificate" / team missing | `Local.xcconfig` (gitignored) still holds the wrong team | update the team ID, `xcodegen generate`, rebuild |
+| Wrong team in the signing list | several accounts signed in | pick the team whose `OU` matches Membership details |
+| "App identifier … is not available" | the chosen string is already registered somewhere | pick another id (letters, digits and dots only), update `Signing.xcconfig`, `project.yml` and the docs that name it |
+| Upload rejected for a missing agreement | ASC agreements not accepted | accept in *Agreements, Tax, and Banking* |
+| Beta App Review rejection | metadata or policy mismatch | description, policy page and App Privacy answers already say "no account, no analytics, no tracking" — keep them aligned |
+
+## 4. Portfolio packaging — after the cut, 2–3 h
+
+1. **Screenshots — done.** Thirteen device captures are committed under `docs/screenshots/`
+   (520 px wide, JPEG, 2.2 MB total) and all of them render in the README, dark theme last; the
+   originals stay in the gitignored `.machine/`.
+2. **README hero:** the status line already tells the truth and the gallery is in; add one
+   paragraph on *why* (native rewrite of the Flutter Mosaic; contract-first so both clients cannot
+   drift).
+3. **Portfolio site:** a native page (or a section on `mosaic.html`) with the TestFlight link, the
+   architecture diagram from [`architecture.md`](architecture.md), and the "what I decided vs.
+   what the agents did" story — the same honest framing as the Flutter page.
+4. **CV:** one bullet under Mosaic — native iOS 26 in Swift 6, shared data contract, encrypted
+   sync spec, agent-driven workflow with owner review. Add the TestFlight link once external
+   testing is open.
+
+## 5. Definition of done for M1
+
+- [x] The paid team is selected in Xcode and `Local.xcconfig` (gitignored) holds its team ID.
+- [ ] `app.ovilaro.mosaic` is registered under the paid team and the ASC record exists.
+- [ ] A build installs from TestFlight on a device that is not the owner's.
+- [ ] `STATUS.md` says M1 shipped, with the build number and the expiry date.
+- [ ] README status line, layout and build steps match the repository; CI badge green.
+- [ ] Contract verifier and fast lane green; licences current; no team ID or private host in any
+      tracked file.
+- [ ] The three code findings from the 11 December review (§1b) are fixed and their tests are
+      green.
+- [ ] Portfolio page (or section) live with a screenshot and the TestFlight link.
+
+## 6. Deferred decisions from the 12 December review — record, don't schedule
+
+Points from the second review that are real but must not grow M1's scope (the risk table below
+calls this out):
+
+- **IGDB client secret in the binary.** The reviewer's ~40-line proxy is the right call for
+  public release, not for TestFlight. At the cut, record the decision — accepted for M1, proxy
+  planned before the App Store phase — as a paragraph in `docs/publishing.md`, so the
+  `LICENSE-EXCEPTION` contradiction is answered in writing rather than left open.
+- **README subtitle order** (status line before the vision). One-line edit; fold it into the
+  §4.2 README pass after the cut.
+- **Masonry performance at 500+ items.** Already scheduled as the IOS9 Instruments pass; noted
+  in the review so it is not lost.
+- **Two test frameworks in one repo** (Swift Testing in MosaicCore, XCTest in the app target).
+  Cosmetic drift; either unify or write the reason down — decide during IOS9, not now.
+
+## Risks and how the plan absorbs them
+
+| Risk | Mitigation |
+|---|---|
+| Several teams signed in | select by team ID (`OU`), not by name; the certificate check in the machine note catches a mix-up |
+| Chosen id collides with another team | App IDs are global; if `app.ovilaro.mosaic` is taken, rename once in `Signing.xcconfig`, `project.yml`, the logger subsystems and the docs |
+| A modest machine makes the simulator painful | visual pass and screenshots on a physical device; fast lane stays the routine gate |
+| Beta App Review rejects the build | description, privacy page and App Privacy answers already say "no account, no analytics, no tracking" — keep them in step |
+| Scope creep before shipping | M1 is IOS0a–IOS8a; Android (AND0), sync (SER1) and IOS8b do not block it |
