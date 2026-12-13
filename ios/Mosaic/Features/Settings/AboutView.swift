@@ -55,7 +55,7 @@ struct AboutView: View {
                 Text(Strings.copyright)
             }
         }
-        .navigationTitle(Strings.aboutMosaic)
+        .navigationTitle(Strings.aboutApp)
         .navigationBarTitleDisplayMode(.inline)
     }
 }

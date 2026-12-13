@@ -289,7 +289,7 @@ final class MosaicUITests: XCTestCase {
         XCTAssertTrue(app.buttons["settings.import"].exists)
 
         app.buttons["settings.about"].tap()
-        XCTAssertTrue(app.navigationBars["About Mosaic"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["About JustLude"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Made by Oriol Vilaró"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["about.source"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["about.igdb"].exists)
@@ -303,7 +303,7 @@ final class MosaicUITests: XCTestCase {
             "The privacy screen must link to the hosted policy"
         )
         app.buttons["BackButton"].tap()
-        XCTAssertTrue(app.navigationBars["About Mosaic"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["About JustLude"].waitForExistence(timeout: 5))
 
         app.buttons["about.acknowledgements"].tap()
         XCTAssertTrue(app.navigationBars["Acknowledgements"].waitForExistence(timeout: 5))

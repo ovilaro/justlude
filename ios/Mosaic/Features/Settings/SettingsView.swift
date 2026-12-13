@@ -37,7 +37,7 @@ struct SettingsView: View {
                     NavigationLink {
                         AboutView()
                     } label: {
-                        LabeledContent(Strings.aboutMosaic, value: AppInfo.version)
+                        LabeledContent(Strings.aboutApp, value: AppInfo.version)
                     }
                     .accessibilityIdentifier("settings.about")
                 }

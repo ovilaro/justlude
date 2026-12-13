@@ -138,7 +138,7 @@ enum Strings {
     static let versionUnavailable = "—"
 
     // Settings: About (IOS8a)
-    static let aboutMosaic = "About JustLude"
+    static let aboutApp = "About JustLude"
     static let madeByAuthor = "Made by Oriol Vilaró"
     static let sourceCode = "Source Code"
     static let copyright = "© 2026 Oriol Vilaró · AGPL-3.0"
