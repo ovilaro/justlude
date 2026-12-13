@@ -791,7 +791,7 @@ The rule is project-wide (`AGENTS.md` §9): every phase ends with a one-paragrap
 | IOS8b | destructive UX, accessibility audit | make delete-all fail with a pending conflict and check the refusal copy |
 | IOS9 | release engineering, TestFlight, App Privacy | archive and upload an internal build, answer App Privacy from the manifest, and open the hosted policy link from the build |
 | IOS10 | sync protocol, CAS retries, conflict reasoning, key rotation | force a 409 with two simulators, then a real conflict; rotate the key and prove old ciphertext is unreadable |
-| IOS11 | observability, SLOs, backup/restore | restore a dump into a clean container and diff item counts |
+| IOS11 | release packaging, README, SECURITY.md, demo mode | clone the repo fresh, run `make bootstrap && make test`, and read the architecture in five minutes |
 
 ### IOS0a — Contract artifacts (blocking for both clients, orchestrator)
 

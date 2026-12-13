@@ -199,9 +199,9 @@ platforms — letters, digits and dots are the characters both stores accept —
 ## Build and test
 
 Only the iOS app exists today; `android/` and `server/` arrive with AND0 and SER1. A Mac needs
-Xcode with the iOS 26 SDK, XcodeGen (`brew install xcodegen`) and one simulator named `iPhone 16e`
-— create it with the command in [`docs/ios-plan.md`](docs/ios-plan.md) §4.3. Actual tool state per
-machine belongs in the gitignored `.machine/<hostname>.md`.
+Xcode with the iOS 26 SDK (or newer), XcodeGen (`brew install xcodegen`) and one simulator named
+`iPhone 16e` — create it with the command in [`docs/ios-plan.md`](docs/ios-plan.md) §4.3. Actual
+tool state per machine belongs in the gitignored `.machine/<hostname>.md`.
 
 ```bash
 # contract: fixtures, deterministic ids, DDL and display derivation (stdlib only)

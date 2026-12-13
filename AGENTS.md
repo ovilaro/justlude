@@ -27,7 +27,8 @@ acknowledgement and privacy screens) — and the **M1 QA rounds 1–3** fixes in
 are in (round 3 reversed the UIKit shell: the bar is always visible and a status change pops the
 detail). **Round 4 is open with two proposed items** — slow OLID cover loads and a status change
 that should select the new tab — so the next task is the **M1 TestFlight cut**, once the two
-round-4 items are decided (they may land first) and one device pass covers the app-id rename.
+round-4 items are decided (they may land first) and one device pass covers the app-id rename;
+the cut's remaining work is written up in [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md).
 **IOS8 is split**: IOS8a closes M1; IOS8b (danger zone, sync settings polish, accessibility) comes
 after IOS10. The Android app and the sync service have not started.
 [`docs/STATUS.md`](docs/STATUS.md) is the authority for the current phase and next action; keep
@@ -196,7 +197,7 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - The 27 Flutter defects that must not be reintroduced: `docs/parity.md` (canonical for both
   clients; each row names the phase that must test it).
 - JSON shapes that break naive parsers (object-or-string, mixed arrays, absent arrays):
-  `docs/android-plan.md` §6.2 and `docs/ios-plan.md` §7.
+  `docs/android-plan.md` §6.2 and `docs/ios-plan.md` §10.
 - Room cannot express a partial index; the full unique index on `(category, api_id)` is correct
   because ids are deterministic (`docs/android-plan.md` §5.1).
 - Rotation must re-encrypt the item set atomically; a hash swap alone bricks the data

@@ -23,10 +23,10 @@ and team). Nothing about Apple blocks the archive. Details in the machine note.
 These are the three findings plus the two documentation consequences. They need no Apple account
 and can run at any point.
 
-1. **`AGENTS.md` §3 wording.** "No hostnames" contradicts six tracked files that carry the public
-   Pages URL (`Strings.swift`, `PrivacyPolicyTests.swift`, `docs/publishing.md`, `STATUS.md`,
-   `site/`). Change it to "no *private ops* hostnames, IPs, SSH details or absolute paths; a
-   public product URL is fine" — or words to that effect.
+1. **`AGENTS.md` §3 wording.** "No hostnames" contradicts the tracked files that carry the public
+   Pages URL (`Strings.swift`, `PrivacyPolicyTests.swift`, `docs/publishing.md`, `docs/STATUS.md`,
+   `docs/licenses.md`, `site/`). Change it to "no *private ops* hostnames, IPs, SSH details or
+   absolute paths; a public product URL is fine" — or words to that effect.
 2. **Contract CI.** Add `.github/workflows/contract.yml`: `ubuntu-latest`, `actions/checkout`,
    `python3 shared/scripts/verify_contract.py`. Runs on push and PR in about 15 seconds and puts
    a green badge on the repo. No Node, no Xcode, no secrets.
