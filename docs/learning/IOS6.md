@@ -12,7 +12,7 @@ with a `Set<UUID>` keyed on the deterministic `SearchResult.id`, which is why a 
 pages appears once. The added state is never stored on a result: each page runs exactly one
 `addedApiIds()` query and the row derives its plus/trash control from that set. The screen itself is
 `.searchable` + `.searchScopes` + `.searchSuggestions` over a lazy `List`, with per-source failure
-banners and a retry, a real `ContentUnavailableView.search` empty state, a confirmation dialog for
+banners and a retry, a real `ContentUnavailableView.search` empty state, a row-owned alert for
 removal, `.success`/`.warning` haptics, and recent searches persisted through `SettingsStore`. UI
 tests use a debug-only `UITestSearchService`, which proves add/remove end to end without the real
 APIs.

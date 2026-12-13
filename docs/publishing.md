@@ -87,10 +87,10 @@ Before the first external build:
 - A **hosted privacy-policy URL**:
   <https://ovilaro.github.io/mosaic-native/privacy/>. The page ships in `site/privacy/` and is
   deployed by `.github/workflows/pages.yml`; the app links to it from the privacy screen (round 2
-  #3). Enabling Pages (Settings → Pages → Source: GitHub Actions) is a one-time repository
-  setting, and the same URL goes in App Store Connect → App Information. Until it is enabled the
-  Pages workflow fails on `site/**` pushes (`configure-pages` gets a 404 for the Pages site — QA
-  round 3 #2); enabling it and re-running the job publishes the page.
+  #3). Pages is enabled (Settings → Pages → Source: GitHub Actions), so `site/**` pushes on `main`
+  publish the page; the same URL goes in App Store Connect → App Information. QA round 3 #2
+  records the one-time setup: before Pages was enabled, `configure-pages` got a 404 for the Pages
+  site (a repository setting, not code).
 - **App Privacy** answers that match the privacy manifest and the in-app statement: no account, no
   analytics, no tracking.
 - The first external build goes through **Beta App Review**. Builds expire after 90 days, so a cut

@@ -14,7 +14,7 @@ Companion documents:
 | `docs/android-plan.md` | Android implementation brief (modules, Room, Retrofit, phases AND0–AND9) |
 | `docs/parity.md` | Flutter defects not to reproduce, with the phase that tests each |
 | `docs/licenses.md` | every third-party component, its licence and where it ships |
-| `docs/adr/` | one file per decision (the index below is canonical; files are added as decisions are recorded) |
+| ADR index (§7) | one row per decision; a decision that outgrows its row gets a page under `docs/adr/` |
 
 ---
 
@@ -80,10 +80,11 @@ Single monorepo:
 ```
 mosaic-native/
 ├── .env / .env.example            # API keys (gitignored) + user agent
-├── .github/workflows/             # ios.yml · android.yml · server.yml · contract.yml (path-filtered)
-├── docs/                          # this file, plans, ADRs, runbooks, learning notes
+├── .github/workflows/             # pages.yml today; ios/android/server/contract at their phases
+├── site/                          # GitHub Pages: landing page + privacy policy
+├── docs/                          # this file, STATUS, plans, parity, licences, QA, learning notes
 ├── shared/                        # contract: openapi.yaml, schema.sql, item.schema.json,
-│                                  # fixtures/
+│                                  # fixtures/ (api, merge, export)
 ├── ios/
 │   ├── project.yml                # XcodeGen (the .xcodeproj is generated + gitignored)
 │   ├── Packages/MosaicCore/       # Swift package: models, store, networking, sync, settings
@@ -199,8 +200,8 @@ are encrypted before sending and decrypted after receiving.
 
 ## 7. ADR index
 
-Each decision is one page at `docs/adr/NNNN-title.md`, written when it is recorded or revisited;
-the index below is canonical until then.
+The index below is canonical; a decision gets a page at `docs/adr/NNNN-title.md` only when it
+outgrows a single row.
 
 | # | Decision | Core rationale |
 |---|---|---|

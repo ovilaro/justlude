@@ -155,7 +155,8 @@ data class SyncConflictEntity(
 Room cannot express partial indexes. A **full** unique index on `(category, api_id)` is used
 instead, which is correct because tombstones keep the same deterministic id and are resurrected
 rather than duplicated. Invariant: `apiId` is never empty (asserted in the repository and by a
-test). Record this in `docs/adr/`.
+test). Record it as an ADR row in `docs/architecture.md` §7 (a page under `docs/adr/` if it
+outgrows the row).
 
 - A dirty row meeting a newer remote row is staged in `sync_conflict`, never merged
   (`data-contract.md` §5.1); the decision screen applies the user's choice, and rotation is

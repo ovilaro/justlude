@@ -12,7 +12,8 @@ ios/      SwiftUI app + MosaicCore Swift package (GRDB, URLSession, sync)
 android/  Jetpack Compose app (Hilt, Retrofit, Room)
 server/   sync API (TypeScript, Fastify, Zod, Postgres)
 shared/   the contract: OpenAPI, SQL schema, payload schema, fixtures
-docs/     architecture, plans, ADRs, runbooks
+site/     GitHub Pages: landing page and privacy policy
+docs/     architecture, STATUS, plans, parity, QA, publishing
 ```
 
 Phase IDs: `IOS*` iOS client, `AND*` Android client, `SER*` sync service, `M*` product milestones.
@@ -25,12 +26,12 @@ About / export-import (the §6 file through `fileExporter`, strict all-or-nothin
 acknowledgement and privacy screens) — and the **M1 QA rounds 1–3** fixes in [`docs/qa/`](docs/qa/)
 are in (round 3 reversed the UIKit shell: the bar is always visible and a status change pops the
 detail). **Round 4 is open with two proposed items** — slow OLID cover loads and a status change
-that should select the new tab — so the next task is the **M1 TestFlight cut** after the owner's
-visual pass and a decision on whether those two land first. **IOS8 is split**: IOS8a
-closes M1; IOS8b (danger zone, sync settings polish, accessibility) comes after IOS10. The Android
-app and the sync service have not started. [`docs/STATUS.md`](docs/STATUS.md) is the authority for
-the current phase and next action; keep this summary in step with it. Do not assume a file exists
-because a plan names it.
+that should select the new tab — so the next task is the **M1 TestFlight cut**, once the two
+round-4 items are decided (they may land first) and one device pass covers the app-id rename.
+**IOS8 is split**: IOS8a closes M1; IOS8b (danger zone, sync settings polish, accessibility) comes
+after IOS10. The Android app and the sync service have not started.
+[`docs/STATUS.md`](docs/STATUS.md) is the authority for the current phase and next action; keep
+this summary in step with it. Do not assume a file exists because a plan names it.
 
 iOS work requires macOS; `android/` and `server/` are cross-platform. The repository is
 LF-normalised (`.gitattributes`) because it is edited from both macOS and Windows.
@@ -99,7 +100,7 @@ The repository supports several agents working at once, but only with strict fil
 
 | Area | Owner |
 |---|---|
-| `shared/**`, `docs/**`, `README.md`, `AGENTS.md`, `.github/**`, root config | orchestrator only |
+| `shared/**`, `docs/**`, `site/**`, `README.md`, `AGENTS.md`, `.github/**`, root config | orchestrator only |
 | `server/**` | server tasks SER1–SER9 |
 | `android/**` | Android tasks AND0–AND9 |
 | `ios/**` | iOS phases IOS0a–IOS11 |

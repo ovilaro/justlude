@@ -1,6 +1,6 @@
 # Status
 
-Last updated: **2026-12-12**
+Last updated: **2026-12-13**
 
 **Phase IDs**
 
@@ -16,8 +16,9 @@ Last updated: **2026-12-12**
 **IOS8a is done: Settings, About, export and import.** The Settings tab is a real
 `Features/Settings/*`: Appearance (White / Black / System), an About screen with the version,
 "Powered by IGDB", Open Library, the AGPL licence, the shipped GRDB and Inter acknowledgement
-texts and a local privacy statement, and a Data section. Export writes the §6 JSON through
-`fileExporter` (`format`, `schemaVersion: 1`, tombstones included, no `rev`/`dirty`, no key);
+texts, a privacy statement that links the hosted policy, and a Data section. Export writes the §6
+JSON through `fileExporter` (`format`, `schemaVersion: 1`, tombstones included, no `rev`/`dirty`,
+no key);
 import reads it through `.fileImporter` and **replaces the live collection with the file's live
 set** in one transaction: absent rows are tombstoned, file tombstones are applied, a live file row
 resurrects a local tombstone, nothing is hard-deleted, and any malformed item refuses the whole
@@ -25,12 +26,13 @@ file with the database untouched. The confirmation and result name added / repla
 a second import of the same file is a no-op. Device settings are never touched. `MosaicCore`
 carries `CollectionFile` and `CollectionTransferring`; the importer executes the shared
 `export/` vectors. The fast lane is green with **109 tests**; `xcodebuild build` is green, and the
-device suite runs **60 app unit tests and 10 UI tests** green.
+device suite ran green on `a56caa8` — **60 app unit tests and 10 UI tests** — before the app-id
+rename.
 **IOS8 is split**: IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync
 settings polish, accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no
 Android or server application code.
 
-Three hands-on device passes: round 1 on 2026-12-11 found **eight UI/UX issues** in the
+Four hands-on device passes: round 1 on 2026-12-11 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
 Refresh Date, the delete confirmation and an empty share — and all eight are fixed. Round 2
 re-tested those fixes and found **four follow-ups**, all fixed: the tab bar's late return (a UIKit
@@ -39,8 +41,8 @@ hosted on GitHub Pages and linked from the app, and the search removal confirmat
 row's control. Round 3, on the round-2 build, found **two follow-ups**: on a slow interactive pop
 the bar returned early and fast — the shell is back on the SwiftUI `TabView` with an
 always-visible bar and a status change that pops the detail (fixed in `a56caa8`, device suite
-60+10 green; ADR 0023 reversed) — and the Pages deploy fails until Pages is enabled in the
-repository settings (an owner action).
+60+10 green; ADR 0023 reversed) — and the Pages deploy failed until Pages was enabled in the
+repository settings (fixed as a repository setting, with no code change).
 
 Round 4, reviewing the round-3 build, raised **two items, both still proposed**: book covers that
 fall back to Open Library's OLID redirect (measured ~2 s against ~0.5 s for a cover ID, and the
@@ -50,14 +52,11 @@ status tab instead of the old shelf. They are logged in
 
 ## Next action
 
-**The owner's visual pass on the round-3 build, then the M1 TestFlight cut.** Check that the bar
-stays put on push/pop and that a status change returns to the shelf, that it still collapses on
-scroll, then the rounds 1–2 checks (share to WhatsApp/Messages/Notes, hosted privacy link, covers
-in airplane mode, both themes). Decide the **two round-4 items** first — cover IDs and the tab
-after a status change are both small and neither is a release blocker; if they land, the cut waits
-for one more device pass. Pages is enabled, so the hosted privacy URL should resolve. Then
-the external TestFlight prerequisites
-— test information, the privacy-policy URL
+**Decide the two round-4 items, then the M1 TestFlight cut.** The round-3 visual pass is done and
+the rounds 1–2 checks held. The two round-4 items — cover IDs and the tab after a status change —
+are both small and neither is a release blocker; if they land, they join the one device pass that
+the app-id rename needs either way. Pages is enabled and the hosted privacy URL resolves. Then the
+external TestFlight prerequisites — test information, the privacy-policy URL
 (<https://ovilaro.github.io/mosaic-native/privacy/>), App Privacy answers — and the first external
 build through Beta App Review.
 **AND1** waits for AND0; **SER1** needs Node 22 and pnpm on the dev host.
@@ -67,7 +66,7 @@ build through Beta App Review.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Owner's visual pass** on the round-3 build, then the TestFlight cut (rounds 1–3 closed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Round-4 decision** (cover IDs, tab after a status change), then the TestFlight cut (rounds 1–3 closed; round 4 proposed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 
@@ -83,8 +82,8 @@ with this file, fix the plans.
 - **IOS10 waits for service SER1–SER3** (state + CAS exist before the client can be tested).
 - **IOS8b waits for IOS10.** Its danger-zone copy names the synced scope and must be refused while
   a conflict decision is pending, and its accessibility audit must cover the sync screens.
-- **The M1 cut goes out after IOS8a and the QA round.** IOS8a is part of M1; the round's fixes
-  close the slice.
+- **The M1 cut goes out after IOS8a and the QA rounds.** IOS8a is part of M1; the accepted fixes
+  across the rounds close the slice.
 - **IOS1 and AND1 may run at the same time** on different machines; the trees never overlap.
 - Two parallel tracks is the realistic limit for one reviewer; three is not.
 
@@ -119,7 +118,7 @@ Do not reopen these without an ADR and an update to the owning document:
 - Server deletes inactive accounts after 12 months, with an in-app warning.
 - TypeScript + Fastify + Zod + Postgres, plain SQL, no ORM.
 - Private dev host for development; economical VPS for production (ADR 0020).
-- Demo slice first: TestFlight after IOS7, before the service.
+- Demo slice first: TestFlight after IOS8a, before the service.
 
 ## Keeping this file honest
 

@@ -25,7 +25,8 @@ The screen side is SwiftUI's document plumbing: `FileDocument` built directly fr
 bytes, `fileExporter`, and `fileImporter` with a security-scoped read. The file-specific
 `CollectionFileError` maps to copy that always says *nothing was changed*. About reads the shipped
 GRDB and Inter licence texts from the bundle instead of copying them into code, so the screen and
-the files that ship cannot drift; the privacy statement is local until IOS11 hosts the pages.
+the files that ship cannot drift; the privacy statement ships in the app and links to the hosted
+copy (round 2 #3), so the screen and the public page are maintained together.
 `PrivacyInfo.xcprivacy` needed no new API declaration: settings still use only the app's own
 `UserDefaults` (reason `CA92.1`), and a document picker is not a declared-API category. One UI-test
 surprise: a `Link` inside a `Form` is not a `Button` to XCUITest, even with an accessibility

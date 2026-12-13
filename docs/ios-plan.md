@@ -40,7 +40,7 @@ Why SwiftUI wins for *this* app:
 | `CachedNetworkImage` | `URLCache` + `ImageIO` downsampling view | low |
 | `google_fonts` (runtime download) | bundled Inter + `Font.custom(_:size:relativeTo:)` | none |
 | `SharedPreferences` | `UserDefaults` / `@AppStorage` | none |
-| `LazyIndexedStack` | `UITabBarController` + one navigation stack per tab (keeps tab state natively; ADR 0023) | none |
+| `LazyIndexedStack` | `TabView` + one `NavigationStack` per tab (round 3; ADR 0023 reversed) | none |
 | `Provider` DI | one `AppEnvironment` injected with `.environment` | none |
 
 UIKit is unnecessary here: there is no collection-view-heavy screen that SwiftUI cannot
@@ -124,27 +124,31 @@ changes because the grid is one leaf view (`CollectionGridView`).
 
 ```
 mosaic-native/
-├── .env                             # gitignored — ALREADY PRESENT, verified real values
+├── .env                             # gitignored; created from .env.example
 ├── .env.example                     # committed template (no secrets)
 ├── .gitignore                       # both platforms + secrets + build output
 ├── LICENSE                          # AGPL-3.0, copied from ../mosaic/LICENSE
 ├── README.md                        # monorepo overview, how to build each app
 ├── AGENTS.md                        # agent rules at the root; platform notes link here
 ├── docs/
+│   ├── STATUS.md                    # current phase, next action, sequencing rules (canonical)
 │   ├── architecture.md              # system overview, ADR index, non-goals
 │   ├── data-contract.md             # payload, DDL, identity, merge rules, export
 │   ├── ios-plan.md                  # this document
 │   ├── android-plan.md              # sibling client brief (AND0–AND9)
 │   ├── sync-service.md              # sync API spec
-│   ├── server-plan.md                  # server implementation brief (SER1–SER9)
+│   ├── server-plan.md               # server implementation brief (SER1–SER9)
+│   ├── parity.md                    # the 27 Flutter defects not to reproduce
+│   ├── licenses.md                  # third-party components and their licences
 │   ├── publishing.md                # repo hygiene, release audit
-│   ├── adr/ · learning/ · screenshots/
+│   ├── machine-setup.example.md     # template for the gitignored per-machine notes
+│   ├── learning/ · screenshots/ · qa/  # phase notes, native captures, QA rounds
 │   └── (runbooks live in server/deploy/runbooks/)
 ├── shared/                          # the cross-platform contract — do not fork per platform
 │   ├── openapi.yaml                 # sync API contract (generated at SER1, linted in CI)
 │   ├── item.schema.json             # JSON Schema for the payload envelope (schemaVersion 1)
 │   ├── schema.sql                   # DDL text, used verbatim by GRDB and (later) Room
-│   └── fixtures/                    # API payloads + merge vectors for both test suites
+│   └── fixtures/                    # API payloads, merge vectors and export vectors
 ├── ios/
 │   ├── project.yml                  # XcodeGen spec — source of truth for the Xcode project
 │   ├── Signing.xcconfig             # signing defaults; includes Local.xcconfig
@@ -161,10 +165,11 @@ mosaic-native/
 │   │   ├── App/
 │   │   ├── Features/
 │   │   ├── DesignSystem/
-│   │   ├── Resources/               # Assets.xcassets, Fonts/, PrivacyInfo.xcprivacy
+│   │   ├── Resources/               # Assets.xcassets, Fonts/, Acknowledgements/,
+│   │   │                            # PrivacyInfo.xcprivacy
 │   │   └── Generated/Secrets.swift  # generated, gitignored
 │   ├── MosaicTests/                 # app-level tests (view models, formatting)
-│   └── MosaicUITests/               # one smoke test
+│   └── MosaicUITests/               # XCUITest suite: 10 flows
 ├── server/                          # TypeScript sync service (Fastify + Zod + pg)
 │   ├── src/                         # app, routes, db, auth, quota, crypto, telemetry
 │   ├── test/                        # vitest, real Postgres in CI
@@ -173,7 +178,8 @@ mosaic-native/
 │   ├── compose.yaml                 # local + prod stack (postgres, app, caddy, prometheus)
 │   └── deploy/                      # compose overrides, Caddyfile, backup, runbooks
 ├── android/                         # Jetpack Compose app (its own plan, same contract)
-└── .github/workflows/               # ios.yml, android.yml, server.yml, contract.yml (path-filtered)
+├── site/                            # GitHub Pages: landing page + privacy policy
+└── .github/workflows/               # pages.yml today; ios/android/server/contract at their phases
 ```
 
 `shared/` exists so the two native apps cannot drift: one DDL, one payload schema, one fixture
@@ -208,7 +214,7 @@ and gitignored. Install with `brew install xcodegen` (see §4.3).
 - `Info.plist` keys: `CFBundleDisplayName = Mosaic`, `UILaunchScreen = {}`,
   `ITSAppUsesNonExemptEncryption = NO`, supported orientations portrait + landscape (not
   upside-down), no ATS exception in release (all origins are HTTPS); the debug-only
-  localhost-scoped `NSAllowsLocalNetworking` exception arrives with the networking phase (IOS3,
+  localhost-scoped `NSAllowsLocalNetworking` exception arrives with the sync client (IOS10,
   §5.5) and never ships in release.
 - `SWIFT_TREAT_WARNINGS_AS_ERRORS = YES` for the app target.
 - Simulator builds: `CODE_SIGNING_ALLOWED=NO`; device builds read the team from the gitignored
@@ -280,7 +286,7 @@ Rules:
 | `assets/placeholders/cover_placeholder.jpg` | `Assets.xcassets` | detail/cover fallback |
 | `assets/placeholders/thumb_placeholder.png` | `Assets.xcassets` | search row fallback |
 | `assets/app_icon/mosaic_icon.png` | `AppIcon` (1024×1024) | app icon |
-| `../../mosaic/docs/screenshots/*.jpg` | `docs/screenshots/` (reference only) | visual reference |
+| `../../mosaic/docs/screenshots/*.jpg` | — (not copied) | layout reference only; `docs/screenshots/` holds the native captures for the README |
 | Inter (OFL) 400/500/600/700 — official Inter release (not in `../mosaic`; it fetched fonts at runtime) | `Resources/Fonts/` + `UIAppFonts` | replaces runtime `google_fonts` download |
 
 ---
@@ -527,7 +533,7 @@ Use the system glass APIs (iOS 26) rather than re-implementing blur:
 
 | Surface | Treatment |
 |---|---|
-| Tab bar | native `UITabBarController` glass bar (ADR 0023); `.tabBarMinimizeBehavior(.onScrollDown)` so the grid gains height while scrolling |
+| Tab bar | native `TabView` tab bar (glass); `.tabBarMinimizeBehavior(.onScrollDown)` so the grid gains height while scrolling |
 | Navigation bar / toolbar | native glass; `ToolbarSpacer` grouping; glass button style for icon actions |
 | Sort + filter cluster | `GlassEffectContainer` with two glass buttons (keeps adjacent glass from double-blurring) |
 | Sheets (filters, pairing, account) | native sheet with glass chrome, `.presentationDetents` |
@@ -731,9 +737,10 @@ UI layer (`xcodebuild test`, simulator):
 
 14. `MosaicTests`: view-model state machines (search: empty → loading → results/error, retry,
     paging append, added-set toggling; detail: pending → complete, failed → retry, action
-    failures) and `ItemShare` text/file fallbacks, with fake repositories and services.
-15. `MosaicUITests`: one smoke test — launch, switch all 4 tabs, open Settings, toggle theme,
-    relaunch with `-uiTestSeed` and confirm one seeded card opens the detail screen.
+    failures) and `ShareItem`/`ShareFiles` two-item fallbacks, with fake repositories and services.
+15. `MosaicUITests` (10 flows): launch and four working tabs, the unopenable-database failure
+    screen, seeded shelf and sort, the filter sheet, per-tab buckets, a status change and delete,
+    search add/remove, the empty shelf and its plus routing, XXXL legibility, and Settings/About.
 16. Opt-in exit test `LiveAPITests` (`MOSAIC_LIVE_API=1`): auth + one IGDB search + one OL
     search + work + edition, asserting non-empty results. Replaces `hurl/`; never runs by
     default.
@@ -779,9 +786,10 @@ The rule is project-wide (`AGENTS.md` §9): every phase ends with a one-paragrap
 | IOS4 | composition root, dependency injection, app lifecycle | swap NoopSync for a fake that fails, confirm offline still works |
 | IOS5 | custom layout, Dynamic Type, VoiceOver | run XXXL + VoiceOver on the grid and fix every clip |
 | IOS6 | debounce, task cancellation, pagination | two out-of-order stubs; assert the newer query wins |
-| IOS7 | Transferable, file sharing, state machines | share without a cover and with a 404 image |
+| IOS7 | Transferable, share items, state machines | share without a cover and with a 404 image |
 | IOS8a | file formats, schema versioning, all-or-nothing import | export, edit one item's status in the file, re-import and prove the file wins; break one item and prove nothing changed |
 | IOS8b | destructive UX, accessibility audit | make delete-all fail with a pending conflict and check the refusal copy |
+| IOS9 | release engineering, TestFlight, App Privacy | archive and upload an internal build, answer App Privacy from the manifest, and open the hosted policy link from the build |
 | IOS10 | sync protocol, CAS retries, conflict reasoning, key rotation | force a 409 with two simulators, then a real conflict; rotate the key and prove old ciphertext is unreadable |
 | IOS11 | observability, SLOs, backup/restore | restore a dump into a clean container and diff item counts |
 
@@ -865,10 +873,11 @@ the selected source.
 
 ### IOS7 — Detail feature
 
-Deliver: `Features/Detail/*`, `ItemShare` `Transferable`, delete confirmation, retry state.
+Deliver: `Features/Detail/*`, `ShareItem` (a `String` text item plus a cover item), delete
+confirmation, retry state.
 
-Gate: tests for pending/failed/retry/complete; share produces a non-empty text and (when the
-image stub succeeds) a file; delete pops and removes the row.
+Gate: tests for pending/failed/retry/complete; share produces a non-empty text item and (when the
+image stub succeeds) a cover item; delete pops and removes the row.
 
 ### IOS8a — Settings, About, export/import (closes M1)
 
@@ -928,8 +937,8 @@ expiry/backoff covered by tests.
 
 ### IOS11 — Portfolio packaging
 
-Deliver: root `README.md` (badges, GIF, 3-line pitch, quickstart), `docs/architecture.md` +
-`docs/adr/`, `SECURITY.md`, `CHANGELOG.md`, `Makefile`, status page + uptime badge, privacy/ToS
+Deliver: root `README.md` (badges, GIF, 3-line pitch, quickstart), `docs/architecture.md` and its
+ADR index, `SECURITY.md`, `CHANGELOG.md`, `Makefile`, status page + uptime badge, privacy/ToS
 pages, demo mode (seeded collection, no network), `v1.0.0` tag with screenshots, and a short
 case study.
 

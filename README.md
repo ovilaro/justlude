@@ -11,12 +11,13 @@ collection is encrypted on the device before it is uploaded, and the server cann
 payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
 Settings/About/export-import (**IOS8a**) are done. The app builds, the package's 109 tests pass,
-and the device suite runs **60 unit tests and 10 UI tests** green. **IOS8 is split**: IOS8a
+and the device suite ran green on `a56caa8` — **60 unit tests and 10 UI tests** — before the app-id
+rename. **IOS8 is split**: IOS8a
 (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code.
 
-Three hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
+Four hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
 Refresh Date, the delete confirmation and an empty share — and all eight are fixed. Round 2
 re-tested those fixes and found **four follow-ups**, all fixed: the tab bar's late return (a UIKit
@@ -26,7 +27,7 @@ row's control. Round 3, on the round-2 build, found **two follow-ups**: the bar 
 fast on a slow interactive pop (the shell is back on the SwiftUI `TabView` with an always-visible
 bar and a pop on status change, verified on the device and committed (`a56caa8`); ADR 0023
 reversed) and the Pages deploy failed until Pages was enabled in the repository settings (done, no
-code change). A fourth review, on the round-3 build, raised **two items, both still proposed**: book
+code change). A fourth pass, on the round-3 build, raised **two items, both still proposed**: book
 covers that fall back to Open Library's slow OLID redirect, and a status change that should land on
 the new status tab. Neither blocks the cut on its own.
 **AND0** (Android) and **SER1** (sync service) have not started. The documents in
@@ -36,13 +37,13 @@ the new status tab. Neither blocks the cut on its own.
 
 ## Screenshots
 
-iPhone, iOS 26 — shelf, search, filters and sort, game and book detail, Settings; the dark theme
+iPhone, iOS 27 — shelf, search, filters and sort, game and book detail, Settings; the dark theme
 comes last.
 
 <p align="center">
   <img src="docs/screenshots/shelf-light.jpg" width="240" alt="The Not Started shelf: a masonry grid of game and book covers">
   <img src="docs/screenshots/shelf-scrolled.jpg" width="240" alt="The same shelf scrolled, with several games and books">
-  <img src="docs/screenshots/search-results.jpg" width="240" alt="Search results for a game, with a scope control and an add button per result">
+  <img src="docs/screenshots/search-results.jpg" width="240" alt="Search results for a game, with add and remove controls on each result">
 </p>
 <p align="center">
   <img src="docs/screenshots/filter-sheet.jpg" width="240" alt="The filter sheet with Games and Books toggles">
@@ -62,8 +63,6 @@ comes last.
   <img src="docs/screenshots/detail-dark-top.jpg" width="240" alt="A detail screen in dark mode: cover, status control and description">
   <img src="docs/screenshots/detail-dark-bottom.jpg" width="240" alt="The dark-mode detail continued: storyline and metadata">
 </p>
-
-## What it does
 
 ## What it does
 
@@ -105,7 +104,10 @@ ADR 0023), the share now a `String` item plus a separate cover, the privacy poli
 GitHub Pages and linked from the app, and the search removal confirmation moved onto the row's
 control. A third pass, [iOS round 3](docs/qa/ios-2026-12-12-m1-round-3.md), found the bar's return
 out of step on a slow interactive pop — fixed by the SwiftUI shell again, an always-visible bar and
-a status change that pops the detail.
+a status change that pops the detail. A fourth pass,
+[iOS round 4](docs/qa/ios-2026-12-12-m1-round-4.md), raised two items that are still proposed: book
+covers that fall back to Open Library's slow OLID redirect, and a status change that should land on
+the new status tab.
 
 ## How it works
 
@@ -144,6 +146,7 @@ mosaic-native/
 ├── android/    Jetpack Compose app (Hilt, Retrofit, Room)
 ├── server/     sync API (TypeScript, Fastify, Zod, Postgres)
 ├── shared/     contract: SQL schema, payload schema, fixtures (OpenAPI at SER1)
+├── site/       GitHub Pages: landing page and privacy policy
 └── docs/       architecture, plans, parity, QA, publishing
 ```
 
@@ -162,6 +165,7 @@ mosaic-native/
 | [`docs/server-plan.md`](docs/server-plan.md) | server implementation brief: tasks, CI, acceptance gates |
 | [`docs/publishing.md`](docs/publishing.md) | repo hygiene and the release audit |
 | [`docs/licenses.md`](docs/licenses.md) | third-party libraries, assets and infrastructure Mosaic includes, with licences |
+| [`site/`](site/) | GitHub Pages: the landing page and the hosted privacy policy |
 | [`docs/learning/`](docs/learning) | one note per finished phase: concepts covered and an exercise |
 | [`docs/machine-setup.example.md`](docs/machine-setup.example.md) | template for the gitignored per-machine tool notes |
 | [`AGENTS.md`](AGENTS.md) | rules for contributors and AI agents working in this repo |
@@ -216,7 +220,7 @@ working when those trees exist.
 
 | Track | Phases | Milestone |
 |---|---|---|
-| iOS | IOS0a–IOS11 | TestFlight after the M1 QA round; App Store after IOS9 |
+| iOS | IOS0a–IOS11 | TestFlight after the M1 QA rounds; App Store after IOS9 |
 | Sync service | SER1–SER9 | two devices converging |
 | Android | AND0–AND9 | offline app, then sync |
 

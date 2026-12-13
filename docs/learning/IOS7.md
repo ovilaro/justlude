@@ -12,14 +12,16 @@ upstream fields survive, and `display` is recomputed once at write time. Everyth
 `BookDetailFetching` seam, so `swift test` exercises pending → complete, failed → retry, a missing
 row and every action failure without a URLSession.
 
-Sharing is a `Transferable` whose cover is prefetched when the screen opens: the image download is
-raced against a 10 s timeout, downsampled to 1200 px through ImageIO and JPEG-encoded once, and the
-share sheet then exports plain file writes. That split matters: a representation that performs
-network I/O at export time can throw, and a throwing representation can take the whole share down
-with it — including the text. So the screen picks between two values, a `.txt` + `.jpg` pair when the
-prefetch succeeded and a text-only `.txt` otherwise; a missing, 404 or timed-out cover degrades to
-text with no failed export (parity row 17). `AsyncImage` and the prefetch share `URLCache.shared`,
-so the cover a card already displayed is not downloaded a second time. The status picker, Refresh Date, delete confirmation and
+Sharing is two `Transferable` items rather than one item with two representations: the text is a
+`String` (`ShareItem.text`, exported as plain text) and the prefetched cover is a separate
+`ShareItem.cover` (JPEG data). That matters because a receiver picks one representation per item,
+so a combined item arrived as a `.txt` on iMessage and as nothing on WhatsApp (round 2 #2); text
+first also means a single-item receiver takes the message. The cover is prefetched when the screen
+opens: the download is raced against a 10 s timeout, downsampled to 1200 px through ImageIO and
+JPEG-encoded once, so the share sheet's export never touches the network. A missing, 404 or
+timed-out cover degrades to the text alone with no failed export (parity row 17). `AsyncImage` and
+the prefetch share `URLCache.shared`, so the cover a card already displayed is not downloaded a
+second time. The status picker, Refresh Date, delete confirmation and
 every error are store writes with typed failures; the picker reverts and an alert names the action if
 the write fails. The grid gained a `NavigationLink`; moving the accessibility identifier from the card
 to the link was the one surprise, because a link merges its label into a single element and the old
