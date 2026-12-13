@@ -123,9 +123,7 @@ pass either way.
 
 ## 3. Store setup and the build — about 45 minutes
 
-The bundle id is **`app.ovilaro.justlude`** (rename committed in `d4e9414`: `Signing.xcconfig`,
-`project.yml`, the logger subsystems and the docs that name the id). The old development id is
-unused and needs no cleanup; account state lives in the machine note.
+The bundle id is **`app.ovilaro.justlude`** — renamed twice, `d4e9414` then `6cb0e4e`, touching `Signing.xcconfig`, `project.yml`, the logger subsystems and the docs that name the id. The old development id is unused and needs no cleanup; account state lives in the machine note.
 
 1. **Register `app.ovilaro.justlude`** under the paid team — a new string no other team holds.
 2. **App Store Connect record:** iOS, name `JustLude`, bundle ID `app.ovilaro.justlude`, SKU
