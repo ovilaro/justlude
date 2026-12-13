@@ -13,6 +13,7 @@ android/  Jetpack Compose app (Hilt, Retrofit, Room)
 server/   sync API (TypeScript, Fastify, Zod, Postgres)
 shared/   the contract: OpenAPI, SQL schema, payload schema, fixtures
 site/     GitHub Pages: landing page and privacy policy
+assets/   source art: the app-icon master and its two backgrounds
 docs/     architecture, STATUS, plans, parity, QA, publishing
 ```
 

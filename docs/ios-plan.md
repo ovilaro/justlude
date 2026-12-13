@@ -285,7 +285,6 @@ Rules:
 | `assets/icons/sort-*.svg` (4) | `Assets.xcassets` (SVG is supported as a vector image set, template rendering) | sort menu rows — keeps exact iconography |
 | `assets/placeholders/cover_placeholder.jpg` | `Assets.xcassets` | detail/cover fallback |
 | `assets/placeholders/thumb_placeholder.png` | `Assets.xcassets` | search row fallback |
-| `assets/app_icon/mosaic_icon.png` | `AppIcon` (1024×1024) | app icon |
 | `../../mosaic/docs/screenshots/*.jpg` | — (not copied) | layout reference only; `docs/screenshots/` holds the native captures for the README |
 | Inter (OFL) 400/500/600/700 — official Inter release (not in `../mosaic`; it fetched fonts at runtime) | `Resources/Fonts/` + `UIAppFonts` | replaces runtime `google_fonts` download |
 
@@ -682,8 +681,18 @@ Dedicated screens (not a toggle):
 
 ### 9.9 Icon and launch
 
-- App icon from the existing `mosaic_icon.png` art, exported through **Icon Composer** as a
-  layered iOS 26 icon (light, dark, tinted variants) — a modern signal, and free polish.
+- App icon generated with ChatGPT for the project: the illustrated "box of media" master
+  lives in [`assets/icon/`](../assets/icon/) — `icon1.png` (the box with the spark burst)
+  flattened on `icon-bg-light.png` for the default appearance and on `icon-bg-dark.png` for
+  dark, at 72 % of the canvas so the box clears the squircle's bottom curve. Both are exported
+  at 1024 × 1024, sRGB, without an alpha channel, into the `AppIcon` set as `mosaic_icon.png`
+  and `mosaic_icon_dark.png`. No Icon Composer layer is involved; the artwork is a single
+  flattened image per appearance.
+- The icon is deliberately detailed: at the 180 px the system renders it still reads, and the
+  pale cardboard box against the dark field carries the silhouette at 60 px. Android reuses
+  the same master for its adaptive layers when AND0 lands.
+- The tinted appearance is not supplied yet, so iOS derives it from the default artwork. If
+  that reads as mud on device, the fix is a single-tone silhouette of the box, not a redraw.
 - Launch screen: `scaffold` background with the glyph, no spinner (bootstrap is fast and the
   splash state already renders progress if needed).
 
