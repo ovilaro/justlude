@@ -1,4 +1,4 @@
-# Mosaic
+# JustLude
 
 A local-first catalog for your games and books. Native **iOS** and **Android** clients, an
 optional **end-to-end encrypted** sync service, and no account required.
@@ -15,7 +15,8 @@ and the device suite ran green on `a56caa8` — **60 unit tests and 10 UI tests*
 rename. **IOS8 is split**: IOS8a
 (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
-application code.
+application code. The project was named **Mosaic** until 2026-12-14, after the Flutter app it
+rewrites; that reference app keeps the name.
 
 Four hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
@@ -141,7 +142,7 @@ Three deliberate choices shape everything:
 ## Repository layout
 
 ```
-mosaic-native/
+justlude/
 ├── ios/        SwiftUI app + MosaicCore package (models, store, networking; sync at IOS10)
 ├── android/    Jetpack Compose app (Hilt, Retrofit, Room)
 ├── server/     sync API (TypeScript, Fastify, Zod, Postgres)
@@ -166,7 +167,7 @@ mosaic-native/
 | [`docs/sync-service.md`](docs/sync-service.md) | sync protocol, crypto, threat model, accounts, quotas |
 | [`docs/server-plan.md`](docs/server-plan.md) | server implementation brief: tasks, CI, acceptance gates |
 | [`docs/publishing.md`](docs/publishing.md) | repo hygiene and the release audit |
-| [`docs/licenses.md`](docs/licenses.md) | third-party libraries, assets and infrastructure Mosaic includes, with licences |
+| [`docs/licenses.md`](docs/licenses.md) | third-party libraries, assets and infrastructure JustLude includes, with licences |
 | [`site/`](site/) | GitHub Pages: the landing page and the hosted privacy policy |
 | [`docs/learning/`](docs/learning) | one note per finished phase: concepts covered and an exercise |
 | [`docs/machine-setup.example.md`](docs/machine-setup.example.md) | template for the gitignored per-machine tool notes |
@@ -193,7 +194,7 @@ extractable; that is accepted for this personal app. If it is ever distributed b
 use, IGDB authentication moves behind a small proxy instead.
 
 Device builds read the signing team from the gitignored `ios/Local.xcconfig` (see
-[`docs/ios-plan.md`](docs/ios-plan.md) §4.3). The app id is `app.ovilaro.mosaic` on both
+[`docs/ios-plan.md`](docs/ios-plan.md) §4.3). The app id is `app.ovilaro.justlude` on both
 platforms — letters, digits and dots are the characters both stores accept — with `.tests` and
 `.uitests` for the iOS test bundles.
 

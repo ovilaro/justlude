@@ -85,7 +85,7 @@ Before the first external build:
 
 - **Test Information** in App Store Connect: a short beta app description and a feedback address.
 - A **hosted privacy-policy URL**:
-  <https://ovilaro.github.io/mosaic-native/privacy/>. The page ships in `site/privacy/` and is
+  <https://ovilaro.github.io/justlude/privacy/>. The page ships in `site/privacy/` and is
   deployed by `.github/workflows/pages.yml`; the app links to it from the privacy screen (round 2
   #3). Pages is enabled (Settings → Pages → Source: GitHub Actions), so `site/**` pushes on `main`
   publish the page; the same URL goes in App Store Connect → App Information. QA round 3 #2

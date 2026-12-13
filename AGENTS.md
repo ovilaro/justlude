@@ -5,7 +5,7 @@ document that owns the area you are touching.
 
 ## 1. What this repository is
 
-One monorepo for the native Mosaic clients and their sync service:
+One monorepo for the native JustLude clients and their sync service:
 
 ```
 ios/      SwiftUI app + MosaicCore Swift package (GRDB, URLSession, sync)
@@ -179,7 +179,7 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - `updated_at` is sync metadata; `modified_at` is user-facing.
 - Every write that changes content also updates `updated_at` and recomputes the `display` snapshot.
 - Deterministic ids: `UUIDv5(namespace, "<category>:<apiId>")` (`data-contract.md` §3).
-- App IDs: `app.ovilaro.mosaic` on both stores; the same string is valid as an iOS bundle id and
+- App IDs: `app.ovilaro.justlude` on both stores; the same string is valid as an iOS bundle id and
   an Android application id, and the test bundles add `.tests`/`.uitests`.
 
 ## 7. Testing bar

@@ -57,7 +57,7 @@ the rounds 1–2 checks held. The two round-4 items — cover IDs and the tab af
 are both small and neither is a release blocker; if they land, they join the one device pass that
 the app-id rename needs either way. Pages is enabled and the hosted privacy URL resolves. Then the
 external TestFlight prerequisites — test information, the privacy-policy URL
-(<https://ovilaro.github.io/mosaic-native/privacy/>), App Privacy answers — and the first external
+(<https://ovilaro.github.io/justlude/privacy/>), App Privacy answers — and the first external
 build through Beta App Review. The whole remaining cut — repo fixes, the three code findings from
 the 11 December external review, the round-4 fixes, the device pass and the store steps — is
 written up in [`m1-testflight-cut.md`](m1-testflight-cut.md); its private facts live in the
