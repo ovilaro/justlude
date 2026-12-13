@@ -307,7 +307,7 @@ Rules:
   Postgres source, client SDKs Apache-2.0, self-hostable) and Couchbase Lite (JSON documents,
   client-server and P2P) both assume a local SQLite/document store with an explicit schema. The
   project instead owns a small HTTP service (ADR 0006) because it needs no email/password
-  credentials, keeps the server blind, and is a portfolio-grade learning artefact — but the
+  credentials, keeps the server blind, and is a strong learning artefact — but the
   SQLite schema keeps both alternatives available if the service ever becomes a burden.
 - **Cross-platform schema parity is the deciding argument:** the same DDL works in Room on
   Android. That is exactly the user's stated goal.
@@ -935,12 +935,11 @@ rotation and delete-all are refused while it is pending; a 409 is retried and co
 key stores garbage that fails to decrypt and is reported as "no data for this key", not a crash;
 expiry/backoff covered by tests.
 
-### IOS11 — Portfolio packaging
+### IOS11 — Release packaging
 
 Deliver: root `README.md` (badges, GIF, 3-line pitch, quickstart), `docs/architecture.md` and its
 ADR index, `SECURITY.md`, `CHANGELOG.md`, `Makefile`, status page + uptime badge, privacy/ToS
-pages, demo mode (seeded collection, no network), `v1.0.0` tag with screenshots, and a short
-case study.
+pages, demo mode (seeded collection, no network) and the `v1.0.0` tag with screenshots.
 
 Gate: a reviewer can clone, run `make bootstrap && make test`, take a screenshot, and read the
 architecture without asking a question; the repo is legible in five minutes.
@@ -967,10 +966,10 @@ rather than one long march:
 
 | Milestone | Content | Why now |
 |---|---|---|
-| **M1 — TestFlight** | IOS0a–IOS7 + IOS8a (Settings, About, export/import). Complete offline collection app that can restore itself from a file. | something real to show and to put on a CV, months before the service exists |
+| **M1 — TestFlight** | IOS0a–IOS7 + IOS8a (Settings, About, export/import). Complete offline collection app that can restore itself from a file. | a complete, shippable offline app months before the service exists |
 | **M2 — live sync** | service SER1–SER7, then IOS10 (client). Two paired simulators converge. | the headline technical story |
 | **M3 — App Store** | IOS8b (danger zone, sync settings polish, accessibility), IOS9 QA, store metadata | public release, AGPL publication |
-| **M4 — portfolio** | IOS11 packaging, SER8–SER9 observability/DR, Android next | the polished narrative + second platform |
+| **M4 — release polish** | IOS11 packaging, SER8–SER9 observability/DR, Android next | the finished packaging + second platform |
 
 Nothing in M1 depends on the server, and nothing in M2 changes M1's screens except adding the
 Settings → Sync section, which IOS8b then polishes.

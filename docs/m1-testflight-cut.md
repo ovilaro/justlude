@@ -145,7 +145,7 @@ unused and needs no cleanup; account state lives in the machine note.
 9. **Date the cut.** Builds expire after 90 days; note the date in `STATUS.md`.
 
 TestFlight external testing does **not** require App Store screenshots; those belong to the App
-Store submission. Screenshots are a *portfolio* task, not an M1 gate.
+Store submission.
 
 ### If something goes wrong
 
@@ -157,7 +157,7 @@ Store submission. Screenshots are a *portfolio* task, not an M1 gate.
 | Upload rejected for a missing agreement | ASC agreements not accepted | accept in *Agreements, Tax, and Banking* |
 | Beta App Review rejection | metadata or policy mismatch | description, policy page and App Privacy answers already say "no account, no analytics, no tracking" — keep them aligned |
 
-## 4. Portfolio packaging — after the cut, 2–3 h
+## 4. After the cut — repo polish, 2–3 h
 
 1. **Screenshots — done.** Thirteen device captures are committed under `docs/screenshots/`
    (520 px wide, JPEG, 2.2 MB total) and all of them render in the README, dark theme last; the
@@ -165,12 +165,6 @@ Store submission. Screenshots are a *portfolio* task, not an M1 gate.
 2. **README hero:** the status line already tells the truth and the gallery is in; add one
    paragraph on *why* (native rewrite of the Flutter Mosaic; contract-first so both clients cannot
    drift).
-3. **Portfolio site:** a native page (or a section on `mosaic.html`) with the TestFlight link, the
-   architecture diagram from [`architecture.md`](architecture.md), and the "what I decided vs.
-   what the agents did" story — the same honest framing as the Flutter page.
-4. **CV:** one bullet under Mosaic — native iOS 26 in Swift 6, shared data contract, encrypted
-   sync spec, agent-driven workflow with owner review. Add the TestFlight link once external
-   testing is open.
 
 ## 5. Definition of done for M1
 
@@ -183,7 +177,6 @@ Store submission. Screenshots are a *portfolio* task, not an M1 gate.
       tracked file.
 - [ ] The three code findings from the 11 December review (§1b) are fixed and their tests are
       green.
-- [ ] Portfolio page (or section) live with a screenshot and the TestFlight link.
 
 ## 6. Deferred decisions from the 12 December review — record, don't schedule
 
