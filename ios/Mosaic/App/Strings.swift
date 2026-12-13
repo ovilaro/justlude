@@ -4,7 +4,7 @@ import MosaicCore
 /// Every user-visible string in the app (docs/ios-plan.md §2). English only for
 /// v1; keeping them in one place makes a later String Catalog migration cheap.
 enum Strings {
-    static let appName = "Mosaic"
+    static let appName = "JustLude"
 
     // Tabs
     static let notStarted = "Not Started"
@@ -138,7 +138,7 @@ enum Strings {
     static let versionUnavailable = "—"
 
     // Settings: About (IOS8a)
-    static let aboutMosaic = "About Mosaic"
+    static let aboutMosaic = "About JustLude"
     static let madeByAuthor = "Made by Oriol Vilaró"
     static let sourceCode = "Source Code"
     static let copyright = "© 2026 Oriol Vilaró · AGPL-3.0"
@@ -157,11 +157,11 @@ enum Strings {
     static let igdbURL = URL(string: "https://www.igdb.com")
     static let openLibraryURL = URL(string: "https://openlibrary.org")
     static let agplURL = URL(string: "https://www.gnu.org/licenses/agpl-3.0.html")
-    static let repositoryURL = URL(string: "https://github.com/ovilaro/mosaic-native")
+    static let repositoryURL = URL(string: "https://github.com/ovilaro/justlude")
     /// The canonical policy, hosted from `site/privacy/` by GitHub Pages (round 2
     /// #3). The same URL goes into App Store Connect's Privacy Policy field.
     static let privacyPolicyURL = URL(
-        string: "https://ovilaro.github.io/mosaic-native/privacy/"
+        string: "https://ovilaro.github.io/justlude/privacy/"
     )
     static let privacyOnline = "Read the full policy online"
     static let privacyOnlineNote = """
@@ -183,9 +183,9 @@ enum Strings {
     static let exportFailedMessage = "Your collection was not changed. Please try again."
     static let importFailedTitle = "Couldn't import that file"
     static let importInvalidFileMessage =
-        "This isn't a valid Mosaic collection file. Nothing was changed."
+        "This isn't a valid JustLude collection file. Nothing was changed."
     static let importFutureVersionMessage = """
-        This backup was made by a newer version of Mosaic. Nothing was changed.
+        This backup was made by a newer version of JustLude. Nothing was changed.
         """
     static let importReadFailedMessage =
         "That file couldn't be read. Nothing was changed."
@@ -227,13 +227,13 @@ enum Strings {
 
     // Privacy (IOS8a)
     static let privacyIntro = """
-        Mosaic keeps your collection on this device. It has no account, no analytics \
+        JustLude keeps your collection on this device. It has no account, no analytics \
         and no tracking.
         """
     static let privacyCollectionTitle = "Your collection"
     static let privacyCollectionBody = """
         Games, books, statuses, dates and recent searches are stored in a database on \
-        this device. An export file is created only when you ask for one, and Mosaic \
+        this device. An export file is created only when you ask for one, and JustLude \
         never uploads it.
         """
     static let privacyCoversTitle = "Covers and search"
@@ -265,7 +265,7 @@ enum Strings {
 
     // Bootstrap
     static let loading = "Loading your collection…"
-    static let bootstrapTitle = "Mosaic couldn't start"
+    static let bootstrapTitle = "JustLude couldn't start"
     static let bootstrapMessage = """
         Your collection couldn't be opened. Nothing has been deleted. Try again, \
         and if it keeps happening, restart the app.

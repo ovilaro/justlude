@@ -4,7 +4,7 @@ import MosaicCore
 import os
 
 private let uiTestLogger = Logger(
-    subsystem: "app.ovilaro.mosaic",
+    subsystem: "app.ovilaro.justlude",
     category: "uitest"
 )
 
@@ -33,7 +33,7 @@ extension AppEnvironment {
     /// UI-test settings live in their own suite, cleared on every launch, so a
     /// previous test's sort order or filter cannot change the next one.
     static func uiTestDefaults() -> UserDefaults {
-        let suite = "app.ovilaro.mosaic.uitests"
+        let suite = "app.ovilaro.justlude.uitests"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         defaults.removePersistentDomain(forName: suite)
         return defaults

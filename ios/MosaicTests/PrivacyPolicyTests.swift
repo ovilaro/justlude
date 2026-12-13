@@ -13,7 +13,7 @@ final class PrivacyPolicyTests: XCTestCase {
         // `URL.path` drops the trailing slash; compare the public URL itself.
         XCTAssertEqual(
             url.absoluteString,
-            "https://ovilaro.github.io/mosaic-native/privacy/"
+            "https://ovilaro.github.io/justlude/privacy/"
         )
     }
 }

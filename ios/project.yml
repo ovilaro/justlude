@@ -40,7 +40,7 @@ targets:
     info:
       path: Mosaic/Info.plist
       properties:
-        CFBundleDisplayName: Mosaic
+        CFBundleDisplayName: JustLude
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
@@ -70,7 +70,7 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.mosaic.tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.justlude.tests
         GENERATE_INFOPLIST_FILE: YES
     configFiles:
       Debug: Signing.xcconfig
@@ -86,7 +86,7 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.mosaic.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.justlude.uitests
         GENERATE_INFOPLIST_FILE: YES
     configFiles:
       Debug: Signing.xcconfig

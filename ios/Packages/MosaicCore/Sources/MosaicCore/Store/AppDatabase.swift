@@ -3,7 +3,7 @@ import GRDB
 import os
 
 /// Store diagnostics. Ids and error kinds only: never a payload or its content.
-private let logger = Logger(subsystem: "app.ovilaro.mosaic", category: "store")
+private let logger = Logger(subsystem: "app.ovilaro.justlude", category: "store")
 
 /// Store failures. Every one is typed and recoverable: a corrupt row is skipped
 /// (or surfaced), never a crash (parity.md row 11).
