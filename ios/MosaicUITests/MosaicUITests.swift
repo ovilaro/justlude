@@ -42,7 +42,7 @@ final class MosaicUITests: XCTestCase {
         app.launch()
 
         XCTAssertTrue(
-            app.staticTexts["Mosaic couldn't start"].waitForExistence(timeout: 10)
+            app.staticTexts["JustLude couldn't start"].waitForExistence(timeout: 10)
         )
         XCTAssertTrue(app.buttons["Try Again"].exists)
     }

@@ -69,7 +69,7 @@ struct SettingsView: View {
             isPresented: $showingExporter,
             document: document,
             contentType: .json,
-            defaultFilename: "Mosaic Collection"
+            defaultFilename: "JustLude Collection"
         ) { result in
             exportCompleted(result)
         }
