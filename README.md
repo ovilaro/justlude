@@ -16,7 +16,8 @@ build. **IOS8 is split**: IOS8a
 (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14, after the Flutter app it
-rewrites; that reference app keeps the name.
+rewrites; that reference app keeps the name. The rename also steps aside from a name another
+media tracker already uses and that the App Store treats as taken.
 
 Four hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,

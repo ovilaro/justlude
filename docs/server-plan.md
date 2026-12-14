@@ -1,4 +1,4 @@
-# Mosaic Server — Implementation Plan
+# JustLude Server — Implementation Plan
 
 Implementation brief for `server/`. The authoritative behaviour lives in
 [`sync-service.md`](sync-service.md); this document is the order of work, file ownership,
@@ -73,7 +73,7 @@ server/
 │   ├── telemetry/{logger.ts,metrics.ts}
 │   ├── admin.ts                       # CLI: delete <account-id> | gc
 │   └── migrate.ts                     # apply migrations (compose one-shot)
-├── migrations/                        # 001_initial.sql, 002_…, forward-only
+├── migrations/                        # 0001_initial.sql, 0002_…, forward-only
 ├── test/
 │   ├── helpers/{db.ts,app.ts,factory.ts}
 │   ├── health.test.ts  account.test.ts  state.test.ts  rotation.test.ts
@@ -183,7 +183,8 @@ root `.gitignore`).
 ## 7. Task breakdown
 
 Each task ends with: `pnpm typecheck && pnpm lint && pnpm test` green, and the acceptance command
-in the task. Tasks are ordered; SER1–SER3 can run while the iOS app is being scaffolded.
+in the task. Tasks are ordered; nothing in SER1–SER3 depends on the client code (IOS0a–IOS8a are
+done), so the server track can run independently of iOS and Android work.
 
 Milestone mapping from `sync-service.md` §11: **SER1–SER3**, **SER4–SER7**, **SER8–SER9**.
 

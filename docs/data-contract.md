@@ -1,4 +1,4 @@
-# Mosaic — Data Contract (v1)
+# JustLude — Data Contract (v1)
 
 The contract every client and the service must honour. If iOS and Android disagree with this
 document, the document wins. Changes are made here first, in `shared/`, with the fixtures
@@ -515,14 +515,14 @@ shared/
         ├── case-09-tombstone-wins.json           # clean vs newer remote tombstone → deletion applies
         └── case-10-keep-remote.json              # keep-remote adopts the tombstone, keeps local payload
     └── export/
-        ├── collection.json             # 3 items (game, book, one tombstone), schemaVersion 1
+        ├── collection.json             # 4 items (3 live, one tombstone), schemaVersion 1
         ├── replace-before.json         # local rows for the replace case: present, absent, tombstoned
         ├── replace-after.json          # expected live set after importing collection.json
         └── reject-bad-item.json        # one malformed item → the whole file is refused
 ```
 
-The five `api/` files without a suffix are verbatim responses copied from `../mosaic`
-(`lib/services/examples` and `test/fixtures`); only the search `q` was normalised. The other three
+The four `api/` files without a suffix are verbatim responses copied from `../mosaic`
+(`lib/services/examples` and `test/fixtures`); only the search `q` was normalised. The other four
 are the same shapes with one deliberate variation each, because both serializers must survive them
 (`description`/`first_sentence` as object or string, `contributions` as strings or objects, absent
 search arrays). None contains account, device or personal data.

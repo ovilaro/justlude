@@ -121,6 +121,10 @@ pass either way.
 - The hosted privacy link opens from Settings.
 - Covers render in airplane mode; both themes look right.
 - The app id reads `app.ovilaro.justlude` on the device (Settings → About / device install screen).
+- The failure screen reads "JustLude couldn't start" — force it by launching with the debug
+  argument (`xcrun devicectl device process launch --device <udid> app.ovilaro.justlude --
+  -mosaicDatabasePath /dev/null/mosaic.sqlite`) — and the export dialog's default name reads
+  "JustLude Collection". Both checked on the device, 14 December.
 - Result: if something is found, open a dated `docs/qa/` round; if not, say "pass" in `STATUS.md`.
 
 ## 3. Store setup and the build — about 45 minutes
