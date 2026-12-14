@@ -5,7 +5,7 @@ IDs, certificates, device inventory) live in the gitignored `.machine/<hostname>
 this document is the public, sanitised copy.
 
 **State:** the iOS slice IOS0a–IOS8a is complete. Fast lane 109 tests green, contract verifier
-green (1,303 checks), device suite last green at 60 unit + 10 UI (QA round 3), hosted privacy URL
+green (1,303 checks), device suite green on the renamed build (60 unit + 10 UI, 14 December), hosted privacy URL
 live. Two external reviews (11 and 12 December) found **no Critical or High defects**; their
 three code findings are folded in below as §1b, and nothing they found reorders this plan. Both
 reviews ran on Linux and executed no tests — the pre-cut test run (§1b step 4, §2) is what makes
@@ -44,10 +44,12 @@ and can run at any point.
 
 ## 1b. Code findings from the 11 December external review — ~1–2 h
 
-Three findings, re-verified line-by-line against the tree on 13 December: no code has changed
-since `c45715c` (only docs commits), so all three still stand. Fix them before the archive —
-each is small, none touches the data contract, and F-1 directly de-risks the TestFlight cohort's
-first impression on a flaky connection.
+Three findings, re-verified against the tree: they were confirmed on 13 December, and the logic
+they name has not changed since — the icon and rename commits touched only a logger subsystem
+string in `DetailViewModel` and two user-facing strings in `SettingsView`, not the paths the
+findings describe — so all three still stand. Fix them before the archive — each is small, none
+touches the data contract, and F-1 directly de-risks the TestFlight cohort's first impression on
+a flaky connection.
 
 1. **F-1 (Medium) — no retry/backoff for Open Library 429/5xx.** `OpenLibraryClient.get`
    (`Networking/OpenLibraryClient.swift:131–146`) throws on the first non-2xx, so one transient
@@ -123,7 +125,9 @@ pass either way.
 
 ## 3. Store setup and the build — about 45 minutes
 
-The bundle id is **`app.ovilaro.justlude`** — renamed twice, `d4e9414` then `6cb0e4e`, touching `Signing.xcconfig`, `project.yml`, the logger subsystems and the docs that name the id. The old development id is unused and needs no cleanup; account state lives in the machine note.
+The bundle id is **`app.ovilaro.justlude`** — renamed twice, `d4e9414` then `6cb0e4e`, touching
+`Signing.xcconfig`, `project.yml`, the logger subsystems and the docs that name the id. The old
+development id is unused and needs no cleanup; account state lives in the machine note.
 
 1. **Register `app.ovilaro.justlude`** under the paid team — a new string no other team holds.
 2. **App Store Connect record:** iOS, name `JustLude`, bundle ID `app.ovilaro.justlude`, SKU

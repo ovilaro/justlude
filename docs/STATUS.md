@@ -26,8 +26,7 @@ file with the database untouched. The confirmation and result name added / repla
 a second import of the same file is a no-op. Device settings are never touched. `MosaicCore`
 carries `CollectionFile` and `CollectionTransferring`; the importer executes the shared
 `export/` vectors. The fast lane is green with **109 tests**; `xcodebuild build` is green, and the
-device suite ran green on `a56caa8` — **60 app unit tests and 10 UI tests** — before the app-id
-rename.
+device suite is green on `388c138` — **60 app unit tests and 10 UI tests** — after the rename.
 **IOS8 is split**: IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync
 settings polish, accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no
 Android or server application code.

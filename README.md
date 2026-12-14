@@ -11,8 +11,8 @@ collection is encrypted on the device before it is uploaded, and the server cann
 payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
 Settings/About/export-import (**IOS8a**) are done. The app builds, the package's 109 tests pass,
-and the device suite ran green on `a56caa8` — **60 unit tests and 10 UI tests** — before the app-id
-rename. **IOS8 is split**: IOS8a
+and the device suite is green on `388c138` — **60 unit tests and 10 UI tests** — on the renamed
+build. **IOS8 is split**: IOS8a
 (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14, after the Flutter app it
@@ -43,13 +43,11 @@ comes last.
 
 <p align="center">
   <img src="docs/screenshots/shelf-light.jpg" width="240" alt="The Not Started shelf: a masonry grid of game and book covers">
-  <img src="docs/screenshots/shelf-scrolled.jpg" width="240" alt="The same shelf scrolled, with several games and books">
   <img src="docs/screenshots/search-results.jpg" width="240" alt="Search results for a game, with add and remove controls on each result">
 </p>
 <p align="center">
   <img src="docs/screenshots/filter-sheet.jpg" width="240" alt="The filter sheet with Games and Books toggles">
   <img src="docs/screenshots/sort-menu.jpg" width="240" alt="The sort menu: by date added or modified, ascending or descending">
-  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings: appearance, About and export/import">
 </p>
 <p align="center">
   <img src="docs/screenshots/detail-game-top.jpg" width="240" alt="A game detail screen: cover, status control and description">
@@ -61,8 +59,12 @@ comes last.
   <img src="docs/screenshots/detail-book-metadata.jpg" width="240" alt="A book's metadata table: publisher, ISBN, pages and characters">
 </p>
 <p align="center">
+  <img src="docs/screenshots/shelf-scrolled.jpg" width="240" alt="The shelf scrolled in dark mode, with several games and books">
   <img src="docs/screenshots/detail-dark-top.jpg" width="240" alt="A detail screen in dark mode: cover, status control and description">
   <img src="docs/screenshots/detail-dark-bottom.jpg" width="240" alt="The dark-mode detail continued: storyline and metadata">
+</p>
+<p align="center">
+  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings in dark mode: appearance, About JustLude and export/import">
 </p>
 
 ## What it does
