@@ -77,6 +77,13 @@ is worse than a missing feature.
   or how something is built, update the README status line and every affected section **and** this
   file's “Current state” paragraph, ownership table and command examples in the same change. A
   stale status line is a bug, not documentation debt.
+- **Keep the repository's public face honest too.** The GitHub description and website field
+  describe what exists, not the plan. When a phase starts or ships something the one-liner does
+  not mention — Android, the sync service, TestFlight or the App Store, another rename — update
+  them in the same change, proposing the wording to the owner (repo settings are owner-only).
+  The check any agent can run from any machine:
+  `curl -s https://api.github.com/repos/ovilaro/justlude` and compare `description` and `homepage`
+  with the README status lines and this file; if they disagree, the description is stale.
 - **Track third-party licences.** Every dependency, bundled asset or infrastructure component
   updates `docs/licenses.md` (component, version, licence, where it is included) in the same
   change. Runtime components ship their licence text; nothing incompatible with AGPL-3.0
@@ -213,6 +220,8 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - [ ] `README.md` and `AGENTS.md` match the repository — status/current state, layout, commands and
       claims — not the plan; both updated if the change altered what exists, what is next, or how
       it is built.
+- [ ] The GitHub description and website field still describe what exists (§3 has the rule and
+      the one-command check).
 - [ ] `docs/licenses.md` updated for every new dependency or bundled asset, with a compatible
       licence and where it is included.
 - [ ] A hands-on device pass records its findings as a dated round in `docs/qa/` — symptom,

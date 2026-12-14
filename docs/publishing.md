@@ -57,6 +57,10 @@ comes first because the old value is already out.
 
 ## 3. Repository settings
 
+- The **description and website field** say what exists (currently: native iOS, offline-first, no
+  account, a port of the Flutter Mosaic — https://github.com/ovilaro/mosaic — and growing beyond
+  it; website <https://ovilaro.github.io/justlude/>). Update both in the same change that makes
+  them stale; `AGENTS.md` §3 makes this a rule and gives the check.
 - Enable **secret scanning + push protection** (GitHub → Settings → Code security).
 - Enable Dependabot/Renovate for npm/pnpm, Swift packages and Gradle.
 - Add `SECURITY.md` with a reporting address (a dedicated alias, not a personal inbox if you can
