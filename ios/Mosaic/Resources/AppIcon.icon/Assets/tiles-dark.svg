@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="178.7 178.7 666.7 666.7" width="1024" height="1024">
-<g id="masonry-tiles">
-    <rect x="280" y="280" width="210" height="266" rx="28" fill="none" stroke="#10B981" stroke-width="16"/>
-    <rect x="534" y="280" width="210" height="154" rx="28" fill="none" stroke="#F43F5E" stroke-width="16"/>
-    <rect x="280" y="590" width="210" height="154" rx="28" fill="none" stroke="#F59E0B" stroke-width="16"/>
-    <rect x="534" y="478" width="210" height="266" rx="28" fill="none" stroke="#3B82F6" stroke-width="16"/>
-  </g>
-</svg>

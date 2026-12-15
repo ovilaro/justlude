@@ -32,19 +32,6 @@
               "value": "glyphs-dark.svg"
             }
           ]
-        },
-        {
-          "glass": true,
-          "name": "tiles",
-          "image-name-specializations": [
-            {
-              "value": "tiles.svg"
-            },
-            {
-              "appearance": "dark",
-              "value": "tiles-dark.svg"
-            }
-          ]
         }
       ],
       "lighting": "individual",

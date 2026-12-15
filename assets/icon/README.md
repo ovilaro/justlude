@@ -1,8 +1,8 @@
 # App icon — source art
 
-The master artwork for the JustLude app icon. The iOS build consumes the two layer SVGs of
-the mark through the Icon Composer bundle in `ios/Mosaic/Resources/AppIcon.icon/` (see below);
-nothing in `svg/` is bundled as-is.
+The master artwork for the JustLude app icon. The iOS build consumes the glyph-only layer SVG
+through the Icon Composer bundle in `ios/Mosaic/Resources/AppIcon.icon/` (see below); nothing in
+`svg/` is bundled as-is.
 
 **Provenance.** The four-tile mark and its backgrounds were generated with Google AI Studio
 (Gemini), which declines ownership of the output; the project ships them under its own AGPL-3.0
@@ -16,7 +16,8 @@ authorship over it.
 
 | File | What it is |
 |---|---|
-| `justlude-icon-master.svg` | **The mark.** Four tiles in a square grid — green book, red TV, amber meeple, blue gamepad — with the glyphs knocked out in white. Flat fills, no shadows or glows. |
+| `justlude-icon-glyphs.svg` | **The shipped iOS mark.** The four glyphs alone in a 2 × 2 grid — green book, red TV, amber meeple, blue gamepad — on the 72 % `viewBox` crop, no tiles. Same content as both `Assets/glyphs*.svg` layers of the icon bundle. |
+| `justlude-icon-master.svg` | The previous tiled mark: four tiles in a square grid with the glyphs knocked out in white. Kept as the source of the legacy and Android artwork. Flat fills, no shadows or glows. |
 | `justlude-icon-monochrome.svg` | Same mark as a single white shape with the glyphs cut out through a mask. Used for the tinted appearance and, later, Android's `<monochrome>` layer. |
 | `justlude-bg-light.svg` | White → `#E2E8F0` diagonal gradient, default appearance. |
 | `justlude-bg-dark.svg` | `#090D16` → `#1E293B` diagonal gradient, dark appearance. |
@@ -53,20 +54,17 @@ do not hand-edit.
 
 ## What the iOS app ships (`ios/Mosaic/Resources/AppIcon.icon/`)
 
-The iOS icon is an Icon Composer `.icon` bundle: `icon.json` plus `Assets/tiles.svg`,
-`Assets/glyphs.svg` and their dark appearances `Assets/tiles-dark.svg` and
-`Assets/glyphs-dark.svg`. The layer SVGs are the master split into its two groups with
-`viewBox="178.7 178.7 666.7 666.7"` (the 72 % fill). `icon.json` sets a linear-gradient `fill`
-for the light background with a `dark` `fill-specializations` entry for the dark one, and one
-group of two `glass` layers (`glyphs` on top of `tiles`) with `individual` lighting, a neutral
-shadow at 0.5 and translucency 0.35. The system derives the six renditions — Default, Dark,
-Tinted light/dark and Clear light/dark — so there are no hand-made appearance PNGs any more.
-
-The **dark** appearance is inverted: the tiles become hollow glass outlines in their colour and
-the glyphs are filled with that colour, linked through `image-name-specializations`. The outline
-is inset by half its 16-unit stroke (`x+8`, width−16, `rx` 28) so the outer edge of each piece
-matches the filled tiles exactly and the 28-unit gaps stay the same as in light. Tinted and
-Clear are left to the system from the base layers.
+The iOS icon is an Icon Composer `.icon` bundle: `icon.json` plus `Assets/glyphs.svg` and its
+dark appearance `Assets/glyphs-dark.svg`. The layer SVGs hold only the four glyphs — no tiles —
+arranged in a 2 × 2 grid on a `viewBox="178.7 178.7 666.7 666.7"` (the 72 % fill): each ribbon
+glyph path on its 24-unit grid at a shared scale of 10.8, centred at (367, 367), (657, 367),
+(367, 657) and (657, 657), filled with the colour of its former tile (green `#10B981`, red
+`#F43F5E`, amber `#F59E0B`, blue `#3B82F6`). `icon.json` sets a linear-gradient `fill` for the
+light background with a `dark` `fill-specializations` entry for the dark one, and one group of a
+single `glass` layer (`glyphs`) with `individual` lighting, a neutral shadow at 0.5 and
+translucency 0.35. Both appearances use the same coloured glyphs; the dark background makes
+them read on their own. The system derives the six renditions — Default, Dark, Tinted light/dark
+and Clear light/dark — so there are no hand-made appearance PNGs any more.
 
 XcodeGen includes the bundle as a `wrapper.icon` resource. To review any rendition without the
 GUI, use `ictool` from Icon Composer inside Xcode:
@@ -90,8 +88,8 @@ The icon shipped until the `.icon` landed as an `AppIcon.appiconset` with three 
 1024 × 1024 PNGs (light, dark and tinted), rasterised from a combined SVG at the same 72 %
 `viewBox`, with the alpha channel flattened because the App Store rejects icons that carry one.
 That set was removed from the catalog; `tools/icon-kit/make_appicon.py` rebuilds the same three
-PNGs (byte-identical to the removed set) if the `.icon` ever has to go back to a plain asset
-catalog. The measuring and preview helpers live in the same `tools/icon-kit/` folder.
+tiled PNGs (byte-identical to the removed set, from `justlude-icon-master.svg`) if the `.icon`
+ever has to go back to a plain asset catalog. It does not render the glyph-only mark. The measuring and preview helpers live in the same `tools/icon-kit/` folder.
 
 ## Android (groundwork for AND0 — there is no `android/` module yet)
 

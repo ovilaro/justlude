@@ -682,27 +682,27 @@ Dedicated screens (not a toggle):
 
 ### 9.9 Icon and launch
 
-- App icon generated with Google AI Studio for the project: a square four-tile mark (green
-  book, red TV, amber meeple, blue gamepad) over two gradients. The vector master lives in
-  [`assets/icon/svg/`](../assets/icon/svg/).
+- App icon generated with Google AI Studio for the project: the four category glyphs (green
+  book, red TV, amber meeple, blue gamepad) over two gradients. The shipped iOS mark drops the
+  tiles and arranges the glyphs in a 2 × 2 grid; the source lives in
+  [`assets/icon/svg/justlude-icon-glyphs.svg`](../assets/icon/svg/justlude-icon-glyphs.svg).
 - The shipped iOS icon is an **Icon Composer bundle**, `ios/Mosaic/Resources/AppIcon.icon/`:
-  `icon.json` plus `Assets/tiles.svg`, `Assets/glyphs.svg` and their dark appearances
-  `Assets/tiles-dark.svg` and `Assets/glyphs-dark.svg` (both layers at the 72 % `viewBox` crop),
-  with glass layers, individual lighting, a neutral shadow and 35 % translucency. Light and
-  dark backgrounds are linear-gradient fills with a `dark` fill specialization. The dark
-  appearance is inverted — hollow coloured outlines with coloured glyphs — and its outline is
-  inset by half the stroke so the outer edges match the light tiles. The system derives the six
+  `icon.json` plus `Assets/glyphs.svg` and its dark appearance `Assets/glyphs-dark.svg` (a
+  single layer at the 72 % `viewBox` crop, each ribbon glyph path at a shared scale of 10.8 with
+  centres 290 units apart), with one glass layer, individual lighting, a neutral shadow and
+  35 % translucency. Light and dark backgrounds are linear-gradient fills with a `dark` fill
+  specialization; both appearances use the same coloured glyphs. The system derives the six
   renditions — Default, Dark, Tinted light/dark and Clear light/dark — so there are no hand-made
   PNG appearances any more. XcodeGen picks the bundle up as a `wrapper.icon` resource; `ictool`
   inside Icon Composer exports any rendition to PNG for review and `tools/icon-kit/` holds the
   guides, size sheets and the fallback `make_appicon.py`.
-- The old `AppIcon.appiconset` (PNG light/dark/tinted at 72 %) was removed when the `.icon`
-  landed; `tools/icon-kit/make_appicon.py` rebuilds it if ever needed, and
+- The old `AppIcon.appiconset` (tiled PNG light/dark/tinted at 72 %) was removed when the
+  `.icon` landed; `tools/icon-kit/make_appicon.py` rebuilds it if ever needed, and
   `assets/icon/README.md` documents both.
-- The mark is geometric on purpose: four flat tiles with cut-out glyphs stay legible down to
-  29 px. 72 % is the fill that balances air against presence; 44 % (the raw canvas) leaves the
-  mark too small, 82 % has the squircle eating the tiles, and letting them bleed off the frame
-  at 105 % clips the wide glyphs.
+- The mark is geometric on purpose: four flat glyphs stay legible down to 29 px. 72 % is the
+  fill that balances air against presence; the glyph-only 2 × 2 layout was chosen over the
+  tiled mark on device previews for its lighter, more open silhouette while keeping each glyph
+  large enough at home-screen sizes.
 - Launch screen: `scaffold` background with the glyph, no spinner (bootstrap is fast and the
   splash state already renders progress if needed).
 
