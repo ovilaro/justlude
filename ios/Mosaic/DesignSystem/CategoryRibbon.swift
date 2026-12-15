@@ -1,29 +1,40 @@
 import MosaicCore
 import SwiftUI
 
-/// The category badge on a cover: accent background, 4 pt padding, bottom-left
-/// radius 8 and a white SF Symbol (docs/ios-plan.md §9.2).
+/// The category badge on a cover: category colour background, 4 pt padding,
+/// bottom-left radius 8 and the white category glyph (docs/ios-plan.md §9.2).
 struct CategoryRibbon: View {
     let category: ItemCategory
 
     var body: some View {
-        Image(systemName: category.symbolName)
-            .font(.caption2.weight(.bold))
+        Image(category.glyphName)
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 22, height: 22)
             .foregroundStyle(.white)
             .padding(4)
-            .background(Color.mosaicAccent)
-            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 8))
+            .background(Color(category.ribbonBackgroundName))
+            .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 12))
             .accessibilityLabel(Strings.categoryName(category))
     }
 }
 
 extension ItemCategory {
-    /// The symbol shared by the ribbon, the filter cards and search rows
-    /// (docs/ios-plan.md §7.1).
-    var symbolName: String {
+    /// The glyph shared by the ribbon, the filter rows and search rows
+    /// (docs/ios-plan.md §7.1) — vector template images from `Assets.xcassets`.
+    var glyphName: String {
         switch self {
-        case .game: "gamecontroller.fill"
-        case .book: "book.closed.fill"
+        case .game: "CategoryVideoGame"
+        case .book: "CategoryBook"
+        }
+    }
+
+    /// The ribbon fill from `assets/icon/ribbons/colors.json`.
+    var ribbonBackgroundName: String {
+        switch self {
+        case .game: "RibbonVideoGameBackground"
+        case .book: "RibbonBookBackground"
         }
     }
 }

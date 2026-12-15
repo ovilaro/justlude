@@ -23,8 +23,11 @@ struct SearchResultRow: View {
                     .font(.mosaicBody)
                     .lineLimit(2)
                 HStack(spacing: 4) {
-                    Image(systemName: result.category.symbolName)
-                        .font(.caption)
+                    Image(result.category.glyphName)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 12, height: 12)
                         .accessibilityHidden(true)
                     Text(result.display.shortDesc)
                         .font(.mosaicSecondary)

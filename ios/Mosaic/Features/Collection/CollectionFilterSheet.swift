@@ -40,8 +40,16 @@ struct CollectionFilterSheet: View {
             settings.toggleFilter(category, in: .list)
         } label: {
             HStack(spacing: 12) {
-                Label(Strings.categoryName(category), systemImage: category.symbolName)
-                    .foregroundStyle(.primary)
+                Label {
+                    Text(Strings.categoryName(category))
+                } icon: {
+                    Image(category.glyphName)
+                        .renderingMode(.template)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 18, height: 18)
+                }
+                .foregroundStyle(.primary)
                 Spacer(minLength: 0)
                 Image(systemName: enabled ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(enabled ? Color.mosaicAccent : Color.secondary)
