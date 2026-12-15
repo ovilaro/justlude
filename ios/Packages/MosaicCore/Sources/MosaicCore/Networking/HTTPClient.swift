@@ -89,7 +89,7 @@ public extension HTTPURLResponse {
 /// Shared diagnostics. Hosts, paths and status codes are fine; query strings,
 /// headers, tokens and bodies are never logged.
 enum NetworkLog {
-    private static let logger = Logger(subsystem: "app.ovilaro.justlude", category: "network")
+    private static let logger = Logger(subsystem: "app.ovilaro.recreatium", category: "network")
 
     static func failure(_ operation: String, error: APIError) {
         let reason = String(describing: error)

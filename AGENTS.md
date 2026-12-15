@@ -5,7 +5,7 @@ document that owns the area you are touching.
 
 ## 1. What this repository is
 
-One monorepo for the native JustLude clients and their sync service:
+One monorepo for the native Recreatium clients and their sync service:
 
 ```
 ios/      SwiftUI app + MosaicCore Swift package (GRDB, URLSession, sync)
@@ -29,8 +29,10 @@ acknowledgement and privacy screens) — and the **M1 QA rounds 1–3** fixes in
 are in (round 3 reversed the UIKit shell: the bar is always visible and a status change pops the
 detail). **Round 4 is open with two proposed items** — slow OLID cover loads and a status change
 that should select the new tab — so the next task is the **M1 TestFlight cut**, once the two
-round-4 items are decided (they may land first) and one device pass covers the app-id rename;
-the cut's remaining work is written up in [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md).
+round-4 items are decided (they may land first) and one device pass covers the Recreatium
+rename and app-id change; the cut's remaining work is written up in
+[`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The app was renamed **Recreatium**
+(bundle id `app.ovilaro.recreatium`) on 2026-12-15, replacing JustLude; nothing had shipped.
 **IOS8 is split**: IOS8a closes M1; IOS8b (danger zone, sync settings polish, accessibility) comes
 after IOS10. The Android app and the sync service have not started.
 [`docs/STATUS.md`](docs/STATUS.md) is the authority for the current phase and next action; keep
@@ -83,7 +85,7 @@ is worse than a missing feature.
   not mention — Android, the sync service, TestFlight or the App Store, another rename — update
   them in the same change, proposing the wording to the owner (repo settings are owner-only).
   The check any agent can run from any machine:
-  `curl -s https://api.github.com/repos/ovilaro/justlude` and compare `description` and `homepage`
+  `curl -s https://api.github.com/repos/ovilaro/recreatium` and compare `description` and `homepage`
   with the README status lines and this file; if they disagree, the description is stale.
 - **Track third-party licences.** Every dependency, bundled asset or infrastructure component
   updates `docs/licenses.md` (component, version, licence, where it is included) in the same
@@ -187,7 +189,7 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - `updated_at` is sync metadata; `modified_at` is user-facing.
 - Every write that changes content also updates `updated_at` and recomputes the `display` snapshot.
 - Deterministic ids: `UUIDv5(namespace, "<category>:<apiId>")` (`data-contract.md` §3).
-- App IDs: `app.ovilaro.justlude` on both stores; the same string is valid as an iOS bundle id and
+- App IDs: `app.ovilaro.recreatium` on both stores; the same string is valid as an iOS bundle id and
   an Android application id, and the test bundles add `.tests`/`.uitests`.
 
 ## 7. Testing bar

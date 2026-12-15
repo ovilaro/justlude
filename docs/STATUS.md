@@ -1,6 +1,6 @@
 # Status
 
-Last updated: **2026-12-15**
+Last updated: **2026-12-16**
 
 **Phase IDs**
 
@@ -27,8 +27,11 @@ a second import of the same file is a no-op. Device settings are never touched. 
 carries `CollectionFile` and `CollectionTransferring`; the importer executes the shared
 `export/` vectors. The fast lane is green with **109 tests**; `build-for-testing` for
 `generic/platform=iOS` (no signing) is green after the Icon Composer bundle and category-glyph
-commits, and the device suite was last green on `388c138` — **60 app unit tests and 10 UI tests**
-— on the renamed build before them (2026-12-15).
+commits, and the device suite is green on the Recreatium build — **60 app unit tests and 10 UI
+tests** (2026-12-16). On 2026-12-15 the app was renamed **Recreatium** (from JustLude) and the
+bundle/application id changed to `app.ovilaro.recreatium`; nothing was in production, so no App
+Store record or installed container needed preserving. The hands-on device pass for the new name
+is still pending.
 **IOS8 is split**: IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync
 settings polish, accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no
 Android or server application code.
@@ -56,10 +59,10 @@ status tab instead of the old shelf. They are logged in
 **Decide the two round-4 items, then the M1 TestFlight cut.** The round-3 visual pass is done and
 the rounds 1–2 checks held. The two round-4 items — cover IDs and the tab after a status change —
 are both small and neither is a release blocker; if they land, they join the one device pass that
-the app-id rename needs either way. Pages is enabled and the hosted privacy URL resolves. Then the
-external TestFlight prerequisites — test information, the privacy-policy URL
-(<https://ovilaro.github.io/justlude/privacy/>), App Privacy answers — and the first external
-build through Beta App Review. The whole remaining cut — repo fixes, the three code findings from
+the Recreatium rename and app-id change need either way. Pages is enabled and the hosted privacy
+URL (<https://ovilaro.github.io/recreatium/privacy/>) resolves. Then the external TestFlight
+prerequisites — test information, the privacy-policy URL, App Privacy answers — and the first
+external build through Beta App Review. The whole remaining cut — repo fixes, the three code findings from
 the 11 December external review, the round-4 fixes, the device pass and the store steps — is
 written up in [`m1-testflight-cut.md`](m1-testflight-cut.md); its private facts live in the
 gitignored machine note.

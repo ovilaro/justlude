@@ -6,8 +6,9 @@ this document is the public, sanitised copy.
 
 **State:** the iOS slice IOS0a–IOS8a is complete. Fast lane 109 tests green, contract verifier
 green (1,303 checks), `build-for-testing` (no signing) green after the icon and ribbon commits
-(15 December), device suite green on the renamed build (60 unit + 10 UI, 14 December, before
-those commits), hosted privacy URL live. Two external reviews (11 and 12 December) found **no Critical or High defects**; their
+(15 December), device suite green on the Recreatium build (60 unit + 10 UI, 16 December), hosted
+privacy URL live. Two
+external reviews (11 and 12 December) found **no Critical or High defects**; their
 three code findings are folded in below as §1b, and nothing they found reorders this plan. Both
 reviews ran on Linux and executed no tests — the pre-cut test run (§1b step 4, §2) is what makes
 their "tested" claims real. The two **round-4 QA items** are still `proposed` in
@@ -67,7 +68,7 @@ a flaky connection.
    is a trap, not a visible bug. Fix: mirror `updatedAt` and `dirty` on the failure path
    (`modifiedAt` stays untouched — user-facing) and lock it with one assertion in
    `DetailViewModelTests`.
-3. **F-3 (Low) — picker failures reported as "not a valid JustLude file".**
+3. **F-3 (Low) — picker failures reported as "not a valid Recreatium file".**
    `SettingsView.importSelected` (`:158–164`) maps every non-cancellation `.fileImporter`
    failure to the invalid-file notice, blaming the file for what is usually a picker/sandbox
    error (the file was never read). Fix: route non-cancel picker failures to the existing
@@ -110,8 +111,8 @@ Deciding `wontfix` on either item means skipping its fix but still closing the Q
 Install on a connected iPhone with the paid team — a one-year profile rather than a
 short-lived development one — which keeps the slow simulator out of it. Do it **before**
 uploading, so the TestFlight build is the one you approved. Round 4 already reviewed the
-round-3 build; this pass covers the §1b/§1c fixes and the app-id rename, which needs a device
-pass either way.
+round-3 build; this pass covers the §1b/§1c fixes and the Recreatium rename / app-id change,
+which needs a device pass either way.
 
 - Bar stays put on push/pop, still minimises on scroll, and a status change pops back to the shelf
   and selects the new status tab (if §1c item 2 landed).
@@ -121,28 +122,31 @@ pass either way.
   rounds 1–2 regression checks held in round 4).
 - The hosted privacy link opens from Settings.
 - Covers render in airplane mode; both themes look right.
-- The app id reads `app.ovilaro.justlude` on the device (Settings → About / device install screen).
-- The failure screen reads "JustLude couldn't start" — force it by launching with the debug
-  argument (`xcrun devicectl device process launch --device <udid> app.ovilaro.justlude --
+- The app id reads `app.ovilaro.recreatium` on the device (Settings → About / device install screen).
+- The failure screen reads "Recreatium couldn't start" — force it by launching with the debug
+  argument (`xcrun devicectl device process launch --device <udid> app.ovilaro.recreatium --
   -mosaicDatabasePath /dev/null/mosaic.sqlite`) — and the export dialog's default name reads
-  "JustLude Collection". Both checked on the device, 14 December.
+  "Recreatium Collection". Both need checking on this pass (the previous name was checked on
+  14 December).
 - Result: if something is found, open a dated `docs/qa/` round; if not, say "pass" in `STATUS.md`.
 
 ## 3. Store setup and the build — about 45 minutes
 
-The bundle id is **`app.ovilaro.justlude`** — renamed twice, `d4e9414` then `6cb0e4e`, touching
-`Signing.xcconfig`, `project.yml`, the logger subsystems and the docs that name the id. The old
-development id is unused and needs no cleanup; account state lives in the machine note.
+The bundle id is **`app.ovilaro.recreatium`** — formerly `app.ovilaro.mosaic`, then
+`app.ovilaro.justlude` (`d4e9414`, `6cb0e4e`), and renamed a third time on 15 December because
+nothing had shipped, touching `Signing.xcconfig`, `project.yml`, the logger subsystems and the
+docs that name the id. The old development id is unused and needs no cleanup; account state lives
+in the machine note.
 
-1. **Register `app.ovilaro.justlude`** under the paid team — a new string no other team holds.
-2. **App Store Connect record:** iOS, name `JustLude`, bundle ID `app.ovilaro.justlude`, SKU
-   `ovilaro-justlude-ios`, primary language English. Accept any agreement prompt in *Agreements,
-   Tax, and Banking* before uploading.
+1. **Register `app.ovilaro.recreatium`** under the paid team — a new string no other team holds.
+2. **App Store Connect record:** iOS, name `Recreatium`, bundle ID
+   `app.ovilaro.recreatium`, SKU `ovilaro-recreatium-ios`, primary language English. Accept
+   any agreement prompt in *Agreements, Tax, and Banking* before uploading.
 3. **Archive** version `0.1.0`, build `1`, automatic signing. Export compliance is already
    answered — `ITSAppUsesNonExemptEncryption = NO` in `project.yml`.
 4. **Upload** from Xcode Organizer and wait for processing.
 5. **Test Information:** short beta description, feedback address, privacy URL
-   <https://ovilaro.github.io/justlude/privacy/>.
+   <https://ovilaro.github.io/recreatium/privacy/>.
 6. **App Privacy answers:** "no data collected" — matches the manifest, the policy page and the
    in-app statement. Required for the App Store later; cheap to do now.
 7. **Internal first:** add the owner's Apple ID as an internal tester and install from
@@ -176,7 +180,7 @@ Store submission.
 ## 5. Definition of done for M1
 
 - [x] The paid team is selected in Xcode and `Local.xcconfig` (gitignored) holds its team ID.
-- [ ] `app.ovilaro.justlude` is registered under the paid team and the ASC record exists.
+- [ ] `app.ovilaro.recreatium` is registered under the paid team and the ASC record exists.
 - [ ] A build installs from TestFlight on a device that is not the owner's.
 - [ ] `STATUS.md` says M1 shipped, with the build number and the expiry date.
 - [ ] README status line, layout and build steps match the repository; CI badge green.
@@ -206,7 +210,7 @@ calls this out):
 | Risk | Mitigation |
 |---|---|
 | Several teams signed in | select by team ID (`OU`), not by name; the certificate check in the machine note catches a mix-up |
-| Chosen id collides with another team | App IDs are global; if `app.ovilaro.justlude` is taken, rename once in `Signing.xcconfig`, `project.yml`, the logger subsystems and the docs |
+| Chosen id collides with another team | App IDs are global; if `app.ovilaro.recreatium` is taken, rename once in `Signing.xcconfig`, `project.yml`, the logger subsystems and the docs |
 | A modest machine makes the simulator painful | visual pass and screenshots on a physical device; fast lane stays the routine gate |
 | Beta App Review rejects the build | description, privacy page and App Privacy answers already say "no account, no analytics, no tracking" — keep them in step |
 | Scope creep before shipping | M1 is IOS0a–IOS8a; Android (AND0), sync (SER1) and IOS8b do not block it |

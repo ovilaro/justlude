@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 @MainActor
 final class AppEnvironmentTests: XCTestCase {

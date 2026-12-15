@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// Snapshot-free checks for the grid's column rule and its height maths. The
 /// SwiftUI `Layout` calls the same `MasonryMetrics`, so this is the geometry

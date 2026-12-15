@@ -2,7 +2,7 @@ import MosaicCore
 import UIKit
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// The IOS7 detail state machine (docs/ios-plan.md §9.6; parity.md rows 11–13):
 /// pending → complete, failed → retry → complete, and every action surfaces a

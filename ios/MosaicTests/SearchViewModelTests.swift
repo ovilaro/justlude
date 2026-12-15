@@ -2,7 +2,7 @@ import Foundation
 import MosaicCore
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// The search state machine (docs/ios-plan.md §10, test 14; parity.md rows 3–5,
 /// 19, 23). No URLSession and no simulator: the service stub drives delays, pages

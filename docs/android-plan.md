@@ -1,4 +1,4 @@
-# JustLude Android — Implementation Plan
+# Recreatium Android — Implementation Plan
 
 Native Android client for the same product as the iOS app: an offline-first catalog of games and
 books, with optional encrypted sync. Same contract, same screens, **Material 3 Expressive**
@@ -46,7 +46,7 @@ machines at once without touching the same files.
 | Area | Decision | Notes |
 |---|---|---|
 | UI | **Jetpack Compose**, Material 3 **Expressive** | no Views, no XML layouts |
-| Design | JustLude palette by default; **optional** Material You toggle | default off keeps brand identity |
+| Design | Recreatium palette by default; **optional** Material You toggle | default off keeps brand identity |
 | DI | **Hilt** | `@HiltAndroidApp`, `@HiltViewModel`, constructor injection |
 | Network | **Retrofit + OkHttp** + kotlinx.serialization | interceptors for headers, UA and error mapping |
 | DB | **Room** | schema mirrors `shared/schema.sql`, `exportSchema = true` |
@@ -55,7 +55,7 @@ machines at once without touching the same files.
 | Toolchain | Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20 | matches the sibling Flutter project's toolchain |
 | Sync | offline first, client in **M2** | `NoopSync` until then |
 | Conflicts | same queue + decision screen as iOS (`data-contract.md` §5.1); automatic cases by server `rev` | never auto-resolved |
-| Package | `app.ovilaro.justlude` | the same identifier as iOS; it contains only characters both stores accept |
+| Package | `app.ovilaro.recreatium` | the same identifier as iOS; it contains only characters both stores accept |
 | Sharing | `FileProvider` + `ACTION_SEND` | covers as JPEG, text fallback |
 | Fonts | Inter bundled in `res/font` | brand consistency; Motion Expressiveness comes from shape/motion |
 
@@ -401,7 +401,7 @@ card. Cache lives in `cacheDir` (regenerable, excluded from backup).
   sections, metadata table, destructive delete.
 - Metadata table: two columns 1:2, hairline dividers, 8 dp padding, order preserved
   (`List<Pair<String, String>>`, never `Map`).
-- Share: `FileProvider` writes `JustLude-<name>.jpg` (downsampled) + text; `Intent.ACTION_SEND`
+- Share: `FileProvider` writes `Recreatium-<name>.jpg` (downsampled) + text; `Intent.ACTION_SEND`
   with `EXTRA_STREAM` and `ClipData`; text-only on download failure; never the literal "null".
 
 ### 8.6 Settings
@@ -490,7 +490,7 @@ Gradle 9.5/AGP/Kotlin, version catalog, four modules, Hilt wiring, `MosaicTheme`
 toggle stub), empty `NavHost`, CI workflow, `local.properties` → BuildConfig, `.gitignore` check,
 adaptive app icon from `assets/icon/svg/` (gradient foreground over the light background, monochrome as an evenOdd path; guidance in `assets/icon/README.md`), `shared/fixtures` exposed to tests through a Gradle
 `sourceSets` `srcDir` (no checked-in copy).
-The applicationId is `app.ovilaro.justlude`, identical to the iOS bundle id: it uses only letters,
+The applicationId is `app.ovilaro.recreatium`, identical to the iOS bundle id: it uses only letters,
 digits and dots, so one string is valid on both platforms.
 
 **Accept:** `./gradlew :app:assembleDebug testDebugUnitTest lintDebug` green; app launches to an

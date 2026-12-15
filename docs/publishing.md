@@ -59,8 +59,9 @@ comes first because the old value is already out.
 
 - The **description and website field** say what exists (currently: native iOS, offline-first, no
   account, a port of the Flutter Mosaic — https://github.com/ovilaro/mosaic — and growing beyond
-  it; website <https://ovilaro.github.io/justlude/>). Update both in the same change that makes
-  them stale; `AGENTS.md` §3 makes this a rule and gives the check.
+  it; website <https://ovilaro.github.io/recreatium/>). Update both in the same change that makes
+  them stale; `AGENTS.md` §3 makes this a rule and gives the check. The repository is named
+  `ovilaro/recreatium`, so the Pages URL and the check URL resolve.
 - Enable **secret scanning + push protection** (GitHub → Settings → Code security).
 - Enable Dependabot/Renovate for npm/pnpm, Swift packages and Gradle.
 - Add `SECURITY.md` with a reporting address (a dedicated alias, not a personal inbox if you can
@@ -89,7 +90,7 @@ Before the first external build:
 
 - **Test Information** in App Store Connect: a short beta app description and a feedback address.
 - A **hosted privacy-policy URL**:
-  <https://ovilaro.github.io/justlude/privacy/>. The page ships in `site/privacy/` and is
+  <https://ovilaro.github.io/recreatium/privacy/>. The page ships in `site/privacy/` and is
   deployed by `.github/workflows/pages.yml`; the app links to it from the privacy screen (round 2
   #3). Pages is enabled (Settings → Pages → Source: GitHub Actions), so `site/**` pushes on `main`
   publish the page; the same URL goes in App Store Connect → App Information. QA round 3 #2

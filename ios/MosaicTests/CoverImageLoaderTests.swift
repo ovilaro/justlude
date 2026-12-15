@@ -2,7 +2,7 @@ import MosaicCore
 import UIKit
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// The decoded-cover cache (docs/ios-plan.md §9.4): one fetch per URL and budget,
 /// one decode shared by every view asking at the same time, failures retried.

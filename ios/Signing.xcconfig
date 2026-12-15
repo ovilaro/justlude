@@ -7,5 +7,5 @@
 // Local.xcconfig; the test targets keep their own identifiers in project.yml.
 CODE_SIGN_STYLE = Automatic
 DEVELOPMENT_TEAM =
-PRODUCT_BUNDLE_IDENTIFIER = app.ovilaro.justlude
+PRODUCT_BUNDLE_IDENTIFIER = app.ovilaro.recreatium
 #include? "Local.xcconfig"

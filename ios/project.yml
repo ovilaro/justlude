@@ -30,7 +30,7 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_NAME: Mosaic
+        PRODUCT_NAME: Recreatium
         SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
         # Names the Icon Composer bundle at Resources/AppIcon.icon.
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -41,7 +41,7 @@ targets:
     info:
       path: Mosaic/Info.plist
       properties:
-        CFBundleDisplayName: JustLude
+        CFBundleDisplayName: Recreatium
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
@@ -71,8 +71,12 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.justlude.tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.recreatium.tests
         GENERATE_INFOPLIST_FILE: YES
+        # PRODUCT_NAME is Recreatium while the target keeps its Mosaic name,
+        # so point the unit-test host at the renamed product explicitly.
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Recreatium.app/Recreatium"
+        BUNDLE_LOADER: "$(TEST_HOST)"
     configFiles:
       Debug: Signing.xcconfig
       Release: Signing.xcconfig
@@ -87,7 +91,7 @@ targets:
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.justlude.uitests
+        PRODUCT_BUNDLE_IDENTIFIER: app.ovilaro.recreatium.uitests
         GENERATE_INFOPLIST_FILE: YES
     configFiles:
       Debug: Signing.xcconfig

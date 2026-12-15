@@ -276,7 +276,7 @@ func guides(out: String, ghost: String?) {
              color: rgb(40, 40, 46, 0.95))
         legendY -= 31
     }
-    draw(text: "JustLude · icon guide 1024 × 1024 · sRGB · no alpha",
+    draw(text: "Recreatium · icon guide 1024 × 1024 · sRGB · no alpha",
          in: ctx, x: legendX, y: legendY + 12, size: 17, color: rgb(110, 110, 118, 0.95))
 
     savePNG(ctx, out)

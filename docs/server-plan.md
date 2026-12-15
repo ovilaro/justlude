@@ -1,4 +1,4 @@
-# JustLude Server — Implementation Plan
+# Recreatium Server — Implementation Plan
 
 Implementation brief for `server/`. The authoritative behaviour lives in
 [`sync-service.md`](sync-service.md); this document is the order of work, file ownership,

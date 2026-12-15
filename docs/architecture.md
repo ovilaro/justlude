@@ -1,4 +1,4 @@
-# JustLude — Architecture
+# Recreatium — Architecture
 
 One product, three clients-to-be, one contract. This document is the map: what runs where, why
 it is shaped that way, and which decisions are recorded (and why they were made).
@@ -78,7 +78,7 @@ Key properties:
 Single monorepo:
 
 ```
-justlude/
+recreatium/
 ├── .env / .env.example            # API keys (gitignored) + user agent
 ├── .github/workflows/             # pages.yml today; ios/android/server/contract at their phases
 ├── site/                          # GitHub Pages: landing page + privacy policy
@@ -188,7 +188,7 @@ are encrypted before sending and decrypted after receiving.
   user-visible failure mode and a retry where retry is meaningful.
 - **Time.** Server receipt order is the authority for conflict resolution; device clocks are
   only for user-facing sort and for the dates shown when a conflict is queued for the user.
-- **Logging.** iOS: `os.Logger` with subsystem `app.ovilaro.justlude`. Server: structured JSON
+- **Logging.** iOS: `os.Logger` with subsystem `app.ovilaro.recreatium`. Server: structured JSON
   with request id, never payload content, never the sync key.
 - **Privacy.** No analytics, no tracking, no personal accounts: no email, name or password. The
   server sees a random hash, a ciphertext size and IPs (7-day retention). Declared in the privacy

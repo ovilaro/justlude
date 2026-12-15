@@ -2,7 +2,7 @@ import Foundation
 import MosaicCore
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// IOS8a Settings → Data: the view model sequences export, preview and replace.
 /// The replace rules themselves are covered by `CollectionFileTests` in the core

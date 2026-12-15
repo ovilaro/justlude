@@ -3,7 +3,7 @@ import MosaicCore
 import UIKit
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// Sharing (docs/ios-plan.md §9.6; parity.md row 17; QA round 2 #2): the text is
 /// always a `String` item and never contains `nil`/`"null"`; the prefetched cover

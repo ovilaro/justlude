@@ -1,4 +1,4 @@
-# JustLude
+# Recreatium
 
 A local-first catalog for your games and books. Native **iOS** and **Android** clients, an
 optional **end-to-end encrypted** sync service, and no account required.
@@ -11,14 +11,15 @@ collection is encrypted on the device before it is uploaded, and the server cann
 payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
 Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
-category-glyph commits included), the package's 109 tests pass, and the device suite was last
-green on `388c138` — **60 unit tests and 10 UI tests** — on the renamed build before the icon and
-ribbon commits. **IOS8 is split**: IOS8a
-(Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
+category-glyph commits included), the package's 109 tests pass, and the device suite is green on
+the Recreatium build — **60 unit tests and 10 UI tests** (16 December); the hands-on device pass
+for the new name is still pending. **IOS8 is split**:
+IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
-application code. The project was named **Mosaic** until 2026-12-14, after the Flutter app it
-rewrites; that reference app keeps the name. The rename also steps aside from a name another
-media tracker already uses and that the App Store treats as taken.
+application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until
+2026-12-15; it is now **Recreatium**, a blend of *recreation* and *compendium* that reads as a
+personal leisure collection, with bundle id `app.ovilaro.recreatium`. Nothing had shipped, so the
+identifiers changed with the name. The Flutter reference app keeps the name Mosaic.
 
 Four hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
@@ -41,7 +42,8 @@ the new status tab. Neither blocks the cut on its own.
 ## Screenshots
 
 iPhone, iOS 27 — shelf, search, filters and sort, game and book detail, Settings; the dark theme
-comes last.
+comes last. The captures predate the 2026-12-15 Recreatium rename; the next device pass
+refreshes them.
 
 <p align="center">
   <img src="docs/screenshots/shelf-light.jpg" width="240" alt="The Not Started shelf: a masonry grid of game and book covers">
@@ -66,7 +68,7 @@ comes last.
   <img src="docs/screenshots/detail-dark-bottom.jpg" width="240" alt="The dark-mode detail continued: storyline and metadata">
 </p>
 <p align="center">
-  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings in dark mode: appearance, About JustLude and export/import">
+  <img src="docs/screenshots/settings.jpg" width="240" alt="Settings in dark mode: appearance, About screen and export/import">
 </p>
 
 ## What it does
@@ -146,7 +148,7 @@ Three deliberate choices shape everything:
 ## Repository layout
 
 ```
-justlude/
+recreatium/
 ├── ios/        SwiftUI app + MosaicCore package (models, store, networking; sync at IOS10)
 ├── android/    Jetpack Compose app (Hilt, Retrofit, Room)
 ├── server/     sync API (TypeScript, Fastify, Zod, Postgres)
@@ -162,6 +164,7 @@ justlude/
 | Document | Read it for |
 |---|---|
 | [`docs/STATUS.md`](docs/STATUS.md) | current phase, next action, sequencing rules |
+| [`docs/app-name.md`](docs/app-name.md) | app-name shortlist, evaluation and rename record (decided: Recreatium) |
 | [`docs/architecture.md`](docs/architecture.md) | system diagram, repo layout, runtime topology, ADR index |
 | [`docs/data-contract.md`](docs/data-contract.md) | payload envelope, DDL, deterministic ids, merge rules, export format |
 | [`docs/ios-plan.md`](docs/ios-plan.md) | iOS implementation brief: decisions, phases, Liquid Glass UI, test plan |
@@ -172,7 +175,7 @@ justlude/
 | [`docs/sync-service.md`](docs/sync-service.md) | sync protocol, crypto, threat model, accounts, quotas |
 | [`docs/server-plan.md`](docs/server-plan.md) | server implementation brief: tasks, CI, acceptance gates |
 | [`docs/publishing.md`](docs/publishing.md) | repo hygiene and the release audit |
-| [`docs/licenses.md`](docs/licenses.md) | third-party libraries, assets and infrastructure JustLude includes, with licences |
+| [`docs/licenses.md`](docs/licenses.md) | third-party libraries, assets and infrastructure Recreatium includes, with licences |
 | [`site/`](site/) | GitHub Pages: the landing page and the hosted privacy policy |
 | [`docs/learning/`](docs/learning) | one note per finished phase: concepts covered and an exercise |
 | [`docs/machine-setup.example.md`](docs/machine-setup.example.md) | template for the gitignored per-machine tool notes |
@@ -199,7 +202,7 @@ extractable; that is accepted for this personal app. If it is ever distributed b
 use, IGDB authentication moves behind a small proxy instead.
 
 Device builds read the signing team from the gitignored `ios/Local.xcconfig` (see
-[`docs/ios-plan.md`](docs/ios-plan.md) §4.3). The app id is `app.ovilaro.justlude` on both
+[`docs/ios-plan.md`](docs/ios-plan.md) §4.3). The app id is `app.ovilaro.recreatium` on both
 platforms — letters, digits and dots are the characters both stores accept — with `.tests` and
 `.uitests` for the iOS test bundles.
 

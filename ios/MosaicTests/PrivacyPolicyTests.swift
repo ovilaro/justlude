@@ -1,6 +1,6 @@
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// The hosted policy (round 2 #3): one public HTTPS URL, the same one the App
 /// Store Connect field points at.
@@ -13,7 +13,7 @@ final class PrivacyPolicyTests: XCTestCase {
         // `URL.path` drops the trailing slash; compare the public URL itself.
         XCTAssertEqual(
             url.absoluteString,
-            "https://ovilaro.github.io/justlude/privacy/"
+            "https://ovilaro.github.io/recreatium/privacy/"
         )
     }
 }

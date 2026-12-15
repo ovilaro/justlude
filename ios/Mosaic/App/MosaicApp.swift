@@ -2,7 +2,7 @@ import os
 import SwiftUI
 
 private let bootstrapLogger = Logger(
-    subsystem: "app.ovilaro.justlude",
+    subsystem: "app.ovilaro.recreatium",
     category: "bootstrap"
 )
 

@@ -1,4 +1,4 @@
-# JustLude — Data Contract (v1)
+# Recreatium — Data Contract (v1)
 
 The contract every client and the service must honour. If iOS and Android disagree with this
 document, the document wins. Changes are made here first, in `shared/`, with the fixtures

@@ -4,7 +4,7 @@ import Observation
 import os
 
 private let searchLogger = Logger(
-    subsystem: "app.ovilaro.justlude",
+    subsystem: "app.ovilaro.recreatium",
     category: "search"
 )
 

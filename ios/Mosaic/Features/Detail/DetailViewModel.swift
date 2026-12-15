@@ -5,7 +5,7 @@ import os
 
 /// Detail diagnostics: error kinds only, never item content.
 private let detailLogger = Logger(
-    subsystem: "app.ovilaro.justlude",
+    subsystem: "app.ovilaro.recreatium",
     category: "detail"
 )
 

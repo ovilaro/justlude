@@ -1,6 +1,6 @@
-# JustLude Sync Service — Spec
+# Recreatium Sync Service — Spec
 
-A small, self-hostable sync API for the JustLude apps. The apps are fully offline-first; sync is
+A small, self-hostable sync API for the Recreatium apps. The apps are fully offline-first; sync is
 **optional**, and joining it means creating an **anonymous account** on the server: no email, no
 password, no name. The server stores encrypted item blobs it cannot read, keyed by an account
 whose only credential is a 256-bit sync key held on the devices.

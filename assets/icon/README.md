@@ -1,6 +1,6 @@
 # App icon — source art
 
-The master artwork for the JustLude app icon. The iOS build consumes the glyph-only layer SVG
+The master artwork for the Recreatium app icon. The iOS build consumes the glyph-only layer SVG
 through the Icon Composer bundle in `ios/Mosaic/Resources/AppIcon.icon/` (see below); nothing in
 `svg/` is bundled as-is.
 
@@ -16,13 +16,13 @@ authorship over it.
 
 | File | What it is |
 |---|---|
-| `justlude-icon-glyphs.svg` | **The shipped iOS mark.** The four glyphs alone in a 2 × 2 grid — green book, red TV, amber meeple, blue gamepad — on the 72 % `viewBox` crop, no tiles. Same content as both `Assets/glyphs*.svg` layers of the icon bundle. |
-| `justlude-icon-master.svg` | The previous tiled mark: four tiles in a square grid with the glyphs knocked out in white. Kept as the source of the legacy and Android artwork. Flat fills, no shadows or glows. |
-| `justlude-icon-monochrome.svg` | Same mark as a single white shape with the glyphs cut out through a mask. Used for the tinted appearance and, later, Android's `<monochrome>` layer. |
-| `justlude-bg-light.svg` | White → `#E2E8F0` diagonal gradient, default appearance. |
-| `justlude-bg-dark.svg` | `#090D16` → `#1E293B` diagonal gradient, dark appearance. |
-| `justlude-android-foreground-gradient.svg` | Android adaptive-icon foreground: the same mark with a tonal gradient per tile. Not used by iOS. |
-| `justlude-icon-bleed-light.svg`, `justlude-icon-bleed-dark.svg` | Bleeding variant, saved and not shipped (see below). |
+| `recreatium-icon-glyphs.svg` | **The shipped iOS mark.** The four glyphs alone in a 2 × 2 grid — green book, red TV, amber meeple, blue gamepad — on the 72 % `viewBox` crop, no tiles. Same content as both `Assets/glyphs*.svg` layers of the icon bundle. |
+| `recreatium-icon-master.svg` | The previous tiled mark: four tiles in a square grid with the glyphs knocked out in white. Kept as the source of the legacy and Android artwork. Flat fills, no shadows or glows. |
+| `recreatium-icon-monochrome.svg` | Same mark as a single white shape with the glyphs cut out through a mask. Used for the tinted appearance and, later, Android's `<monochrome>` layer. |
+| `recreatium-bg-light.svg` | White → `#E2E8F0` diagonal gradient, default appearance. |
+| `recreatium-bg-dark.svg` | `#090D16` → `#1E293B` diagonal gradient, dark appearance. |
+| `recreatium-android-foreground-gradient.svg` | Android adaptive-icon foreground: the same mark with a tonal gradient per tile. Not used by iOS. |
+| `recreatium-icon-bleed-light.svg`, `recreatium-icon-bleed-dark.svg` | Bleeding variant, saved and not shipped (see below). |
 
 The mark is a 480 × 480 square at x 272–752, y 272–752 of the 1024 canvas (47 % of the side). The icon
 fills it to **72 %** by changing the `viewBox`, not by scaling a bitmap, so the corners stay crisp
@@ -88,14 +88,14 @@ The icon shipped until the `.icon` landed as an `AppIcon.appiconset` with three 
 1024 × 1024 PNGs (light, dark and tinted), rasterised from a combined SVG at the same 72 %
 `viewBox`, with the alpha channel flattened because the App Store rejects icons that carry one.
 That set was removed from the catalog; `tools/icon-kit/make_appicon.py` rebuilds the same three
-tiled PNGs (byte-identical to the removed set, from `justlude-icon-master.svg`) if the `.icon`
+tiled PNGs (byte-identical to the removed set, from `recreatium-icon-master.svg`) if the `.icon`
 ever has to go back to a plain asset catalog. It does not render the glyph-only mark. The measuring and preview helpers live in the same `tools/icon-kit/` folder.
 
 ## Android (groundwork for AND0 — there is no `android/` module yet)
 
 Android does not run a Liquid Glass shader, so the adaptive icon uses
-`justlude-android-foreground-gradient.svg` (baked tonal gradients) over `justlude-bg-light.svg`,
-with `justlude-bg-dark.svg` under `drawable-night` if the launcher honours night resources.
+`recreatium-android-foreground-gradient.svg` (baked tonal gradients) over `recreatium-bg-light.svg`,
+with `recreatium-bg-dark.svg` under `drawable-night` if the launcher honours night resources.
 
 - **Canvas:** the adaptive icon layer is 108 dp; only the central 72 dp is visible and the safe
   circle is 66 dp (61 %). The mark is 480/1024 (47 %) of the viewport, which lands at about 70 %

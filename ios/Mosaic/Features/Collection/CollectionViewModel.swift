@@ -5,7 +5,7 @@ import os
 
 /// Store diagnostics: error kinds only, never item content.
 private let collectionLogger = Logger(
-    subsystem: "app.ovilaro.justlude",
+    subsystem: "app.ovilaro.recreatium",
     category: "collection"
 )
 

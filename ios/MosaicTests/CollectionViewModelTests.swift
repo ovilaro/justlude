@@ -2,7 +2,7 @@ import MosaicCore
 import UIKit
 import XCTest
 
-@testable import Mosaic
+@testable import Recreatium
 
 /// The collection shelf's state machine and the sort glyph mapping
 /// (docs/ios-plan.md §10, test 14).

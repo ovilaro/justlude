@@ -43,10 +43,10 @@ def main() -> None:
 
     out = pathlib.Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    mark = inner(SVG / "justlude-icon-master.svg")
-    mono = inner(SVG / "justlude-icon-monochrome.svg")
-    bg_light = inner(SVG / "justlude-bg-light.svg")
-    bg_dark = inner(SVG / "justlude-bg-dark.svg")
+    mark = inner(SVG / "recreatium-icon-master.svg")
+    mono = inner(SVG / "recreatium-icon-monochrome.svg")
+    bg_light = inner(SVG / "recreatium-bg-light.svg")
+    bg_dark = inner(SVG / "recreatium-bg-dark.svg")
 
     side = MARK / args.fraction
     vb = f"{512 - side / 2:.1f} {512 - side / 2:.1f} {side:.1f} {side:.1f}"
