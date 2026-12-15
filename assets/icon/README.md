@@ -53,13 +53,20 @@ do not hand-edit.
 
 ## What the iOS app ships (`ios/Mosaic/Resources/AppIcon.icon/`)
 
-The iOS icon is an Icon Composer `.icon` bundle: `icon.json` plus `Assets/tiles.svg` and
-`Assets/glyphs.svg`. Both layer SVGs are the master split into its two groups with
+The iOS icon is an Icon Composer `.icon` bundle: `icon.json` plus `Assets/tiles.svg`,
+`Assets/glyphs.svg` and their dark appearances `Assets/tiles-dark.svg` and
+`Assets/glyphs-dark.svg`. The layer SVGs are the master split into its two groups with
 `viewBox="178.7 178.7 666.7 666.7"` (the 72 % fill). `icon.json` sets a linear-gradient `fill`
 for the light background with a `dark` `fill-specializations` entry for the dark one, and one
 group of two `glass` layers (`glyphs` on top of `tiles`) with `individual` lighting, a neutral
 shadow at 0.5 and translucency 0.35. The system derives the six renditions — Default, Dark,
 Tinted light/dark and Clear light/dark — so there are no hand-made appearance PNGs any more.
+
+The **dark** appearance is inverted: the tiles become hollow glass outlines in their colour and
+the glyphs are filled with that colour, linked through `image-name-specializations`. The outline
+is inset by half its 16-unit stroke (`x+8`, width−16, `rx` 28) so the outer edge of each piece
+matches the filled tiles exactly and the 28-unit gaps stay the same as in light. Tinted and
+Clear are left to the system from the base layers.
 
 XcodeGen includes the bundle as a `wrapper.icon` resource. To review any rendition without the
 GUI, use `ictool` from Icon Composer inside Xcode:

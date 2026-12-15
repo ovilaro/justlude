@@ -22,13 +22,29 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "glyphs.svg",
-          "name": "glyphs"
+          "name": "glyphs",
+          "image-name-specializations": [
+            {
+              "value": "glyphs.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "glyphs-dark.svg"
+            }
+          ]
         },
         {
           "glass": true,
-          "image-name": "tiles.svg",
-          "name": "tiles"
+          "name": "tiles",
+          "image-name-specializations": [
+            {
+              "value": "tiles.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "tiles-dark.svg"
+            }
+          ]
         }
       ],
       "lighting": "individual",
