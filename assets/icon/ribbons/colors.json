@@ -1,0 +1,7 @@
+{
+  "book":       { "background": "#10B981", "foreground": "#FFFFFF" },
+  "tv":         { "background": "#F43F5E", "foreground": "#FFFFFF" },
+  "movie":      { "background": "#8B5CF6", "foreground": "#FFFFFF" },
+  "boardgame":  { "background": "#F59E0B", "foreground": "#FFFFFF" },
+  "videogame":  { "background": "#3B82F6", "foreground": "#FFFFFF" }
+}
