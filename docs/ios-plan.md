@@ -462,7 +462,7 @@ ItemRepository (local SQLite, only writer)
 
 ### 7.1 Category / status / order
 
-- `ItemCategory`: `game`, `book` (icon: `gamecontroller.fill` / `book.closed.fill`).
+- `ItemCategory`: `game`, `book` (glyph: `CategoryVideoGame` / `CategoryBook`, template vector images; see §9.9).
 - `ItemStatus`: `notStarted`, `inProgress`, `finished` (display: "Not Started", "In Progress",
   "Finished").
 - `ItemOrder`: `addedAsc`, `addedDesc`, `modifiedAsc`, `modifiedDesc`. Global, persisted, and
@@ -686,14 +686,19 @@ Dedicated screens (not a toggle):
   book, red TV, amber meeple, blue gamepad) over two gradients. The vector master lives in
   [`assets/icon/svg/`](../assets/icon/svg/).
 - The shipped iOS icon is an **Icon Composer bundle**, `ios/Mosaic/Resources/AppIcon.icon/`:
-  `icon.json` plus `Assets/tiles.svg` and `Assets/glyphs.svg` (both at the 72 % `viewBox` crop),
+  `icon.json` plus `Assets/tiles.svg`, `Assets/glyphs.svg` and their dark appearances
+  `Assets/tiles-dark.svg` and `Assets/glyphs-dark.svg` (both layers at the 72 % `viewBox` crop),
   with glass layers, individual lighting, a neutral shadow and 35 % translucency. Light and
-  dark backgrounds are linear-gradient fills with a `dark` fill specialization. The system derives
-  the six renditions — Default, Dark, Tinted light/dark and Clear light/dark — so there are no
-  hand-made PNG appearances any more. XcodeGen picks the bundle up as a `wrapper.icon` resource;
-  `ictool` inside Icon Composer exports any rendition to PNG for review.
+  dark backgrounds are linear-gradient fills with a `dark` fill specialization. The dark
+  appearance is inverted — hollow coloured outlines with coloured glyphs — and its outline is
+  inset by half the stroke so the outer edges match the light tiles. The system derives the six
+  renditions — Default, Dark, Tinted light/dark and Clear light/dark — so there are no hand-made
+  PNG appearances any more. XcodeGen picks the bundle up as a `wrapper.icon` resource; `ictool`
+  inside Icon Composer exports any rendition to PNG for review and `tools/icon-kit/` holds the
+  guides, size sheets and the fallback `make_appicon.py`.
 - The old `AppIcon.appiconset` (PNG light/dark/tinted at 72 %) was removed when the `.icon`
-  landed; the recipe and the machine-local backup are documented in `assets/icon/README.md`.
+  landed; `tools/icon-kit/make_appicon.py` rebuilds it if ever needed, and
+  `assets/icon/README.md` documents both.
 - The mark is geometric on purpose: four flat tiles with cut-out glyphs stay legible down to
   29 px. 72 % is the fill that balances air against presence; 44 % (the raw canvas) leaves the
   mark too small, 82 % has the squircle eating the tiles, and letting them bleed off the frame

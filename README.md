@@ -153,6 +153,7 @@ justlude/
 ├── shared/     contract: SQL schema, payload schema, fixtures (OpenAPI at SER1)
 ├── site/       GitHub Pages: landing page and privacy policy
 ├── assets/     source art: the app-icon master and its two backgrounds
+├── tools/      local helpers: icon-kit (guides, size sheets, AppIcon fallback builder)
 └── docs/       architecture, plans, parity, QA, publishing
 ```
 

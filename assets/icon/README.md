@@ -89,8 +89,9 @@ highlights baked into the artwork — the system is the only lighting.
 The icon shipped until the `.icon` landed as an `AppIcon.appiconset` with three opaque
 1024 × 1024 PNGs (light, dark and tinted), rasterised from a combined SVG at the same 72 %
 `viewBox`, with the alpha channel flattened because the App Store rejects icons that carry one.
-That set was removed from the catalog; a machine-local backup stays in
-`.machine/icon-kit/out/appiconset-backup/` and can be regenerated the same way if ever needed.
+That set was removed from the catalog; `tools/icon-kit/make_appicon.py` rebuilds the same three
+PNGs (byte-identical to the removed set) if the `.icon` ever has to go back to a plain asset
+catalog. The measuring and preview helpers live in the same `tools/icon-kit/` folder.
 
 ## Android (groundwork for AND0 — there is no `android/` module yet)
 
