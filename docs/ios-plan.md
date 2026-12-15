@@ -561,8 +561,9 @@ Use the system glass APIs (iOS 26) rather than re-implementing blur:
   detail cover card. The greys above are a text ramp and are never used as a background.
 - Type: Inter bundled (OFL); `.font(.custom("Inter", size:relativeTo:))`. Scale: h1 32/700,
   h2 24/600, h3 18/500, body 16/400, secondary 14/400, tertiary 12/400.
-- Covers: radius 12; category ribbon = accent background, 4 pt padding, bottom-left radius 8,
-  white SF Symbol.
+- Covers: radius 12; category ribbon = per-category colour background (`Ribbon*Background`
+  colour sets from `assets/icon/ribbons/colors.json`), 22 pt white vector glyph from
+  `Category*.imageset` (template rendering), 4 pt padding, bottom-left radius 12.
 
 ### 9.3 Root
 

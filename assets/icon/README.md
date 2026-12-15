@@ -1,8 +1,8 @@
 # App icon — source art
 
-The master artwork for the JustLude app icon. The iOS build consumes flattened exports of
-`svg/` through `ios/Mosaic/Resources/Assets.xcassets/AppIcon.appiconset/`; nothing here is
-bundled as-is.
+The master artwork for the JustLude app icon. The iOS build consumes the two layer SVGs of
+the mark through the Icon Composer bundle in `ios/Mosaic/Resources/AppIcon.icon/` (see below);
+nothing in `svg/` is bundled as-is.
 
 **Provenance.** The four-tile mark and its backgrounds were generated with Google AI Studio
 (Gemini), which declines ownership of the output; the project ships them under its own AGPL-3.0
@@ -38,8 +38,8 @@ as vector imagesets with *template* rendering (`CategoryBook`, `CategoryTV`, `Ca
 are groundwork.
 
 **How to use them in ribbons (iOS):** the glyph is a template, so tint it white (`#FFFFFF`) and
-place it inside a solid pill filled with the category's background colour, 24–26 pt box with an
-8 pt corner radius, so it stays legible over any cover art. `ic_category_tv.svg` and
+place it inside a solid badge filled with the category's background colour — 22 pt glyph,
+4 pt padding, bottom-left radius 12 (`CategoryRibbon`) — so it stays legible over any cover art. `ic_category_tv.svg` and
 `ic_category_videogame.svg` rely on `fill-rule="evenodd"`; Xcode handles that natively in SVG —
 on Android it has to be mapped to `fillType="evenOdd"` (see below).
 

@@ -5,8 +5,9 @@ IDs, certificates, device inventory) live in the gitignored `.machine/<hostname>
 this document is the public, sanitised copy.
 
 **State:** the iOS slice IOS0a–IOS8a is complete. Fast lane 109 tests green, contract verifier
-green (1,303 checks), device suite green on the renamed build (60 unit + 10 UI, 14 December), hosted privacy URL
-live. Two external reviews (11 and 12 December) found **no Critical or High defects**; their
+green (1,303 checks), `build-for-testing` (no signing) green after the icon and ribbon commits
+(15 December), device suite green on the renamed build (60 unit + 10 UI, 14 December, before
+those commits), hosted privacy URL live. Two external reviews (11 and 12 December) found **no Critical or High defects**; their
 three code findings are folded in below as §1b, and nothing they found reorders this plan. Both
 reviews ran on Linux and executed no tests — the pre-cut test run (§1b step 4, §2) is what makes
 their "tested" claims real. The two **round-4 QA items** are still `proposed` in

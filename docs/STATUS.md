@@ -1,6 +1,6 @@
 # Status
 
-Last updated: **2026-12-14**
+Last updated: **2026-12-15**
 
 **Phase IDs**
 
@@ -25,8 +25,10 @@ resurrects a local tombstone, nothing is hard-deleted, and any malformed item re
 file with the database untouched. The confirmation and result name added / replaced / removed;
 a second import of the same file is a no-op. Device settings are never touched. `MosaicCore`
 carries `CollectionFile` and `CollectionTransferring`; the importer executes the shared
-`export/` vectors. The fast lane is green with **109 tests**; `xcodebuild build` is green, and the
-device suite is green on `388c138` — **60 app unit tests and 10 UI tests** — after the rename.
+`export/` vectors. The fast lane is green with **109 tests**; `build-for-testing` for
+`generic/platform=iOS` (no signing) is green after the Icon Composer bundle and category-glyph
+commits, and the device suite was last green on `388c138` — **60 app unit tests and 10 UI tests**
+— on the renamed build before them (2026-12-15).
 **IOS8 is split**: IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync
 settings polish, accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no
 Android or server application code.

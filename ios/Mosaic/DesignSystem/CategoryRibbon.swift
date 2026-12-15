@@ -2,7 +2,7 @@ import MosaicCore
 import SwiftUI
 
 /// The category badge on a cover: category colour background, 4 pt padding,
-/// bottom-left radius 8 and the white category glyph (docs/ios-plan.md §9.2).
+/// bottom-left radius 12 and the white category glyph (docs/ios-plan.md §9.2).
 struct CategoryRibbon: View {
     let category: ItemCategory
 

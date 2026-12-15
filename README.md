@@ -10,9 +10,10 @@ collection is encrypted on the device before it is uploaded, and the server cann
 **Status:** the shared contract (**IOS0a**), the iOS scaffold (**IOS0b**), the iOS models and
 payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
-Settings/About/export-import (**IOS8a**) are done. The app builds, the package's 109 tests pass,
-and the device suite is green on `388c138` — **60 unit tests and 10 UI tests** — on the renamed
-build. **IOS8 is split**: IOS8a
+Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
+category-glyph commits included), the package's 109 tests pass, and the device suite was last
+green on `388c138` — **60 unit tests and 10 UI tests** — on the renamed build before the icon and
+ribbon commits. **IOS8 is split**: IOS8a
 (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14, after the Flutter app it
