@@ -1,38 +1,116 @@
 # App icon — source art
 
-The master artwork for the Mosaic app icon. The iOS build consumes flattened exports of
-these files through `ios/Mosaic/Resources/Assets.xcassets/AppIcon.appiconset/`; nothing here
-is bundled as-is.
+The master artwork for the JustLude app icon. The iOS build consumes flattened exports of
+`svg/` through `ios/Mosaic/Resources/Assets.xcassets/AppIcon.appiconset/`; nothing here is
+bundled as-is.
 
-**Provenance.** Both proposals were generated with ChatGPT (OpenAI) and then exported from
-Pixelmator. OpenAI's terms assign the output to the user, and the project ships it under its
-own AGPL-3.0 licence (see [`docs/licenses.md`](../../docs/licenses.md)). The output may not
-be protected by copyright at all and is not unique — someone else could generate something
-similar — so the repository claims no authorship over it.
+**Provenance.** The four-tile mark and its backgrounds were generated with Google AI Studio
+(Gemini), which declines ownership of the output; the project ships them under its own AGPL-3.0
+licence (see [`docs/licenses.md`](../../docs/licenses.md)). Earlier drafts (`icon1.png`,
+`icon2.png`, `icon3.png`) came from ChatGPT and are kept only as history of the process; they are
+not shipped and carry no licence row. Model output may not be protected by copyright at all and
+is not unique — someone else could generate something similar — so the repository claims no
+authorship over it.
+
+## The masters (`svg/`)
 
 | File | What it is |
 |---|---|
-| `icon1.png` | **The master.** The illustrated box of media (book, gamepad, dice, clapperboard, meeple, film reel) with a spark burst, on transparency. |
-| `icon-bg-light.png` | Blue radial gradient, default appearance. |
-| `icon-bg-dark.png` | Navy radial gradient, dark appearance. |
-| `icon2.png` | Earlier proposal without the spark burst, denser inside the box. Kept for reference; not used. |
+| `justlude-icon-master.svg` | **The mark.** Four tiles in a square grid — green book, red TV, amber meeple, blue gamepad — with the glyphs knocked out in white. Flat fills, no shadows or glows. |
+| `justlude-icon-monochrome.svg` | Same mark as a single white shape with the glyphs cut out through a mask. Used for the tinted appearance and, later, Android's `<monochrome>` layer. |
+| `justlude-bg-light.svg` | White → `#E2E8F0` diagonal gradient, default appearance. |
+| `justlude-bg-dark.svg` | `#090D16` → `#1E293B` diagonal gradient, dark appearance. |
+| `justlude-android-foreground-gradient.svg` | Android adaptive-icon foreground: the same mark with a tonal gradient per tile. Not used by iOS. |
+| `justlude-icon-bleed-light.svg`, `justlude-icon-bleed-dark.svg` | Bleeding variant, saved and not shipped (see below). |
 
-## How the two shipped PNGs are made
+The mark is a 480 × 480 square at x 272–752, y 272–752 of the 1024 canvas (47 % of the side). The icon
+fills it to **72 %** by changing the `viewBox`, not by scaling a bitmap, so the corners stay crisp
+at every size.
 
-`icon1.png` is composited over each background at 72 % of the canvas width, centred, then
-flattened to 1024 × 1024, sRGB, **without an alpha channel** (the App Store rejects app icons
-that carry one). The result lands as `mosaic_icon.png` (default) and `mosaic_icon_dark.png`
-(dark) in the `AppIcon` set, wired by its `Contents.json`.
+## Ribbon glyphs (`ribbons/`)
 
-No Icon Composer layer file is used: each appearance is one flattened image.
+`ic_category_book.svg`, `ic_category_tv.svg`, `ic_category_movie.svg`, `ic_category_boardgame.svg`
+and `ic_category_videogame.svg` are the same glyphs as on the tiles, drawn standalone on a 24 × 24
+grid in white, plus `colors.json` with each category's ribbon background and foreground. They ship
+as vector imagesets with *template* rendering (`CategoryBook`, `CategoryTV`, `CategoryMovie`,
+`CategoryBoardGame`, `CategoryVideoGame`) so the app tints them, and the backgrounds as colour sets
+(`Ribbon<Name>Background`). Only `book` and `game` exist as data categories today; the other three
+are groundwork.
+
+**How to use them in ribbons (iOS):** the glyph is a template, so tint it white (`#FFFFFF`) and
+place it inside a solid pill filled with the category's background colour, 24–26 pt box with an
+8 pt corner radius, so it stays legible over any cover art. `ic_category_tv.svg` and
+`ic_category_videogame.svg` rely on `fill-rule="evenodd"`; Xcode handles that natively in SVG —
+on Android it has to be mapped to `fillType="evenOdd"` (see below).
+
+## Bleeding variant (saved, not shipped)
+
+The bleed SVGs hold the same mark with the tiles overflowing the frame, so the squircle crops them
+and the gaps show the background through. They are self-contained copies (background plus mark)
+with `viewBox="283.4 283.4 457.1 457.1"` — the mark at 105 % of the canvas — and they are **not**
+what the app ships today: the icon is still the 72 % version. Regenerate them from the master;
+do not hand-edit.
+
+## What the iOS app ships (`ios/Mosaic/Resources/AppIcon.icon/`)
+
+The iOS icon is an Icon Composer `.icon` bundle: `icon.json` plus `Assets/tiles.svg` and
+`Assets/glyphs.svg`. Both layer SVGs are the master split into its two groups with
+`viewBox="178.7 178.7 666.7 666.7"` (the 72 % fill). `icon.json` sets a linear-gradient `fill`
+for the light background with a `dark` `fill-specializations` entry for the dark one, and one
+group of two `glass` layers (`glyphs` on top of `tiles`) with `individual` lighting, a neutral
+shadow at 0.5 and translucency 0.35. The system derives the six renditions — Default, Dark,
+Tinted light/dark and Clear light/dark — so there are no hand-made appearance PNGs any more.
+
+XcodeGen includes the bundle as a `wrapper.icon` resource. To review any rendition without the
+GUI, use `ictool` from Icon Composer inside Xcode:
+
+```bash
+ICT="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
+"$ICT" ios/Mosaic/Resources/AppIcon.icon --export-image --output-file out.png \
+  --platform iOS --rendition ClearLight --width 512 --height 512 --scale 1
+```
+
+`--rendition` accepts `Default`, `Dark`, `TintedLight`, `TintedDark`, `ClearLight`, `ClearDark`
+(add `--tint-color` / `--tint-strength` for the tinted ones). To edit by hand:
+`open -a "Icon Composer" ios/Mosaic/Resources/AppIcon.icon`.
+
+The flat-SVG rule still applies to the layers: no drop shadows, glows, blurs or fake
+highlights baked into the artwork — the system is the only lighting.
+
+### The previous appiconset fallback
+
+The icon shipped until the `.icon` landed as an `AppIcon.appiconset` with three opaque
+1024 × 1024 PNGs (light, dark and tinted), rasterised from a combined SVG at the same 72 %
+`viewBox`, with the alpha channel flattened because the App Store rejects icons that carry one.
+That set was removed from the catalog; a machine-local backup stays in
+`.machine/icon-kit/out/appiconset-backup/` and can be regenerated the same way if ever needed.
+
+## Android (groundwork for AND0 — there is no `android/` module yet)
+
+Android does not run a Liquid Glass shader, so the adaptive icon uses
+`justlude-android-foreground-gradient.svg` (baked tonal gradients) over `justlude-bg-light.svg`,
+with `justlude-bg-dark.svg` under `drawable-night` if the launcher honours night resources.
+
+- **Canvas:** the adaptive icon layer is 108 dp; only the central 72 dp is visible and the safe
+  circle is 66 dp (61 %). The mark is 480/1024 (47 %) of the viewport, which lands at about 70 %
+  of the visible 72 dp window — in line with the 72 % chosen for iOS. Do not enlarge it further
+  or a circular launcher clips the outer tile corners. Never pre-mask the shape.
+- **`ic_launcher.xml`** lives in `res/mipmap-anydpi-v26/` and declares `<background>`,
+  `<foreground>` and `<monochrome>`; older launchers ignore `<monochrome>`.
+- **`VectorDrawable` does not support SVG `<mask>`.** The monochrome layer has to be one path with
+  `fillType="evenOdd"` (the tiles plus the glyph shapes as holes) or a raster fallback; generate
+  it when AND0 starts rather than keeping the SVG's mask.
+- **Gradients in VectorDrawable** need `<aapt:attr name="android:fillColor"><gradient …/></aapt:attr>`
+  per tile with absolute start/end coordinates computed from each tile's box; the SVG percentages
+  do not carry over.
+- **Glyphs** map to `android:fillType="evenOdd"` on `ic_category_tv` and `ic_category_videogame`
+  (or `PathFillType.EvenOdd` in Compose `ImageVector`).
+- The Play Store listing icon is separate: 512 × 512 with alpha, not this foreground.
 
 ## Constraints for any replacement
 
 - 1024 × 1024, sRGB, no alpha, full bleed, **no rounded corners or shadow** — iOS applies its
   own mask.
-- Keep the content inside the inner 80 % of the canvas for iOS, and inside the 61 % circle
-  for Android's adaptive icon; the same master serves both, rescaled.
-- Check it at 180 px (the size the system actually renders) before shipping: fine detail
-  smaller than ~4 px of the master disappears.
-- The tinted appearance is not supplied. iOS derives it from the default artwork; a purpose
-  made single-tone silhouette would read better if that matters later.
+- Keep the content inside the inner 80 % of the canvas for iOS, and inside the 61 % circle for
+  Android's adaptive icon; the same SVG serves both, rescaled.
+- Check the result at 180 px (the size the system renders) and at 29 px before shipping.

@@ -14,7 +14,7 @@ change, not a merge. Versions marked *planned* are confirmed when the owning pha
 | [GRDB.swift](https://github.com/groue/GRDB.swift) | 7.12.1 | MIT | `MosaicCore`, app binary | Uses system SQLite (public domain). Licence text ships in the bundle. |
 | [Inter](https://rsms.me/inter/) | 4.001 (release 4.1) | SIL Open Font License 1.1 | app bundle fonts (400/500/600/700) | OFL text ships in the bundle. |
 | Bundled art: cover/thumb placeholders, four sort SVGs | — | AGPL-3.0 | app bundle | Same licence as JustLude; copied from `../mosaic`. |
-| App icon: illustrated box, light and dark backgrounds | — | AGPL-3.0 (project licence) | app bundle, source in `assets/icon/` | Generated with ChatGPT (OpenAI). Their terms assign the output to the user; the project ships it under AGPL-3.0. Model output may not be copyrightable and is not unique. |
+| App icon: four-tile masonry mark, light and dark backgrounds; the five category glyphs used by the in-app ribbons | — | AGPL-3.0 (project licence) | app bundle, source in `assets/icon/svg/` and `assets/icon/ribbons/` | Generated with Google AI Studio (Gemini), which declines ownership of the output; the project ships it under AGPL-3.0. Model output may not be copyrightable and is not unique. |
 
 Licence texts that ship: `ios/Mosaic/Resources/Acknowledgements/GRDB-LICENSE.txt` and
 `ios/Mosaic/Resources/Fonts/Inter-OFL.txt`.

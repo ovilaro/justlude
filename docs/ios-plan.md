@@ -681,18 +681,22 @@ Dedicated screens (not a toggle):
 
 ### 9.9 Icon and launch
 
-- App icon generated with ChatGPT for the project: the illustrated "box of media" master
-  lives in [`assets/icon/`](../assets/icon/) — `icon1.png` (the box with the spark burst)
-  flattened on `icon-bg-light.png` for the default appearance and on `icon-bg-dark.png` for
-  dark, at 72 % of the canvas so the box clears the squircle's bottom curve. Both are exported
-  at 1024 × 1024, sRGB, without an alpha channel, into the `AppIcon` set as `mosaic_icon.png`
-  and `mosaic_icon_dark.png`. No Icon Composer layer is involved; the artwork is a single
-  flattened image per appearance.
-- The icon is deliberately detailed: at the 180 px the system renders it still reads, and the
-  pale cardboard box against the dark field carries the silhouette at 60 px. Android reuses
-  the same master for its adaptive layers when AND0 lands.
-- The tinted appearance is not supplied yet, so iOS derives it from the default artwork. If
-  that reads as mud on device, the fix is a single-tone silhouette of the box, not a redraw.
+- App icon generated with Google AI Studio for the project: a square four-tile mark (green
+  book, red TV, amber meeple, blue gamepad) over two gradients. The vector master lives in
+  [`assets/icon/svg/`](../assets/icon/svg/).
+- The shipped iOS icon is an **Icon Composer bundle**, `ios/Mosaic/Resources/AppIcon.icon/`:
+  `icon.json` plus `Assets/tiles.svg` and `Assets/glyphs.svg` (both at the 72 % `viewBox` crop),
+  with glass layers, individual lighting, a neutral shadow and 35 % translucency. Light and
+  dark backgrounds are linear-gradient fills with a `dark` fill specialization. The system derives
+  the six renditions — Default, Dark, Tinted light/dark and Clear light/dark — so there are no
+  hand-made PNG appearances any more. XcodeGen picks the bundle up as a `wrapper.icon` resource;
+  `ictool` inside Icon Composer exports any rendition to PNG for review.
+- The old `AppIcon.appiconset` (PNG light/dark/tinted at 72 %) was removed when the `.icon`
+  landed; the recipe and the machine-local backup are documented in `assets/icon/README.md`.
+- The mark is geometric on purpose: four flat tiles with cut-out glyphs stay legible down to
+  29 px. 72 % is the fill that balances air against presence; 44 % (the raw canvas) leaves the
+  mark too small, 82 % has the squircle eating the tiles, and letting them bleed off the frame
+  at 105 % clips the wide glyphs.
 - Launch screen: `scaffold` background with the glyph, no spinner (bootstrap is fast and the
   splash state already renders progress if needed).
 
