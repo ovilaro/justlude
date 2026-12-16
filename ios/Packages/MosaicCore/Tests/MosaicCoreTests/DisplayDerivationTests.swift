@@ -137,6 +137,84 @@ struct DisplayDerivationTests {
         #expect(DisplayDerivation.book(search: workOnly, work: nil, edition: nil).coverURL == nil)
     }
 
+    @Test("books: cover precedence from search editions, edition covers, then OLID")
+    func bookCoverPrecedenceWithEditionCovers() throws {
+        // A later search edition's cover_i beats the first edition's OLID and the
+        // detail edition's covers.
+        let secondEdition = OpenLibrarySearchDoc(
+            key: "/works/OL6W",
+            title: "Title",
+            editions: OpenLibraryEditions(docs: [
+                OpenLibraryEditionDoc(key: "/books/OL10M"),
+                OpenLibraryEditionDoc(key: "/books/OL11M", coverI: 222),
+            ])
+        )
+        let editionWithCovers = OpenLibraryEdition(covers: [555, 666])
+        let secondDisplay = DisplayDerivation.book(
+            search: secondEdition,
+            work: nil,
+            edition: editionWithCovers
+        )
+        #expect(secondDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/id/222-S.jpg")
+        #expect(secondDisplay.coverURL?.absoluteString == "https://covers.openlibrary.org/b/id/222-L.jpg")
+
+        // No search edition cover_i: the detail edition's first positive cover ID.
+        let noCoverIDs = OpenLibrarySearchDoc(
+            key: "/works/OL7W",
+            title: "Title",
+            editions: OpenLibraryEditions(docs: [OpenLibraryEditionDoc(key: "/books/OL12M")])
+        )
+        let editionDisplay = DisplayDerivation.book(
+            search: noCoverIDs,
+            work: nil,
+            edition: OpenLibraryEdition(covers: [-1, 555])
+        )
+        #expect(editionDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/id/555-S.jpg")
+        #expect(editionDisplay.coverURL?.absoluteString == "https://covers.openlibrary.org/b/id/555-L.jpg")
+
+        // Only -1 ("no cover") and no search cover_i: fall back to the OLID.
+        let olidDisplay = DisplayDerivation.book(
+            search: OpenLibrarySearchDoc(
+                key: "/works/OL8W",
+                title: "Title",
+                editions: OpenLibraryEditions(docs: [OpenLibraryEditionDoc(key: "/books/OL13M")])
+            ),
+            work: nil,
+            edition: OpenLibraryEdition(covers: [-1])
+        )
+        #expect(olidDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/olid/OL13M-S.jpg")
+
+        // Shared fixtures: an OLID-only book and one whose cover comes from the
+        // edition document (QA round 4 #1).
+        let olidOnly = try JSONDecoder().decode(
+            OpenLibrarySearchResponse.self,
+            from: Fixtures.data("api/ol-search-olid-only.json")
+        )
+        let olidOnlyDisplay = DisplayDerivation.book(
+            search: try #require(olidOnly.docs.first),
+            work: nil,
+            edition: nil
+        )
+        #expect(olidOnlyDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/olid/OL9001M-S.jpg")
+        #expect(olidOnlyDisplay.coverURL?.absoluteString == "https://covers.openlibrary.org/b/olid/OL9001M-L.jpg")
+
+        let editionCover = try JSONDecoder().decode(
+            OpenLibrarySearchResponse.self,
+            from: Fixtures.data("api/ol-search-edition-cover.json")
+        )
+        let editionDocument = try JSONDecoder().decode(
+            OpenLibraryEdition.self,
+            from: Fixtures.data("api/ol-edition.json")
+        )
+        let fixtureDisplay = DisplayDerivation.book(
+            search: try #require(editionCover.docs.first),
+            work: nil,
+            edition: editionDocument
+        )
+        #expect(fixtureDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/id/14031790-S.jpg")
+        #expect(fixtureDisplay.coverURL?.absoluteString == "https://covers.openlibrary.org/b/id/14031790-L.jpg")
+    }
+
     @Test("books: repeated excerpts get 2, 3; blank labels become Excerpt")
     func repeatedExcerpts() {
         let work = OpenLibraryWork(excerpts: [

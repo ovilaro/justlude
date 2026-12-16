@@ -119,9 +119,15 @@ coverURL = full.replaceFirst("thumb", "cover_big_2x")
 
 1. first edition `cover_i` → `https://covers.openlibrary.org/b/id/{cover_i}-S.jpg`
    (`-L.jpg` for cover)
-2. first edition `key` OLID → `https://covers.openlibrary.org/b/olid/{olid}-S.jpg` / `-L.jpg`
+2. any other search edition's `cover_i` → the same cover-ID URLs
+3. `book.edition.covers` first positive ID → the same cover-ID URLs (`-1` is Open
+   Library's "no cover" and is skipped)
+4. first edition `key` OLID → `https://covers.openlibrary.org/b/olid/{olid}-S.jpg` / `-L.jpg`
    (strip the `/books/` prefix from the key)
-3. otherwise `null` (including when there is no first edition, or it has neither field)
+5. otherwise `null` (including when there is no first edition, or it has none of these fields)
+
+Cover IDs are preferred over the OLID redirect because the cover-ID endpoint is roughly four
+times faster than the redirect (`covers.openlibrary.org/b/olid/…` redirects to an archive copy).
 
 A **work OLID is not a cover id**: never build `/b/olid/{workOLID}`. Never append
 `?default=false` — the UI shows the placeholder on failure instead.

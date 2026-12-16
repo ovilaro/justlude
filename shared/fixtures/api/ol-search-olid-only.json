@@ -1,0 +1,22 @@
+{
+  "numFound": 1,
+  "docs": [
+    {
+      "key": "/works/OL9001W",
+      "title": "OLID Only",
+      "author_name": ["A. Author"],
+      "first_publish_year": 1970,
+      "editions": {
+        "numFound": 1,
+        "docs": [
+          {
+            "key": "/books/OL9001M",
+            "title": "OLID Only",
+            "publish_date": ["1970"],
+            "author_name": ["A. Author"]
+          }
+        ]
+      }
+    }
+  ]
+}

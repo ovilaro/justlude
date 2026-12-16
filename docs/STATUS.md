@@ -48,11 +48,14 @@ always-visible bar and a status change that pops the detail (fixed in `a56caa8`,
 60+10 green; ADR 0023 reversed) — and the Pages deploy failed until Pages was enabled in the
 repository settings (fixed as a repository setting, with no code change).
 
-Round 4, reviewing the round-3 build, raised **two items, both still proposed**: book covers that
-fall back to Open Library's OLID redirect (measured ~2 s against ~0.5 s for a cover ID, and the
-edition document already carries the cover ID) and a status change that should pop to the new
-status tab instead of the old shelf. They are logged in
-[`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md); no fix is implemented yet.
+Round 4, reviewing the round-3 build, raised **two items, both fixed**: book covers now prefer Open
+Library cover IDs (the first search edition's `cover_i`, any other search edition's `cover_i`,
+then `book.edition.covers`) over the ~2 s OLID redirect, and a status change pops the detail and
+selects the new status tab. They are logged in
+[`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md). The three code findings from
+the 11 December external review (F-1 retry, F-2 failure mirror, F-3 picker copy) and the share-text
+revamp are fixed in `0c5c02a`; the MosaicCore fast lane is green with **117 tests** and
+`build-for-testing` is green, while the app/device suite still awaits the owner's device run.
 A design QA pass on 2026-12-15 over the app icon (light, dark, tinted) and the category ribbons
 logged **four issues, all fixed** — in
 [`qa/ios-2026-12-15-icon-and-ribbons.md`](qa/ios-2026-12-15-icon-and-ribbons.md); the icon's
@@ -60,16 +63,14 @@ evolution is in [`icon-history.md`](icon-history.md).
 
 ## Next action
 
-**Decide the two round-4 items, then the M1 TestFlight cut.** The round-3 visual pass is done and
-the rounds 1–2 checks held. The two round-4 items — cover IDs and the tab after a status change —
-are both small and neither is a release blocker; if they land, they join the one device pass that
-the Recreatium rename and app-id change need either way. Pages is enabled and the hosted privacy
-URL (<https://ovilaro.github.io/recreatium/privacy/>) resolves. Then the external TestFlight
-prerequisites — test information, the privacy-policy URL, App Privacy answers — and the first
-external build through Beta App Review. The whole remaining cut — repo fixes, the three code findings from
-the 11 December external review, the round-4 fixes, the device pass and the store steps — is
-written up in [`m1-testflight-cut.md`](m1-testflight-cut.md); its private facts live in the
-gitignored machine note.
+**Finish the M1 TestFlight cut.** Round 4 and the 11 December review findings are fixed; the
+remaining work is the repo/site fixes in [`m1-testflight-cut.md`](m1-testflight-cut.md) §1, the
+owner's device pass (covering the fixes and the Recreatium rename / app-id change), then the
+external TestFlight prerequisites — test information, the privacy-policy URL
+(<https://ovilaro.github.io/recreatium/privacy/>), App Privacy answers — and the first external
+build through Beta App Review. Pages is enabled and the hosted privacy URL resolves. The app/device
+suite has not been re-run since `0c5c02a`; that run happens with the device pass. Its private facts
+live in the gitignored machine note.
 **AND1** waits for AND0; **SER1** needs Node 22 and pnpm on the dev host.
 
 ## Tracks
@@ -77,7 +78,7 @@ gitignored machine note.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Round-4 decision** (cover IDs, tab after a status change), then the TestFlight cut (rounds 1–3 and the icon/ribbon design pass closed; round 4 proposed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — remaining repo/site fixes, device pass, store steps (rounds 1–4 and the icon/ribbon design pass closed; code findings fixed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 

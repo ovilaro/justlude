@@ -6,9 +6,10 @@ import SwiftUI
 /// The theme preference is applied here so every tab follows it.
 ///
 /// The bar is **always visible**, including on a pushed detail, and a status
-/// change pops the detail (QA round 3, option c): the bar never animates on
-/// push or pop, so a slow interactive pop cannot desynchronise it, and the
-/// detail never lingers while the item has left its shelf.
+/// change pops the detail and selects the new status tab (QA round 3, option c;
+/// round 4 #2): the bar never animates on push or pop, so a slow interactive pop
+/// cannot desynchronise it, the detail never lingers while the item has left its
+/// shelf, and the shelf follows the item.
 struct RootView: View {
     @Environment(AppEnvironment.self) private var app
     @State private var selection: AppTab = .bucket(.notStarted)
@@ -35,7 +36,10 @@ struct RootView: View {
                 repository: app.repository,
                 searchService: app.search,
                 details: app.details,
-                images: app.images
+                images: app.images,
+                onStatusChange: { newStatus in
+                    selection = .bucket(newStatus)
+                }
             )
         }
         .tag(AppTab.bucket(status))

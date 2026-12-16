@@ -17,6 +17,7 @@ struct CollectionView: View {
     private let searchService: any SearchProviding
     private let details: any BookDetailFetching
     private let images: any ImageLoading
+    private let onStatusChange: (ItemStatus) -> Void
     private let gridPadding: CGFloat = 12
     private let gridSpacing: CGFloat = 10
 
@@ -26,12 +27,14 @@ struct CollectionView: View {
         repository: any ItemRepository,
         searchService: any SearchProviding,
         details: any BookDetailFetching,
-        images: any ImageLoading
+        images: any ImageLoading,
+        onStatusChange: @escaping (ItemStatus) -> Void
     ) {
         self.repository = repository
         self.searchService = searchService
         self.details = details
         self.images = images
+        self.onStatusChange = onStatusChange
         _viewModel = State(
             initialValue: CollectionViewModel(status: status, repository: repository)
         )
@@ -136,7 +139,8 @@ struct CollectionView: View {
                             itemID: item.id,
                             repository: repository,
                             details: details,
-                            images: images
+                            images: images,
+                            onStatusChange: onStatusChange
                         )
                     } label: {
                         CollectionCard(item: item)

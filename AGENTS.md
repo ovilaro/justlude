@@ -28,11 +28,12 @@ About / export-import (the §6 file through `fileExporter`, strict all-or-nothin
 acknowledgement and privacy screens) — and the **M1 QA rounds 1–3** fixes in [`docs/qa/`](docs/qa/)
 are in (round 3 reversed the UIKit shell: the bar is always visible and a status change pops the
 detail), along with the 2026-12-15 design QA pass on the app icon and category ribbons (four
-fixed items; see [`docs/icon-history.md`](docs/icon-history.md)). **Round 4 is open with two
-proposed items** — slow OLID cover loads and a status change
-that should select the new tab — so the next task is the **M1 TestFlight cut**, once the two
-round-4 items are decided (they may land first) and one device pass covers the Recreatium
-rename and app-id change; the cut's remaining work is written up in
+fixed items; see [`docs/icon-history.md`](docs/icon-history.md)) and **round 4, whose two items
+are fixed** — book covers prefer Open Library cover IDs over the OLID redirect, and a status
+change pops the detail and selects the new status tab. The three code findings from the 11
+December review are fixed too. The next task is the **M1 TestFlight cut**: the remaining repo/site
+fixes, one device pass covering the Recreatium rename and app-id change, and the store steps;
+the cut's remaining work is written up in
 [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The app was renamed **Recreatium**
 (bundle id `app.ovilaro.recreatium`) on 2026-12-15 (committed 2026-12-16), replacing JustLude;
 nothing had shipped.
@@ -164,7 +165,7 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - `MosaicCore` must not import SwiftUI or UIKit — it builds and tests on macOS.
 - Screens are SwiftUI. The root shell is a `TabView` with one `NavigationStack` per status tab
   and an always-visible tab bar — no push/pop animation on it (round 3, option c); a status change
-  from a detail pops it.
+  from a detail pops it and selects the new status tab (round 4 #2).
 - Value types for domain models; one actor owns the database; view models are `@MainActor
   @Observable`.
 - System controls, Liquid Glass on chrome only. No Material look-alikes (ADR 0002, 0019).

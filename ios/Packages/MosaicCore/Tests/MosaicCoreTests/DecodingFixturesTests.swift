@@ -89,6 +89,8 @@ struct DecodingFixturesTests {
         #expect(details.contributions == nil)
         #expect(details.contributors?.first?.role == "Translator")
         #expect(details.physicalFormat == "hardcover")
+        #expect(details.covers == [14031790])
+        #expect(strings.covers == [15152634, 8739161, -1])
     }
 
     @Test("null and mixed array entries are dropped, not fatal")

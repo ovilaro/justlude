@@ -1,0 +1,23 @@
+{
+  "numFound": 1,
+  "docs": [
+    {
+      "key": "/works/OL27513W",
+      "title": "El Senyor Dels Anells I",
+      "author_name": ["J.R.R. Tolkien"],
+      "first_publish_year": 1954,
+      "editions": {
+        "numFound": 1,
+        "docs": [
+          {
+            "key": "/books/OL47431089M",
+            "title": "El Senyor Dels Anells I",
+            "subtitle": "La Germandat De L'anell",
+            "publish_date": ["Oct 30, 2002"],
+            "author_name": ["J.R.R. Tolkien"]
+          }
+        ]
+      }
+    }
+  ]
+}

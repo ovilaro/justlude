@@ -23,8 +23,9 @@ be handed to a subagent without extra context.
 controllers into screens.** Contingency below. A UIKit `UITabBarController` was built for round 2
 #1 (ADR 0023) to tie the tab bar's hiding to the interactive push, device-tested and then
 **reversed** in round 3: the bar's fade on a slow interactive pop was disliked, so the shell is
-the SwiftUI `TabView` again, the bar is always visible and a status change pops the detail. The
-reversal and its reason are recorded in QA round 3 and ADR 0023.
+the SwiftUI `TabView` again, the bar is always visible and a status change pops the detail and
+selects the new status tab (round 4 #2). The reversal and its reason are recorded in QA round 3
+and ADR 0023.
 
 Why SwiftUI wins for *this* app:
 
@@ -579,8 +580,8 @@ from the theme. The tab bar is **never hidden on a pushed screen**, so it has no
 push/pop animation to fall out of step with the interactive back gesture — the round-2 UIKit
 container (ADR 0023) was built, device-tested and then reversed because the owner disliked the
 bar's fade/unfade timing on a slow swipe. To keep the bar from ever highlighting a status the
-item has left, a successful status change **pops the detail** (§9.6) and delete already pops.
-Every screen stays SwiftUI.
+item has left, a successful status change **pops the detail and selects the new status tab**
+(§9.6, round 4 #2) and delete already pops. Every screen stays SwiftUI.
 
 ### 9.4 Collection tab
 
@@ -623,8 +624,10 @@ Every screen stays SwiftUI.
   share and delete remain usable); `complete` → content.
 - Content: cover (max 260 pt, solid card, ribbon), `shortDesc`, glass segmented status picker,
   summary, story sections, metadata table, destructive delete.
-- Status: a successful change **pops the detail** — the item has left this shelf, and the
-  always-visible bar must never keep highlighting a status the shelf no longer holds (§9.3).
+- Status: a successful change **pops the detail and selects the new status tab** — the item has
+  left this shelf, so the always-visible bar must never keep highlighting a status the shelf no
+  longer holds (§9.3), and the shelf follows the item (round 4 #2; the detail reaches the shell
+  through an `onStatusChange` callback and `RootView` sets the tab selection).
 - Metadata table: two columns (1:2), hairline separators, 8 pt padding, insertion order from
   (`data-contract` §1.1) preserved.
 - Delete: `.alert` with a destructive role and a Cancel; `dismiss()` pops on success.

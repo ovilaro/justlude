@@ -113,9 +113,9 @@ GitHub Pages and linked from the app, and the search removal confirmation moved 
 control. A third pass, [iOS round 3](docs/qa/ios-2026-12-12-m1-round-3.md), found the bar's return
 out of step on a slow interactive pop — fixed by the SwiftUI shell again, an always-visible bar and
 a status change that pops the detail. A fourth pass,
-[iOS round 4](docs/qa/ios-2026-12-12-m1-round-4.md), raised two items that are still proposed: book
-covers that fall back to Open Library's slow OLID redirect, and a status change that should land on
-the new status tab. A [design QA pass](docs/qa/ios-2026-12-15-icon-and-ribbons.md) on 2026-12-15
+[iOS round 4](docs/qa/ios-2026-12-12-m1-round-4.md), raised two items, both fixed: book covers now
+prefer Open Library cover IDs over the slow OLID redirect, and a status change selects the new
+status tab. A [design QA pass](docs/qa/ios-2026-12-15-icon-and-ribbons.md) on 2026-12-15
 reviewed the app icon (light, dark, tinted) and the category ribbons on the device and logged four
 issues — icon fill, dark appearance, ribbon size and the final glyph-only 2 × 2 mark — all fixed;
 the icon's full evolution is in [`docs/icon-history.md`](docs/icon-history.md).

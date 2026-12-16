@@ -4,15 +4,15 @@ The working plan for the M1 cut, written 2026-12-13. Machine-local facts (Apple 
 IDs, certificates, device inventory) live in the gitignored `.machine/<hostname>.md`, not here —
 this document is the public, sanitised copy.
 
-**State:** the iOS slice IOS0a–IOS8a is complete. Fast lane 109 tests green, contract verifier
-green (1,303 checks), `build-for-testing` (no signing) green after the icon and ribbon commits
-(15 December), device suite green on the Recreatium build (60 unit + 10 UI, 16 December), hosted
-privacy URL live. Two
-external reviews (11 and 12 December) found **no Critical or High defects**; their
-three code findings are folded in below as §1b, and nothing they found reorders this plan. Both
-reviews ran on Linux and executed no tests — the pre-cut test run (§1b step 4, §2) is what makes
-their "tested" claims real. The two **round-4 QA items** are still `proposed` in
-[`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md) and slot in as §1c.
+**State:** the iOS slice IOS0a–IOS8a is complete. MosaicCore fast lane **117 tests** green,
+contract verifier green (1,303 checks), `build-for-testing` (no signing) green after the
+review/round-4 fixes; device suite last green on the Recreatium build before those fixes (60 unit
++ 10 UI, 16 December) and awaiting the owner's post-fix device run; hosted privacy URL live. Two
+external reviews (11 and 12 December) found **no Critical or High defects**; their three code
+findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and the round-4 fix
+commit — with the fast lane and the compile-only test build green. Both reviews ran on Linux and
+executed no tests — the device run (§1b step 4, §2) is what makes their "tested" claims real. §1
+(repo fixes) and the device/store steps still remain.
 
 **Signing:** the paid team is set up on the development machine — membership, certificates and
 `ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
@@ -44,7 +44,7 @@ and can run at any point.
    ios/Packages/MosaicCore`, and the Actions run on the branch. Commit docs and CI separately
    (`docs: …`, `ci: …`).
 
-## 1b. Code findings from the 11 December external review — ~1–2 h
+## 1b. Code findings from the 11 December external review — ~1–2 h — **fixed (`0c5c02a`)**
 
 Three findings, re-verified against the tree: they were confirmed on 13 December, and the logic
 they name has not changed since — the icon and rename commits touched only logger subsystem
@@ -81,11 +81,9 @@ a flaky connection.
    after the fixes, and record the results — this is also the run the review asked for. §1's
    verification and this one collapse into the same run.
 
-## 1c. Round-4 QA items — decide, then fix (~1–2 h)
+## 1c. Round-4 QA items — decide, then fix (~1–2 h) — **done (both fixed)**
 
-[`docs/STATUS.md`](STATUS.md) gates the cut on deciding the two round-4 items first. Both are
-small and neither blocks release; if accepted they are code changes like §1b and join the same
-test run and the §2 device pass.
+Both items were accepted and fixed like §1b; they join the same test run and the §2 device pass.
 
 1. **Cover IDs over the OLID redirect (item 1, `proposed`).** Book covers pay a ~2 s
    `covers.openlibrary.org/b/olid/…` redirect versus ~0.5 s for a cover-ID URL, and the edition
@@ -186,8 +184,8 @@ Store submission.
 - [ ] README status line, layout and build steps match the repository; CI badge green.
 - [ ] Contract verifier and fast lane green; licences current; no team ID or private host in any
       tracked file.
-- [ ] The three code findings from the 11 December review (§1b) are fixed and their tests are
-      green.
+- [x] The three code findings from the 11 December review (§1b) are fixed and their tests are
+      green (fast lane 117; the app suite run rides with the device pass in §2).
 
 ## 6. Deferred decisions from the 12 December review — record, don't schedule
 

@@ -248,6 +248,9 @@ public struct OpenLibraryEdition: Codable, Equatable, Sendable {
     public var isbn10: [String]?
     public var isbn13: [String]?
     public var contributors: [OpenLibraryContributor]?
+    /// Cover IDs carried by the edition document; Open Library may list `-1` for
+    /// a missing cover, so derivation keeps only positive IDs.
+    public var covers: [Int]?
 
     public init(
         key: String? = nil,
@@ -259,7 +262,8 @@ public struct OpenLibraryEdition: Codable, Equatable, Sendable {
         numberOfPages: Int? = nil,
         isbn10: [String]? = nil,
         isbn13: [String]? = nil,
-        contributors: [OpenLibraryContributor]? = nil
+        contributors: [OpenLibraryContributor]? = nil,
+        covers: [Int]? = nil
     ) {
         self.key = key
         self.title = title
@@ -271,6 +275,7 @@ public struct OpenLibraryEdition: Codable, Equatable, Sendable {
         self.isbn10 = isbn10
         self.isbn13 = isbn13
         self.contributors = contributors
+        self.covers = covers
     }
 
     public init(from decoder: Decoder) throws {
@@ -285,10 +290,11 @@ public struct OpenLibraryEdition: Codable, Equatable, Sendable {
         isbn10 = try container.decodeLossyArray(String.self, forKey: .isbn10)
         isbn13 = try container.decodeLossyArray(String.self, forKey: .isbn13)
         contributors = try container.decodeLossyArray(OpenLibraryContributor.self, forKey: .contributors)
+        covers = try container.decodeLossyArray(Int.self, forKey: .covers)
     }
 
     private enum CodingKeys: String, CodingKey {
-        case key, title, subtitle, publishers, contributions, contributors
+        case key, title, subtitle, publishers, contributions, contributors, covers
         case physicalFormat = "physical_format"
         case numberOfPages = "number_of_pages"
         case isbn10 = "isbn_10"

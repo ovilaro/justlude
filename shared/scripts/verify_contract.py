@@ -217,18 +217,32 @@ def derived_display(payload: dict) -> dict:
     short += f" ({date})" if date is not None else " (No publication date)"
 
     thumb = cover = None
-    if first is not None:
-        cover_i = first.get("cover_i")
-        if isinstance(cover_i, (int, str)) and not isinstance(cover_i, bool) and str(cover_i) != "":
-            thumb = f"https://covers.openlibrary.org/b/id/{cover_i}-S.jpg"
-            cover = f"https://covers.openlibrary.org/b/id/{cover_i}-L.jpg"
-        else:
-            key = first.get("key")
-            if isinstance(key, str) and key.startswith("/books/"):
-                olid = key[len("/books/"):]
-                if olid != "":
-                    thumb = f"https://covers.openlibrary.org/b/olid/{olid}-S.jpg"
-                    cover = f"https://covers.openlibrary.org/b/olid/{olid}-L.jpg"
+    cover_id = None
+    search_editions = search.get("editions") if isinstance(search.get("editions"), dict) else {}
+    edition_docs = search_editions.get("docs") if isinstance(search_editions, dict) else None
+    for doc in edition_docs if isinstance(edition_docs, list) else []:
+        if not isinstance(doc, dict):
+            continue
+        candidate = doc.get("cover_i")
+        if isinstance(candidate, (int, str)) and not isinstance(candidate, bool) and str(candidate) != "":
+            cover_id = candidate
+            break
+    if cover_id is None:
+        covers = edition.get("covers") if isinstance(edition, dict) else None
+        for candidate in covers if isinstance(covers, list) else []:
+            if isinstance(candidate, int) and not isinstance(candidate, bool) and candidate > 0:
+                cover_id = candidate
+                break
+    if cover_id is not None:
+        thumb = f"https://covers.openlibrary.org/b/id/{cover_id}-S.jpg"
+        cover = f"https://covers.openlibrary.org/b/id/{cover_id}-L.jpg"
+    elif first is not None:
+        key = first.get("key")
+        if isinstance(key, str) and key.startswith("/books/"):
+            olid = key[len("/books/"):]
+            if olid != "":
+                thumb = f"https://covers.openlibrary.org/b/olid/{olid}-S.jpg"
+                cover = f"https://covers.openlibrary.org/b/olid/{olid}-L.jpg"
 
     summary = unwrap_text(work.get("description"))
     summary = summary.strip() if summary is not None and summary.strip() != "" else None

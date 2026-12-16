@@ -233,8 +233,8 @@ final class MosaicUITests: XCTestCase {
         XCTAssertTrue(status.waitForExistence(timeout: 5))
         status.buttons["Finished"].tap()
 
-        // The status change pops the detail: the item has left this shelf, so
-        // the bar must never highlight a status the shelf no longer holds.
+        // The status change pops the detail and selects the new status tab
+        // (QA round 4 #2): the shelf follows the item.
         XCTAssertTrue(
             waitUntilGone(app.navigationBars["Celeste"]),
             "Changing status must pop the detail"
@@ -244,13 +244,14 @@ final class MosaicUITests: XCTestCase {
             "The shelf must be back with its tab bar"
         )
         XCTAssertTrue(
-            waitUntilGone(card("uitest-game-2", in: app)),
-            "A finished item stayed on the Not Started shelf"
+            waitForSelected(app.tabBars.buttons["Finished"]),
+            "A status change must select the new status tab"
         )
-
-        app.tabBars.buttons["Finished"].tap()
         let finished = openDetail("uitest-game-2", in: app)
-        XCTAssertTrue(finished.waitForExistence(timeout: 5))
+        XCTAssertTrue(
+            finished.waitForExistence(timeout: 5),
+            "The new status tab must show the item that moved there"
+        )
         finished.tap()
 
         XCTAssertTrue(app.navigationBars["Celeste"].waitForExistence(timeout: 5))
@@ -388,6 +389,12 @@ final class MosaicUITests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.1))
         } while Date() < deadline
         return false
+    }
+
+    private func waitForSelected(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
+        let predicate = NSPredicate(format: "isSelected == true")
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
+        return XCTWaiter().wait(for: [expectation], timeout: timeout) == .completed
     }
 
     private func waitUntilGone(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {

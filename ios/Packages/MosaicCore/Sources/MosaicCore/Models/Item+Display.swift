@@ -105,16 +105,14 @@ public enum DisplayDerivation {
 
         var thumbURL: URL?
         var coverURL: URL?
-        if let first {
-            if let coverID = first.coverI {
-                thumbURL = URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-S.jpg")
-                coverURL = URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-L.jpg")
-            } else if let key = first.key, key.hasPrefix("/books/") {
-                let olid = String(key.dropFirst("/books/".count))
-                if !olid.isEmpty {
-                    thumbURL = URL(string: "https://covers.openlibrary.org/b/olid/\(olid)-S.jpg")
-                    coverURL = URL(string: "https://covers.openlibrary.org/b/olid/\(olid)-L.jpg")
-                }
+        if let coverID = coverID(search: search, edition: edition) {
+            thumbURL = URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-S.jpg")
+            coverURL = URL(string: "https://covers.openlibrary.org/b/id/\(coverID)-L.jpg")
+        } else if let key = first?.key, key.hasPrefix("/books/") {
+            let olid = String(key.dropFirst("/books/".count))
+            if !olid.isEmpty {
+                thumbURL = URL(string: "https://covers.openlibrary.org/b/olid/\(olid)-S.jpg")
+                coverURL = URL(string: "https://covers.openlibrary.org/b/olid/\(olid)-L.jpg")
             }
         }
 
@@ -182,6 +180,25 @@ public enum DisplayDerivation {
     }
 
     // MARK: Helpers
+
+    /// Book cover precedence (docs/data-contract.md §1.1): the first search
+    /// edition's `cover_i`, then any other search edition's `cover_i`, then the
+    /// detail edition's `covers`, and only then the first edition's OLID. The
+    /// cover-ID endpoint is roughly four times faster than the OLID redirect
+    /// (QA round 4 #1); `-1` in `covers` is Open Library's "no cover".
+    private static func coverID(
+        search: OpenLibrarySearchDoc,
+        edition: OpenLibraryEdition?
+    ) -> Int? {
+        let editions = search.editions?.docs ?? []
+        if let firstID = editions.first?.coverI {
+            return firstID
+        }
+        if let otherID = editions.dropFirst().compactMap(\.coverI).first {
+            return otherID
+        }
+        return edition?.covers?.first(where: { $0 > 0 })
+    }
 
     private static func nonEmpty(_ value: String?) -> String? {
         guard let value, !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
