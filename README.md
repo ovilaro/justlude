@@ -11,10 +11,9 @@ collection is encrypted on the device before it is uploaded, and the server cann
 payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
 Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
-category-glyph commits included), the package's **117 tests** pass, the contract verifier is
-green, and the device suite is green after the review and round-4 fixes — **66 unit tests and 10
-UI tests, 0 failures** on the paired iPhone (16 December); the hands-on visual pass for the name
-and app id, and the TestFlight upload, are still pending. **IOS8 is split**:
+category-glyph commits included), the package's **119 tests** pass, the contract verifier is
+green, and the device suite is green after round 5 — **68 unit tests and 10 UI tests, 0 failures**
+on the paired iPhone (16 December); the TestFlight upload is still pending. **IOS8 is split**:
 IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until the
@@ -22,7 +21,7 @@ application code. The project was named **Mosaic** until 2026-12-14 and **JustLu
 as a personal leisure collection, with bundle id `app.ovilaro.recreatium`. Nothing had shipped,
 so the identifiers changed with the name. The Flutter reference app keeps the name Mosaic.
 
-Four feature QA passes on 2026-12-11 and 2026-12-12, plus a design QA pass on 2026-12-15 over the
+Five feature QA passes on 2026-12-11, 2026-12-12 and 2026-12-16, plus a design QA pass on 2026-12-15 over the
 app icon and category ribbons (four issues, all fixed): round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
 Refresh Date, the delete confirmation and an empty share — and all eight are fixed. Round 2
@@ -118,7 +117,10 @@ out of step on a slow interactive pop — fixed by the SwiftUI shell again, an a
 a status change that pops the detail. A fourth pass,
 [iOS round 4](docs/qa/ios-2026-12-12-m1-round-4.md), raised two items, both fixed: book covers now
 prefer Open Library cover IDs over the slow OLID redirect, and a status change selects the new
-status tab. A [design QA pass](docs/qa/ios-2026-12-15-icon-and-ribbons.md) on 2026-12-15
+status tab. A fifth pass, [iOS round 5](docs/qa/ios-2026-12-16-m1-round-5.md), raised three
+items: a status change now does nothing automatic (the detail stays open and the user picks the
+new tab), book covers are cached on disk, and the shared text uses blank-line blocks with the
+year beside the title. A [design QA pass](docs/qa/ios-2026-12-15-icon-and-ribbons.md) on 2026-12-15
 reviewed the app icon (light, dark, tinted) and the category ribbons on the device and logged four
 issues — icon fill, dark appearance, ribbon size and the final glyph-only 2 × 2 mark — all fixed;
 the icon's full evolution is in [`docs/icon-history.md`](docs/icon-history.md).

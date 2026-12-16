@@ -23,9 +23,9 @@ be handed to a subagent without extra context.
 controllers into screens.** Contingency below. A UIKit `UITabBarController` was built for round 2
 #1 (ADR 0023) to tie the tab bar's hiding to the interactive push, device-tested and then
 **reversed** in round 3: the bar's fade on a slow interactive pop was disliked, so the shell is
-the SwiftUI `TabView` again, the bar is always visible and a status change pops the detail and
-selects the new status tab (round 4 #2). The reversal and its reason are recorded in QA round 3
-and ADR 0023.
+the SwiftUI `TabView` again with the pushed detail and the always-visible bar. Round 5 #1 (ADR
+0025) removed every automatic reaction to a status change. The reversals and their reasons are
+recorded in QA round 3, round 5 and ADR 0023/0025.
 
 Why SwiftUI wins for *this* app:
 
@@ -443,7 +443,7 @@ ItemRepository (local SQLite, only writer)
 | `Networking/OpenLibraryClient.swift` | search + work + edition details |
 | `Networking/SearchService.swift` | concurrent fan-out, interleave, dedupe, pagination, partial errors |
 | `Networking/DetailService.swift` | concurrent Open Library work + first-edition fan-out (`BookDetailFetching`) |
-| `Networking/ImageLoader.swift` | `URLCache` + downsampling, async bytes |
+| `Networking/ImageLoader.swift`, `ImageDiskCache.swift` | `URLCache` + on-disk byte cache + downsampling, async bytes |
 | `Secrets` | the app's generated `Secrets.swift` (build fails when generation is skipped) |
 
 `Mosaic` app target:
@@ -572,16 +572,17 @@ Use the system glass APIs (iOS 26) rather than re-implementing blur:
 
 ### 9.3 Root
 
-**SwiftUI `TabView`, bar always visible (round 3 option c).** The root is the IOS4 shell: a
-`TabView` with `Not Started` (`tray.full`), `In Progress` (`eye`), `Finished` (`archivebox`) and
-`Settings` (`gearshape`), each status tab owning its `NavigationStack`.
-`.tabBarMinimizeBehavior(.onScrollDown)`, `mosaicAccent` as the tint and `preferredColorScheme`
-from the theme. The tab bar is **never hidden on a pushed screen**, so it has no
-push/pop animation to fall out of step with the interactive back gesture — the round-2 UIKit
-container (ADR 0023) was built, device-tested and then reversed because the owner disliked the
-bar's fade/unfade timing on a slow swipe. To keep the bar from ever highlighting a status the
-item has left, a successful status change **pops the detail and selects the new status tab**
-(§9.6, round 4 #2) and delete already pops. Every screen stays SwiftUI.
+**SwiftUI `TabView`, bar always visible (round 3 option c).** The root is the IOS4 shell: a `TabView` with `Not Started` (`tray.full`), `In Progress`
+(`eye`), `Finished` (`archivebox`) and `Settings` (`gearshape`), each status tab owning its
+`NavigationStack`. `.tabBarMinimizeBehavior(.onScrollDown)`, `mosaicAccent` as the tint and
+`preferredColorScheme` from the theme. The tab bar is **never hidden on a pushed screen**, so it
+has no push/pop animation to fall out of step with the interactive back gesture — the round-2
+UIKit container (ADR 0023) was built, device-tested and then reversed because the owner disliked
+the bar's fade/unfade timing on a slow swipe. A successful status change does nothing
+automatic (§9.6, round 5 #1): the detail stays open with the new status, and when the user goes
+back the item is no longer on that shelf. Automatic tab selection (round 4 #2), a delayed
+pop-then-select, a cross-fade and a full-screen-cover detail were all tried and rejected on the
+device. Every screen stays SwiftUI.
 
 ### 9.4 Collection tab
 
@@ -594,7 +595,10 @@ item has left, a successful status change **pops the detail and selects the new 
   columns on iPhone, three in landscape).
 - Card: **solid**, opaque cover with real aspect ratio (2:3 placeholder while loading), ribbon
   top-right, 12 pt name overlay on a `#21252999` scrim (not glass), rounded 12, accent 3 pt
-  border when selected. Covers decode once into `CoverImageLoader`'s `NSCache`, keyed by URL and
+  border when selected. Downloaded cover bytes are kept on disk by `ImageDiskCache` under
+  `Library/Caches/CoverCache` (one file per URL, round 5 #2) because Open Library's redirected
+  covers are not retained by the HTTP `URLCache` across launches. Covers decode once into
+  `CoverImageLoader`'s `NSCache`, keyed by URL and
   a 600 / 1200 / 180 px budget (card, detail, thumb); concurrent views share one decode and a
   failed load is not cached, so airplane mode shows the placeholder and a retry can still succeed.
 - Empty bucket: `ContentUnavailableView("Nothing here yet", systemImage: "square.stack.3d.up")`
@@ -624,10 +628,9 @@ item has left, a successful status change **pops the detail and selects the new 
   share and delete remain usable); `complete` → content.
 - Content: cover (max 260 pt, solid card, ribbon), `shortDesc`, glass segmented status picker,
   summary, story sections, metadata table, destructive delete.
-- Status: a successful change **pops the detail and selects the new status tab** — the item has
-  left this shelf, so the always-visible bar must never keep highlighting a status the shelf no
-  longer holds (§9.3), and the shelf follows the item (round 4 #2; the detail reaches the shell
-  through an `onStatusChange` callback and `RootView` sets the tab selection).
+- Status: a successful change **does nothing automatic** (round 5 #1) — the detail updates in
+  place and stays open; going back shows the item gone from the old shelf and the user picks the
+  new tab. No pop, no tab selection, no callback.
 - Metadata table: two columns (1:2), hairline separators, 8 pt padding, insertion order from
   (`data-contract` §1.1) preserved.
 - Delete: `.alert` with a destructive role and a Cancel; `dismiss()` pops on success.
@@ -635,11 +638,13 @@ item has left, a successful status change **pops the detail and selects the new 
   share sheet's export never touches the network. The share is two items: the text first, as a
   `String` item so receivers take it as a message body, and the prefetched cover as a separate
   JPEG item behind an `exportingCondition`; text alone when the prefetch failed (round 2 #2).
-  The text opens with a category line ("You might be interested in this book:" / "this
-  videogame:"), then `shortDesc` and the summary when present — the summary is capped at 300
-  characters with an ellipsis in the share only; the detail screen keeps it in full. It ends
-  with a blank line, "Shared with Recreatium" and the landing page
-  `https://ovilaro.github.io/recreatium/`; the Open Library link is not included. Never `nil`,
+  The text is blank-line blocks (round 5 #3): a category line ("You might be interested in this
+  book:" / "this videogame:"), then the title with the author and year for a book
+  (`Dune (Frank Herbert, 1965)`) or just the year for a game (`Red Dead Redemption (2010)` — the
+  game type is dropped; `(No release date)` / `(No publication date)` when missing), then the
+  summary when present (capped at 300 characters with an ellipsis in the share only; the detail
+  screen keeps it in full), then "Shared with Recreatium" and the landing page
+  `https://ovilaro.github.io/recreatium/`. The Open Library link is not included. Never `nil`,
   never a crash.
 
 ### 9.7 Settings and the sync screens

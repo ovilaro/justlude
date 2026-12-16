@@ -26,8 +26,9 @@ final class ItemShareTests: XCTestCase {
         XCTAssertEqual(
             text,
             """
-            You might be interested in this videogame: Celeste
-            (2020)
+            You might be interested in this videogame:
+
+            Celeste (2020)
 
             \(trailer)
             """
@@ -44,8 +45,9 @@ final class ItemShareTests: XCTestCase {
         XCTAssertEqual(
             text,
             """
-            You might be interested in this book: Dune
-            Frank Herbert, (1965)
+            You might be interested in this book:
+
+            Dune (Frank Herbert, 1965)
 
             \(trailer)
             """
@@ -60,9 +62,80 @@ final class ItemShareTests: XCTestCase {
         XCTAssertEqual(
             text,
             """
-            You might be interested in this videogame: Celeste
-            (2020)
+            You might be interested in this videogame:
+
+            Celeste (2020)
+
             A climb up a mountain.
+
+            \(trailer)
+            """
+        )
+    }
+
+    // MARK: Title line (QA round 5 #3)
+
+    func testTheTitleCarriesTheAuthorAndYearInParentheses() {
+        XCTAssertEqual(
+            ShareFiles.titleLine(
+                name: "Dune",
+                shortDesc: " Frank Herbert, (1965)",
+                category: .book
+            ),
+            "Dune (Frank Herbert, 1965)"
+        )
+        XCTAssertEqual(
+            ShareFiles.titleLine(
+                name: "Dune",
+                shortDesc: " Frank Herbert, Brian Herbert, (1965)",
+                category: .book
+            ),
+            "Dune (Frank Herbert, Brian Herbert, 1965)"
+        )
+        XCTAssertEqual(
+            ShareFiles.titleLine(name: "Celeste", shortDesc: " (2020)", category: .game),
+            "Celeste (2020)"
+        )
+        // A game's type is dropped: only the year goes beside the title.
+        XCTAssertEqual(
+            ShareFiles.titleLine(
+                name: "Red Dead Redemption",
+                shortDesc: " Main Game (2010)",
+                category: .game
+            ),
+            "Red Dead Redemption (2010)"
+        )
+        XCTAssertEqual(
+            ShareFiles.titleLine(
+                name: "Celeste",
+                shortDesc: "No release date",
+                category: .game
+            ),
+            "Celeste (No release date)"
+        )
+        XCTAssertEqual(
+            ShareFiles.titleLine(
+                name: "Dune",
+                shortDesc: " (No publication date)",
+                category: .book
+            ),
+            "Dune (No publication date)"
+        )
+        XCTAssertEqual(
+            ShareFiles.titleLine(name: "Dune", shortDesc: "  ", category: .book),
+            "Dune"
+        )
+    }
+
+    func testATypedGameSharesOnlyTheYear() throws {
+        let item = try DetailTestItems.game(name: "Red Dead Redemption", gameType: "Main Game")
+
+        XCTAssertEqual(
+            ShareFiles.text(for: item),
+            """
+            You might be interested in this videogame:
+
+            Red Dead Redemption (2020)
 
             \(trailer)
             """
@@ -163,8 +236,9 @@ final class ItemShareTests: XCTestCase {
         XCTAssertEqual(
             ShareFiles.text(for: item),
             """
-            You might be interested in this videogame: Celeste
-            (2020)
+            You might be interested in this videogame:
+
+            Celeste (2020)
 
             \(trailer)
             """

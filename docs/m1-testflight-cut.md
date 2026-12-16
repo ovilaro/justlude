@@ -6,12 +6,12 @@ this document is the public, sanitised copy.
 
 **State:** the iOS slice IOS0a–IOS8a is complete. MosaicCore fast lane **117 tests** green,
 contract verifier green (1,303 checks), `build-for-testing` (no signing) green after the
-review/round-4 fixes; device suite last green on the Recreatium build before those fixes (60 unit
-+ 10 UI, 16 December) and awaiting the owner's post-fix device run; hosted privacy URL live. Two
+review/round-4/round-5 fixes; device suite green after round 5 — **68 unit + 10 UI tests, 0
+failures** (16 December); hosted privacy URL live. Two
 external reviews (11 and 12 December) found **no Critical or High defects**; their three code
 findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and `e59834b` — with
 the fast lane (117 tests) and the compile-only test build green. The device suite is green after
-the fixes — **66 unit + 10 UI tests, 0 failures** (16 December) — which is the run the Linux
+the fixes — **68 unit + 10 UI tests, 0 failures** (16 December) — which is the run the Linux
 reviews could not execute themselves. §1
 (repo/site fixes) is **done**; the owner's device run and pass (§2) and the store steps (§3)
 remain.
@@ -118,12 +118,15 @@ uploading, so the TestFlight build is the one you approved. Round 4 already revi
 round-3 build; this pass covers the §1b/§1c fixes and the Recreatium rename / app-id change,
 which needs a device pass either way.
 
-- Bar stays put on push/pop, still minimises on scroll, and a status change pops back to the shelf
-  and selects the new status tab (if §1c item 2 landed).
-- Book covers appear in under a second on first view (if §1c item 1 landed); search still works
-  when Open Library throttles once (if §1b F-1 landed).
-- Share to Messages, WhatsApp and Notes still: text arrives as text, cover as an image (the
-  rounds 1–2 regression checks held in round 4).
+- Round 5 build: a status change leaves the detail open; going back shows the item gone from the
+  old shelf and the user picks the new tab; book covers load from disk after the first view (the
+  first load still waits on Open Library's CDN); the shared text reads as blank-line blocks with
+  `Title (Author, Year)` for books / `Title (Year)` for games and the "Shared with Recreatium"
+  link.
+- Bar still minimises on scroll and the shelves stay stable; search still works when Open Library
+  throttles once (F-1 is covered by the unit tests).
+- Share to Messages, WhatsApp and Notes: text arrives as text, cover as an image (the rounds 1–2
+  regression checks held in round 4).
 - The hosted privacy link opens from Settings.
 - Covers render in airplane mode; both themes look right.
 - The app id reads `app.ovilaro.recreatium` on the device (Settings → About / device install screen).
@@ -191,7 +194,7 @@ Store submission.
 - [ ] Contract verifier and fast lane green; licences current; no team ID or private host in any
       tracked file.
 - [x] The three code findings from the 11 December review (§1b) are fixed and their tests are
-      green (fast lane 117; device suite 66 unit + 10 UI green on 2026-12-16).
+      green (fast lane 117; device suite 68 unit + 10 UI green on 2026-12-16).
 
 ## 6. Deferred decisions from the 12 December review — record, don't schedule
 

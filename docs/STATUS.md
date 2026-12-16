@@ -25,13 +25,12 @@ resurrects a local tombstone, nothing is hard-deleted, and any malformed item re
 file with the database untouched. The confirmation and result name added / replaced / removed;
 a second import of the same file is a no-op. Device settings are never touched. `MosaicCore`
 carries `CollectionFile` and `CollectionTransferring`; the importer executes the shared
-`export/` vectors. The fast lane is green with **117 tests**; `build-for-testing` for
-`generic/platform=iOS` (no signing) is green after the Icon Composer bundle and category-glyph
-commits, and the device suite is green on the Recreatium build — **60 app unit tests and 10 UI
-tests** (2026-12-16). On 2026-12-15 the app was renamed **Recreatium** (from JustLude; committed
-on 2026-12-16) and the bundle/application id changed to `app.ovilaro.recreatium`; nothing was in
-production, so no App Store record or installed container needed preserving. The hands-on device
-pass for the new name is still pending.
+`export/` vectors. The fast lane is green with **119 tests**; `build-for-testing` for
+`generic/platform=iOS` (no signing) is green after the round-5 changes, and the device suite is
+green after round 5 — **68 app unit tests and 10 UI tests, 0 failures** (2026-12-16). On 2026-12-15 the app
+was renamed **Recreatium** (from JustLude; committed on 2026-12-16) and the bundle/application id
+changed to `app.ovilaro.recreatium`; nothing was in production, so no App Store record or
+installed container needed preserving.
 **IOS8 is split**: IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync
 settings polish, accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no
 Android or server application code.
@@ -54,8 +53,15 @@ edition's `cover_i`, then `book.edition.covers`) over the ~2 s OLID redirect, an
 pops the detail and selects the new status tab. They are logged in
 [`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md). The three code findings from
 the 11 December external review (F-1 retry, F-2 failure mirror, F-3 picker copy) and the share-text
-revamp are fixed in `0c5c02a`; the MosaicCore fast lane is green with **117 tests** and
-`build-for-testing` is green, while the app/device suite still awaits the owner's device run.
+revamp are fixed in `0c5c02a`. Round 5, on the post-fix device build (2026-12-16), raised **three
+items, resolved**: a status change does nothing automatic — the detail stays open and the user
+picks the new tab (reverts round 4 #2's auto selection and the pop; ADR 0025) — book cover bytes
+are cached on disk (`ImageDiskCache`), and the
+shared text uses blank-line blocks with `Title (Author, Year)` for books and `Title (Year)` for
+games. See
+[`qa/ios-2026-12-16-m1-round-5.md`](qa/ios-2026-12-16-m1-round-5.md). The MosaicCore fast lane is
+green with **119 tests**, `build-for-testing` is green and the device suite is green — **68 unit +
+10 UI tests, 0 failures** (16 December).
 A design QA pass on 2026-12-15 over the app icon (light, dark, tinted) and the category ribbons
 logged **four issues, all fixed** — in
 [`qa/ios-2026-12-15-icon-and-ribbons.md`](qa/ios-2026-12-15-icon-and-ribbons.md); the icon's
@@ -63,15 +69,13 @@ evolution is in [`icon-history.md`](icon-history.md).
 
 ## Next action
 
-**Finish the M1 TestFlight cut.** The repo and site fixes are done (code findings, round 4, contract
-CI, landing page, obfuscated privacy contact); what remains is the owner's device run and visual
-pass (covering the fixes and the Recreatium rename / app-id change), then the external TestFlight
-prerequisites — test information, the privacy-policy URL
-(<https://ovilaro.github.io/recreatium/privacy/>), App Privacy answers — and the first external
-build through Beta App Review. Pages is enabled and the hosted privacy URL resolves. The app/device
-suite is green on the device after the fixes — **66 unit + 10 UI tests, 0 failures** (16 December).
-What remains is the owner's visual pass and the store steps; their private facts live in the
-gitignored machine note.
+**Finish the M1 TestFlight cut.** Rounds 4–5, the review findings and the repo/site fixes are done.
+What remains is the device run and visual check for the round-5 build (status change stays on
+the detail, disk-cached covers, new shared text), then the external TestFlight prerequisites — test
+information, the privacy-policy URL (<https://ovilaro.github.io/recreatium/privacy/>), App Privacy
+answers — and the first external build through Beta App Review. Pages is enabled and the hosted
+privacy URL resolves. The owner's visual pass and the store steps remain; their private facts
+live in the gitignored machine note.
 **AND1** waits for AND0; **SER1** needs Node 22 and pnpm on the dev host.
 
 ## Tracks
@@ -79,7 +83,7 @@ gitignored machine note.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — owner device run/pass, then store steps (rounds 1–4, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — device run and visual check for round 5, then store steps (rounds 1–5, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 

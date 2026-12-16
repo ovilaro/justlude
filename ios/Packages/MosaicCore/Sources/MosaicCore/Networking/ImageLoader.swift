@@ -8,16 +8,22 @@ public protocol ImageLoading: Sendable {
     func data(for url: URL) async throws -> Data
 }
 
-/// Cover bytes with the platform HTTP cache in front and an ImageIO downsampler
-/// behind. Async bytes, no decoded image retained in memory (docs/ios-plan.md
-/// §6): the SwiftUI layer turns the `CGImage` into its own view.
+/// Cover bytes with the platform HTTP cache in front, an optional on-disk byte
+/// cache (QA round 5 #2) and an ImageIO downsampler behind. Async bytes, no
+/// decoded image retained in memory (docs/ios-plan.md §6): the SwiftUI layer
+/// turns the `CGImage` into its own view.
 public struct ImageLoader: Sendable {
     public static let defaultMaxPixelSize = 1200
 
     private let http: HTTPClient
+    private let diskCache: ImageDiskCache?
 
-    public init(http: HTTPClient = HTTPClient(session: ImageLoader.makeSession())) {
+    public init(
+        http: HTTPClient = HTTPClient(session: ImageLoader.makeSession()),
+        diskCache: ImageDiskCache? = nil
+    ) {
         self.http = http
+        self.diskCache = diskCache
     }
 
     /// A session with the shared HTTP cache and the same 10 s timeout as
@@ -34,11 +40,18 @@ public struct ImageLoader: Sendable {
     }
 
     public func data(for url: URL) async throws -> Data {
+        if let diskCache, let cached = await diskCache.data(for: url) {
+            return cached
+        }
+
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.cachePolicy = .returnCacheDataElseLoad
         let (data, response) = try await http.send(request)
         try response.expectSuccess()
+        if let diskCache {
+            await diskCache.store(data, for: url)
+        }
         return data
     }
 

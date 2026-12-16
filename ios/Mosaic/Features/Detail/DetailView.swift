@@ -9,15 +9,13 @@ struct DetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var model: DetailViewModel
     @State private var showingDeleteConfirmation = false
-    private let onStatusChange: (ItemStatus) -> Void
 
     @MainActor
     init(
         itemID: UUID,
         repository: any ItemRepository,
         details: any BookDetailFetching,
-        images: any ImageLoading,
-        onStatusChange: @escaping (ItemStatus) -> Void = { _ in }
+        images: any ImageLoading
     ) {
         _model = State(
             initialValue: DetailViewModel(
@@ -27,7 +25,6 @@ struct DetailView: View {
                 images: images
             )
         )
-        self.onStatusChange = onStatusChange
     }
 
     var body: some View {
@@ -51,17 +48,6 @@ struct DetailView: View {
             }
             .onChange(of: model.didDelete) { _, deleted in
                 if deleted { dismiss() }
-            }
-            // The item has left this tab's shelf, so the detail goes with it
-            // (QA round 3, option c) and the shell selects the new status tab
-            // (QA round 4 #2): the bar stays visible, never shows a status the
-            // shelf behind no longer holds, and the shelf follows the item.
-            .onChange(of: model.statusRevision) { _, _ in
-                let newStatus = model.item?.status
-                dismiss()
-                if let newStatus {
-                    onStatusChange(newStatus)
-                }
             }
             .sensoryFeedback(.selection, trigger: model.statusRevision)
             .sensoryFeedback(.warning, trigger: model.didDelete)

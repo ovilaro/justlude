@@ -76,6 +76,68 @@ struct NetworkingClientTests {
         #expect(ImageLoader.downsample(bytes, maxPixelSize: 0) == nil)
     }
 
+    @Test("a cover stored on disk survives a new loader, as across an app launch")
+    func imageDiskCacheSurvivesRelaunch() async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "image-disk-cache-\(UUID().uuidString)", directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = try #require(URL(string: "https://covers.example.com/b/id/14031790-S.jpg"))
+        let bytes = Data([0xFF, 0xD8, 0xFF, 0xD9])
+        let counter = LockedCounter()
+
+        StubURLProtocol.install { _ in
+            counter.increment("requests")
+            return .init(headers: ["Content-Type": "image/jpeg"], body: bytes)
+        }
+        defer { StubURLProtocol.reset() }
+
+        let first = ImageLoader(
+            http: makeHTTP(),
+            diskCache: ImageDiskCache(directory: directory)
+        )
+        #expect(try await first.data(for: url) == bytes)
+        #expect(counter.value("requests") == 1)
+
+        // A fresh loader and cache over the same directory — the next app launch.
+        let second = ImageLoader(
+            http: makeHTTP(),
+            diskCache: ImageDiskCache(directory: directory)
+        )
+        #expect(try await second.data(for: url) == bytes)
+        #expect(counter.value("requests") == 1)
+    }
+
+    @Test("a failed cover response is never written to the disk cache")
+    func imageDiskCacheSkipsFailures() async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "image-disk-cache-\(UUID().uuidString)", directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = try #require(URL(string: "https://covers.example.com/b/id/2-S.jpg"))
+        let bytes = Data([0xFF, 0xD8, 0xFF, 0xD9])
+        let counter = LockedCounter()
+        let cache = ImageDiskCache(directory: directory)
+
+        StubURLProtocol.install { _ in
+            if counter.increment("requests") == 1 {
+                return .init(status: 503, json: "{}")
+            }
+            return .init(headers: ["Content-Type": "image/jpeg"], body: bytes)
+        }
+        defer { StubURLProtocol.reset() }
+
+        let loader = ImageLoader(http: makeHTTP(), diskCache: cache)
+        do {
+            _ = try await loader.data(for: url)
+            Issue.record("A 503 cover was reported as success")
+        } catch let error as APIError {
+            #expect(error == .httpStatus(503))
+        }
+        #expect(await cache.data(for: url) == nil)
+
+        #expect(try await loader.data(for: url) == bytes)
+        #expect(await cache.data(for: url) == bytes)
+    }
+
     // MARK: IGDB escaping (test 8)
 
     @Test("APICalypse escaping follows the contract")

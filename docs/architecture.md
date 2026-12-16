@@ -232,6 +232,7 @@ outgrows a single row.
 | 0022 | AGPL-3.0 stays; Apple distribution under a section 7 permission | external TestFlight is conveyance, the source is already public, and the permission removes the Apple-terms conflict without a relicence |
 | 0023 | UIKit root container, SwiftUI screens — **reversed in round 3** | the container let the navigation controller own the push, so the bar followed the interactive gesture (`hidesBottomBarWhenPushed`), and every screen stayed SwiftUI; the owner disliked the bar's fade on a slow interactive pop, so the shell is the SwiftUI `TabView` again with an always-visible bar and a pop on status change (QA round 3, option c) |
 | 0024 | Contract CI only for M1; iOS UI CI deferred | `ubuntu-latest` runs `verify_contract.py` on push/PR with no Node, Xcode or secrets; macOS runners are expensive and the development machine is modest, so app and UI tests run in the owner's device passes instead of CI |
+| 0025 | A status change does nothing automatic | closes round 5 #1 by reverting round 4 #2's auto tab selection and round 3's auto pop — the detail stays open, back shows the item gone from the shelf and the user picks the tab; pop-then-select, cross-fade and full-screen-cover variants were rejected on the device |
 
 ---
 

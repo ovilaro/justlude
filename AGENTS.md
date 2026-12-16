@@ -31,9 +31,11 @@ detail), along with the 2026-12-15 design QA pass on the app icon and category r
 fixed items; see [`docs/icon-history.md`](docs/icon-history.md)) and **round 4, whose two items
 are fixed** — book covers prefer Open Library cover IDs over the OLID redirect, and a status
 change pops the detail and selects the new status tab. The three code findings from the 11
-December review are fixed too. The next task is the **M1 TestFlight cut**: one device pass
-covering the fixes, the Recreatium rename and the app-id change, and the store steps; the cut's
-remaining work is written up in
+December review are fixed too, and **round 5** is closed as well (a status change does nothing
+automatic — the detail stays open and the user picks the new tab — book covers are cached on
+disk, and the shared text uses blank-line blocks with the year beside the title). The next task is the **M1 TestFlight cut**:
+one device pass covering the fixes, the Recreatium rename and the app-id change, and the store
+steps; the cut's remaining work is written up in
 [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The app was renamed **Recreatium**
 (bundle id `app.ovilaro.recreatium`) on 2026-12-15 (committed 2026-12-16), replacing JustLude;
 nothing had shipped.
@@ -165,8 +167,9 @@ Never commit it, never quote it in `docs/`, code, tests or commit messages.
 - Swift 6 language mode, strict concurrency, warnings as errors.
 - `MosaicCore` must not import SwiftUI or UIKit — it builds and tests on macOS.
 - Screens are SwiftUI. The root shell is a `TabView` with one `NavigationStack` per status tab
-  and an always-visible tab bar — no push/pop animation on it (round 3, option c); a status change
-  from a detail pops it and selects the new status tab (round 4 #2).
+  and an always-visible tab bar (round 3, option c); the detail is a push inside the tab's stack
+  (not a modal). A status change does nothing automatic (round 5 #1, ADR 0025): the detail stays
+  open and the user goes back to find the item gone from the old shelf and picks the new tab.
 - Value types for domain models; one actor owns the database; view models are `@MainActor
   @Observable`.
 - System controls, Liquid Glass on chrome only. No Material look-alikes (ADR 0002, 0019).

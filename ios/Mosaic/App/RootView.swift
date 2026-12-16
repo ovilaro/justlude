@@ -10,6 +10,11 @@ import SwiftUI
 /// round 4 #2): the bar never animates on push or pop, so a slow interactive pop
 /// cannot desynchronise it, the detail never lingers while the item has left its
 /// shelf, and the shelf follows the item.
+///
+/// Since QA round 5 #1 a status change does nothing automatic: the detail stays
+/// open with the new status and, once the user goes back, the item is simply no
+/// longer on the old shelf. Round 4's automatic tab switch (and the pop) were
+/// reverted after trying them on the device.
 struct RootView: View {
     @Environment(AppEnvironment.self) private var app
     @State private var selection: AppTab = .bucket(.notStarted)
@@ -36,10 +41,7 @@ struct RootView: View {
                 repository: app.repository,
                 searchService: app.search,
                 details: app.details,
-                images: app.images,
-                onStatusChange: { newStatus in
-                    selection = .bucket(newStatus)
-                }
+                images: app.images
             )
         }
         .tag(AppTab.bucket(status))
@@ -47,6 +49,7 @@ struct RootView: View {
             Label(Strings.statusTitle(status), systemImage: symbol)
         }
     }
+
 }
 
 private enum AppTab: Hashable {

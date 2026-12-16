@@ -42,27 +42,66 @@ enum ShareFiles {
     /// in full.
     static let summaryMaxLength = 300
 
-    /// An intro line for the category, then `shortDesc` and a truncated summary
-    /// when present, then the app signature and landing link. Empty fragments are
-    /// omitted, never interpolated as `nil` or `"null"`.
+    /// An intro line for the category, a blank line, the title with its author
+    /// and year for a book — or just the year for a game — in parentheses, a
+    /// blank line, the truncated summary when present, a blank line, then the app
+    /// signature and landing link (QA round 5 #3). Empty fragments are omitted,
+    /// never interpolated as `nil` or `"null"`.
     static func text(for item: Item) -> String {
         let display = item.display
         let intro = switch item.category {
         case .book: Strings.shareBookIntro
         case .game: Strings.shareGameIntro
         }
-        var lines: [String] = ["\(intro) \(display.name)"]
-        if let shortDesc = nonEmpty(display.shortDesc) {
-            lines.append(shortDesc)
-        }
+        var blocks = [
+            "\(intro)\n\n\(titleLine(name: display.name, shortDesc: display.shortDesc, category: item.category))",
+        ]
         if let summary = nonEmpty(display.summary) {
-            lines.append(truncated(summary, maxLength: summaryMaxLength))
+            blocks.append(truncated(summary, maxLength: summaryMaxLength))
         }
-        var text = lines.joined(separator: "\n")
         if let landing = Strings.landingURL {
-            text += "\n\n\(Strings.shareSignature)\n\(landing.absoluteString)"
+            blocks.append("\(Strings.shareSignature)\n\(landing.absoluteString)")
         }
-        return text
+        return blocks.joined(separator: "\n\n")
+    }
+
+    /// `Dune` + `" Frank Herbert, (1965)"` (book) → `Dune (Frank Herbert, 1965)`;
+    /// `Red Dead Redemption` + `" Main Game (2010)"` (game) → `Red Dead
+    /// Redemption (2010)` — the game type is dropped; `"No release date"` →
+    /// `Celeste (No release date)`. An empty `shortDesc` leaves the name alone.
+    static func titleLine(name: String, shortDesc: String, category: ItemCategory) -> String {
+        guard let detail = detail(from: shortDesc, category: category) else { return name }
+        return "\(name) (\(detail))"
+    }
+
+    /// Turns the display `shortDesc` into the parenthesised text beside the
+    /// title: books keep their authors and date (`" Frank Herbert, (1965)"` →
+    /// `Frank Herbert, 1965`); games keep only the date (`" Main Game (2010)"` →
+    /// `2010`), falling back to the trimmed text when there is no date.
+    private static func detail(from shortDesc: String, category: ItemCategory) -> String? {
+        let trimmed = shortDesc.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        var leading = ""
+        var parenthesised: String?
+        if trimmed.hasSuffix(")"), let open = trimmed.lastIndex(of: "(") {
+            parenthesised = String(
+                trimmed[trimmed.index(after: open)..<trimmed.index(before: trimmed.endIndex)]
+            ).trimmingCharacters(in: .whitespacesAndNewlines)
+            leading = trimmed[..<open].trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+
+        if category == .game {
+            guard let parenthesised, !parenthesised.isEmpty else { return trimmed }
+            return parenthesised
+        }
+
+        guard let parenthesised else { return trimmed }
+        while leading.hasSuffix(",") {
+            leading = leading.dropLast().trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        let parts = [leading, parenthesised].filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: ", ")
     }
 
     /// Cuts a summary to `maxLength` characters (trimming trailing whitespace)

@@ -211,7 +211,8 @@ enum DetailTestItems {
         name: String = "Celeste",
         detailState: DetailState = .complete,
         coverURL: String? = nil,
-        summary: String? = nil
+        summary: String? = nil,
+        gameType: String? = nil
     ) throws -> Item {
         var game: [String: JSONValue] = [
             "name": .string(name),
@@ -222,6 +223,9 @@ enum DetailTestItems {
         }
         if let summary {
             game["summary"] = .string(summary)
+        }
+        if let gameType {
+            game["game_type"] = .object(["type": .string(gameType)])
         }
 
         var payload = ItemPayload(

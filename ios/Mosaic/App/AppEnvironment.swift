@@ -46,7 +46,7 @@ final class AppEnvironment {
         self.settings = SettingsStore(defaults: defaults)
         self.igdb = igdb
         self.openLibrary = openLibrary
-        let images = ImageLoader()
+        let images = ImageLoader(diskCache: ImageDiskCache.standard())
         self.images = images
         self.covers = CoverImageLoader(images: images)
         self.search = searchProvider ?? SearchService(games: igdb, books: openLibrary)

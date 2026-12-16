@@ -233,25 +233,33 @@ final class MosaicUITests: XCTestCase {
         XCTAssertTrue(status.waitForExistence(timeout: 5))
         status.buttons["Finished"].tap()
 
-        // The status change pops the detail and selects the new status tab
-        // (QA round 4 #2): the shelf follows the item.
+        // QA round 5 #1: the status change does nothing automatic — the detail
+        // stays open with the new status; going back shows the item is gone from
+        // the old shelf, and the user picks the new tab.
+        RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        XCTAssertTrue(
+            app.navigationBars["Celeste"].exists,
+            "Changing status must leave the detail open"
+        )
+
+        let back = app.buttons["BackButton"]
+        if back.waitForExistence(timeout: 3) {
+            back.tap()
+        } else {
+            app.navigationBars["Celeste"].buttons.firstMatch.tap()
+        }
         XCTAssertTrue(
             waitUntilGone(app.navigationBars["Celeste"]),
-            "Changing status must pop the detail"
+            "Back must close the detail"
         )
         XCTAssertTrue(
-            app.tabBars.firstMatch.waitForExistence(timeout: 5),
-            "The shelf must be back with its tab bar"
+            waitUntilGone(card("uitest-game-2", in: app)),
+            "A finished item stayed on the Not Started shelf"
         )
-        XCTAssertTrue(
-            waitForSelected(app.tabBars.buttons["Finished"]),
-            "A status change must select the new status tab"
-        )
+
+        app.tabBars.buttons["Finished"].tap()
         let finished = openDetail("uitest-game-2", in: app)
-        XCTAssertTrue(
-            finished.waitForExistence(timeout: 5),
-            "The new status tab must show the item that moved there"
-        )
+        XCTAssertTrue(finished.waitForExistence(timeout: 5))
         finished.tap()
 
         XCTAssertTrue(app.navigationBars["Celeste"].waitForExistence(timeout: 5))
