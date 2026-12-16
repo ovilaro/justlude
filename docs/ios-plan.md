@@ -133,6 +133,8 @@ recreatium/
 ├── docs/
 │   ├── STATUS.md                    # current phase, next action, sequencing rules (canonical)
 │   ├── architecture.md              # system overview, ADR index, non-goals
+│   ├── app-name.md                  # app-name shortlist, decision and rename record
+│   ├── icon-history.md              # app-icon and glyph change history
 │   ├── data-contract.md             # payload, DDL, identity, merge rules, export
 │   ├── ios-plan.md                  # this document
 │   ├── android-plan.md              # sibling client brief (AND0–AND9)
@@ -179,6 +181,8 @@ recreatium/
 │   └── deploy/                      # compose overrides, Caddyfile, backup, runbooks
 ├── android/                         # Jetpack Compose app (its own plan, same contract)
 ├── site/                            # GitHub Pages: landing page + privacy policy
+├── assets/                          # source art: icon masters, category glyphs and backgrounds
+├── tools/                           # local helpers: icon-kit (guides, size sheets, fallback builder)
 └── .github/workflows/               # pages.yml today; ios/android/server/contract at their phases
 ```
 
@@ -682,10 +686,12 @@ Dedicated screens (not a toggle):
 
 ### 9.9 Icon and launch
 
-- App icon generated with Google AI Studio for the project: the four category glyphs (green
-  book, red TV, amber meeple, blue gamepad) over two gradients. The shipped iOS mark drops the
-  tiles and arranges the glyphs in a 2 × 2 grid; the source lives in
-  [`assets/icon/svg/recreatium-icon-glyphs.svg`](../assets/icon/svg/recreatium-icon-glyphs.svg).
+- App icon based on original artwork generated with Google AI Studio for the project and then
+  heavily reworked: the four category glyphs (green book, red TV, amber meeple, blue gamepad)
+  over two gradients. The shipped iOS mark drops the tiles and arranges the glyphs in a 2 × 2
+  grid; the source lives in
+  [`assets/icon/svg/recreatium-icon-glyphs.svg`](../assets/icon/svg/recreatium-icon-glyphs.svg),
+  and the change history in [`docs/icon-history.md`](icon-history.md).
 - The shipped iOS icon is an **Icon Composer bundle**, `ios/Mosaic/Resources/AppIcon.icon/`:
   `icon.json` plus `Assets/glyphs.svg` and its dark appearance `Assets/glyphs-dark.svg` (a
   single layer at the 72 % `viewBox` crop, each ribbon glyph path at a shared scale of 10.8 with

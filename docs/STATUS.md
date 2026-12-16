@@ -28,15 +28,15 @@ carries `CollectionFile` and `CollectionTransferring`; the importer executes the
 `export/` vectors. The fast lane is green with **109 tests**; `build-for-testing` for
 `generic/platform=iOS` (no signing) is green after the Icon Composer bundle and category-glyph
 commits, and the device suite is green on the Recreatium build — **60 app unit tests and 10 UI
-tests** (2026-12-16). On 2026-12-15 the app was renamed **Recreatium** (from JustLude) and the
-bundle/application id changed to `app.ovilaro.recreatium`; nothing was in production, so no App
-Store record or installed container needed preserving. The hands-on device pass for the new name
-is still pending.
+tests** (2026-12-16). On 2026-12-15 the app was renamed **Recreatium** (from JustLude; committed
+on 2026-12-16) and the bundle/application id changed to `app.ovilaro.recreatium`; nothing was in
+production, so no App Store record or installed container needed preserving. The hands-on device
+pass for the new name is still pending.
 **IOS8 is split**: IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync
 settings polish, accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no
 Android or server application code.
 
-Four hands-on device passes: round 1 on 2026-12-11 found **eight UI/UX issues** in the
+Four feature QA passes and one design QA pass: round 1 on 2026-12-11 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
 Refresh Date, the delete confirmation and an empty share — and all eight are fixed. Round 2
 re-tested those fixes and found **four follow-ups**, all fixed: the tab bar's late return (a UIKit
@@ -53,6 +53,10 @@ fall back to Open Library's OLID redirect (measured ~2 s against ~0.5 s for a co
 edition document already carries the cover ID) and a status change that should pop to the new
 status tab instead of the old shelf. They are logged in
 [`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md); no fix is implemented yet.
+A design QA pass on 2026-12-15 over the app icon (light, dark, tinted) and the category ribbons
+logged **four issues, all fixed** — in
+[`qa/ios-2026-12-15-icon-and-ribbons.md`](qa/ios-2026-12-15-icon-and-ribbons.md); the icon's
+evolution is in [`icon-history.md`](icon-history.md).
 
 ## Next action
 
@@ -73,7 +77,7 @@ gitignored machine note.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Round-4 decision** (cover IDs, tab after a status change), then the TestFlight cut (rounds 1–3 closed; round 4 proposed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Round-4 decision** (cover IDs, tab after a status change), then the TestFlight cut (rounds 1–3 and the icon/ribbon design pass closed; round 4 proposed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 

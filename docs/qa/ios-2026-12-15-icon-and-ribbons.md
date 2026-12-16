@@ -1,6 +1,6 @@
 # iOS QA round — app icon and category ribbons (2026-12-15)
 
-[Index](README.md) · iOS · M1 · `7be5894` · 4 issues · statuses: 4 `fixed`
+[Index](README.md) · iOS · M1 · Design QA · `7be5894` · 4 issues · statuses: 4 `fixed`
 
 Found by the repository owner on a physical iPhone during the icon and ribbon work: the app
 icon on the home screen in light, dark and tinted, and the category ribbons on the shelf,

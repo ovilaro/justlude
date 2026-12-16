@@ -9,7 +9,7 @@ ever.
 | Never commit | Where it lives instead |
 |---|---|
 | `.env`, API keys, tokens, passwords | local `.env` (gitignored), CI secrets, or a password manager |
-| Hostnames, domains, IPs, ports, SSH config, provider account ids, invoice/cost details | a **private** `mosaic-ops` repo or a local `~/.config/mosaic/` note |
+| Hostnames, domains, IPs, ports, SSH config, provider account ids, invoice/cost details | a **private** ops repo or local private note (outside this repo) |
 | Hardware models, serial numbers, rack/topology diagrams with real gear | private ops note; docs speak in capacity classes ("2 vCPU / 4 GB class") |
 | Real user data, exported collections, screenshots containing real emails | fixtures only, synthetic or anonymised |
 | Backups, dumps, `*.pem`, `*.key`, keystores | object storage / secret manager |

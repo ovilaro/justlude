@@ -16,12 +16,13 @@ the Recreatium build — **60 unit tests and 10 UI tests** (16 December); the ha
 for the new name is still pending. **IOS8 is split**:
 IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
-application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until
-2026-12-15; it is now **Recreatium**, a blend of *recreation* and *compendium* that reads as a
-personal leisure collection, with bundle id `app.ovilaro.recreatium`. Nothing had shipped, so the
-identifiers changed with the name. The Flutter reference app keeps the name Mosaic.
+application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until the
+2026-12-15 decision; it is now **Recreatium**, a blend of *recreation* and *compendium* that reads
+as a personal leisure collection, with bundle id `app.ovilaro.recreatium`. Nothing had shipped,
+so the identifiers changed with the name. The Flutter reference app keeps the name Mosaic.
 
-Four hands-on device passes on 2026-12-11 and 2026-12-12: round 1 found **eight UI/UX issues** in the
+Four feature QA passes on 2026-12-11 and 2026-12-12, plus a design QA pass on 2026-12-15 over the
+app icon and category ribbons (four issues, all fixed): round 1 found **eight UI/UX issues** in the
 IOS0a–IOS7 slice — image caching, filter state and colours, the tab bar on detail, search recents,
 Refresh Date, the delete confirmation and an empty share — and all eight are fixed. Round 2
 re-tested those fixes and found **four follow-ups**, all fixed: the tab bar's late return (a UIKit
@@ -114,7 +115,10 @@ out of step on a slow interactive pop — fixed by the SwiftUI shell again, an a
 a status change that pops the detail. A fourth pass,
 [iOS round 4](docs/qa/ios-2026-12-12-m1-round-4.md), raised two items that are still proposed: book
 covers that fall back to Open Library's slow OLID redirect, and a status change that should land on
-the new status tab.
+the new status tab. A [design QA pass](docs/qa/ios-2026-12-15-icon-and-ribbons.md) on 2026-12-15
+reviewed the app icon (light, dark, tinted) and the category ribbons on the device and logged four
+issues — icon fill, dark appearance, ribbon size and the final glyph-only 2 × 2 mark — all fixed;
+the icon's full evolution is in [`docs/icon-history.md`](docs/icon-history.md).
 
 ## How it works
 
@@ -154,7 +158,7 @@ recreatium/
 ├── server/     sync API (TypeScript, Fastify, Zod, Postgres)
 ├── shared/     contract: SQL schema, payload schema, fixtures (OpenAPI at SER1)
 ├── site/       GitHub Pages: landing page and privacy policy
-├── assets/     source art: the app-icon master and its two backgrounds
+├── assets/     source art: icon masters, category glyphs and backgrounds
 ├── tools/      local helpers: icon-kit (guides, size sheets, AppIcon fallback builder)
 └── docs/       architecture, plans, parity, QA, publishing
 ```
@@ -168,6 +172,7 @@ recreatium/
 | [`docs/architecture.md`](docs/architecture.md) | system diagram, repo layout, runtime topology, ADR index |
 | [`docs/data-contract.md`](docs/data-contract.md) | payload envelope, DDL, deterministic ids, merge rules, export format |
 | [`docs/ios-plan.md`](docs/ios-plan.md) | iOS implementation brief: decisions, phases, Liquid Glass UI, test plan |
+| [`docs/icon-history.md`](docs/icon-history.md) | app-icon and ribbon-glyph change history, with commits, QA links and current state |
 | [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md) | the remaining M1 cut: repo fixes, code findings, round-4 items, device pass, store steps |
 | [`docs/android-plan.md`](docs/android-plan.md) | Android implementation brief: modules, Room, Retrofit, M3 Expressive |
 | [`docs/parity.md`](docs/parity.md) | the 27 Flutter defects not to reproduce, mapped to the phases that test them |

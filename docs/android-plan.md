@@ -488,7 +488,7 @@ green lint + unit tests.
 
 Gradle 9.5/AGP/Kotlin, version catalog, four modules, Hilt wiring, `MosaicTheme` (brand + dynamic
 toggle stub), empty `NavHost`, CI workflow, `local.properties` → BuildConfig, `.gitignore` check,
-adaptive app icon from `assets/icon/svg/` (gradient foreground over the light background, monochrome as an evenOdd path; guidance in `assets/icon/README.md`), `shared/fixtures` exposed to tests through a Gradle
+adaptive app icon from `assets/icon/svg/` (glyph-only gradient foreground over the light background, monochrome as an evenOdd path; guidance in `assets/icon/README.md`), `shared/fixtures` exposed to tests through a Gradle
 `sourceSets` `srcDir` (no checked-in copy).
 The applicationId is `app.ovilaro.recreatium`, identical to the iOS bundle id: it uses only letters,
 digits and dots, so one string is valid on both platforms.

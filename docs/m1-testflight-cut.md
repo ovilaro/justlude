@@ -47,9 +47,9 @@ and can run at any point.
 ## 1b. Code findings from the 11 December external review — ~1–2 h
 
 Three findings, re-verified against the tree: they were confirmed on 13 December, and the logic
-they name has not changed since — the icon and rename commits touched only a logger subsystem
-string in `DetailViewModel` and two user-facing strings in `SettingsView`, not the paths the
-findings describe — so all three still stand. Fix them before the archive — each is small, none
+they name has not changed since — the icon and rename commits touched only logger subsystem
+strings, user-facing copy, the bundle/product name and documentation, not the paths the findings
+describe — so all three still stand. Fix them before the archive — each is small, none
 touches the data contract, and F-1 directly de-risks the TestFlight cohort's first impression on
 a flaky connection.
 
@@ -133,10 +133,10 @@ which needs a device pass either way.
 ## 3. Store setup and the build — about 45 minutes
 
 The bundle id is **`app.ovilaro.recreatium`** — formerly `app.ovilaro.mosaic`, then
-`app.ovilaro.justlude` (`d4e9414`, `6cb0e4e`), and renamed a third time on 15 December because
-nothing had shipped, touching `Signing.xcconfig`, `project.yml`, the logger subsystems and the
-docs that name the id. The old development id is unused and needs no cleanup; account state lives
-in the machine note.
+`app.ovilaro.justlude` (`d4e9414`, `6cb0e4e`), and renamed a third time on 15 December (committed
+as `2f784f6` on 16 December) because nothing had shipped, touching `Signing.xcconfig`,
+`project.yml`, the logger subsystems and the docs that name the id. The old development id is
+unused and needs no cleanup; account state lives in the machine note.
 
 1. **Register `app.ovilaro.recreatium`** under the paid team — a new string no other team holds.
 2. **App Store Connect record:** iOS, name `Recreatium`, bundle ID

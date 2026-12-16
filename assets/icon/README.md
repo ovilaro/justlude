@@ -4,29 +4,34 @@ The master artwork for the Recreatium app icon. The iOS build consumes the glyph
 through the Icon Composer bundle in `ios/Mosaic/Resources/AppIcon.icon/` (see below); nothing in
 `svg/` is bundled as-is.
 
-**Provenance.** The four-tile mark and its backgrounds were generated with Google AI Studio
-(Gemini), which declines ownership of the output; the project ships them under its own AGPL-3.0
+**Provenance.** The icon is based on original artwork generated with Google AI Studio (Gemini),
+which declines ownership of the output, and was then heavily reworked for the project — the
+glyph-only 2 × 2 mark, the light and dark gradients, the vector masters and the layered Icon
+Composer bundle are project-specific changes. The project ships it under its own AGPL-3.0
 licence (see [`docs/licenses.md`](../../docs/licenses.md)). Earlier drafts (`icon1.png`,
 `icon2.png`, `icon3.png`) came from ChatGPT and are kept only as history of the process; they are
 not shipped and carry no licence row. Model output may not be protected by copyright at all and
 is not unique — someone else could generate something similar — so the repository claims no
-authorship over it.
+authorship over it. The full evolution, with previews in `docs/screenshots/icon-history/`, is in
+[`docs/icon-history.md`](../../docs/icon-history.md).
 
 ## The masters (`svg/`)
 
 | File | What it is |
 |---|---|
 | `recreatium-icon-glyphs.svg` | **The shipped iOS mark.** The four glyphs alone in a 2 × 2 grid — green book, red TV, amber meeple, blue gamepad — on the 72 % `viewBox` crop, no tiles. Same content as both `Assets/glyphs*.svg` layers of the icon bundle. |
-| `recreatium-icon-master.svg` | The previous tiled mark: four tiles in a square grid with the glyphs knocked out in white. Kept as the source of the legacy and Android artwork. Flat fills, no shadows or glows. |
-| `recreatium-icon-monochrome.svg` | Same mark as a single white shape with the glyphs cut out through a mask. Used for the tinted appearance and, later, Android's `<monochrome>` layer. |
+| `recreatium-icon-master.svg` | The previous tiled mark: four tiles in a square grid with the glyphs knocked out in white. Kept as the legacy fallback source for the old appiconset and `make_appicon.py`; the Android foreground is glyph-only. Flat fills, no shadows or glows. |
+| `recreatium-icon-monochrome.svg` | Same mark as a single white shape with the glyphs cut out through a mask. Used by the legacy `make_appicon.py` fallback for the old tiled tinted PNG; not used by the `.icon`, whose tint is system-derived. |
 | `recreatium-bg-light.svg` | White → `#E2E8F0` diagonal gradient, default appearance. |
 | `recreatium-bg-dark.svg` | `#090D16` → `#1E293B` diagonal gradient, dark appearance. |
-| `recreatium-android-foreground-gradient.svg` | Android adaptive-icon foreground: the same mark with a tonal gradient per tile. Not used by iOS. |
+| `recreatium-android-foreground-gradient.svg` | Android adaptive-icon foreground: the shipped glyph-only 2 × 2 mark with the per-glyph tonal gradients from the original tiled art. Not used by iOS. |
 | `recreatium-icon-bleed-light.svg`, `recreatium-icon-bleed-dark.svg` | Bleeding variant, saved and not shipped (see below). |
 
-The mark is a 480 × 480 square at x 272–752, y 272–752 of the 1024 canvas (47 % of the side). The icon
-fills it to **72 %** by changing the `viewBox`, not by scaling a bitmap, so the corners stay crisp
-at every size.
+The tiled master's mark is a 480 × 480 square at x 272–752, y 272–752 of the 1024 canvas (47 % of
+the side). The shipped glyph-only layers place the same four 24-unit glyphs at a shared scale of
+10.8 with centres 290 units apart (367 and 657), inside the 72 % `viewBox` crop
+(`178.7 178.7 666.7 666.7`). The icon fills it to **72 %** by changing the `viewBox`, not by
+scaling a bitmap, so the corners stay crisp at every size.
 
 ## Ribbon glyphs (`ribbons/`)
 
@@ -89,26 +94,32 @@ The icon shipped until the `.icon` landed as an `AppIcon.appiconset` with three 
 `viewBox`, with the alpha channel flattened because the App Store rejects icons that carry one.
 That set was removed from the catalog; `tools/icon-kit/make_appicon.py` rebuilds the same three
 tiled PNGs (byte-identical to the removed set, from `recreatium-icon-master.svg`) if the `.icon`
-ever has to go back to a plain asset catalog. It does not render the glyph-only mark. The measuring and preview helpers live in the same `tools/icon-kit/` folder.
+ever has to go back to a plain asset catalog. It does not render the glyph-only mark.
+
+The measuring and preview helpers live in the same `tools/icon-kit/` folder.
 
 ## Android (groundwork for AND0 — there is no `android/` module yet)
 
 Android does not run a Liquid Glass shader, so the adaptive icon uses
-`recreatium-android-foreground-gradient.svg` (baked tonal gradients) over `recreatium-bg-light.svg`,
-with `recreatium-bg-dark.svg` under `drawable-night` if the launcher honours night resources.
+`recreatium-android-foreground-gradient.svg` — the shipped glyph-only 2 × 2 mark with the original
+per-glyph tonal gradients (`g-book`, `g-tv`, `g-board`, `g-game`) — over
+`recreatium-bg-light.svg`, with `recreatium-bg-dark.svg` under `drawable-night` if the launcher
+honours night resources.
 
 - **Canvas:** the adaptive icon layer is 108 dp; only the central 72 dp is visible and the safe
-  circle is 66 dp (61 %). The mark is 480/1024 (47 %) of the viewport, which lands at about 70 %
-  of the visible 72 dp window — in line with the 72 % chosen for iOS. Do not enlarge it further
-  or a circular launcher clips the outer tile corners. Never pre-mask the shape.
+  circle is 66 dp (61 %). The foreground reproduces the iOS glyph layout scaled by 0.87 around
+  the canvas centre (glyph scale 9.396, centres 385.85/638.15), about 43 % of the canvas wide, so
+  the glyph corners stay inside the 61 % safe circle. Check any change with
+  `tools/icon-kit/iconkit.swift guides`/`measure`; do not enlarge it further or a circular
+  launcher clips the outer glyphs. Never pre-mask the shape.
 - **`ic_launcher.xml`** lives in `res/mipmap-anydpi-v26/` and declares `<background>`,
   `<foreground>` and `<monochrome>`; older launchers ignore `<monochrome>`.
 - **`VectorDrawable` does not support SVG `<mask>`.** The monochrome layer has to be one path with
   `fillType="evenOdd"` (the tiles plus the glyph shapes as holes) or a raster fallback; generate
   it when AND0 starts rather than keeping the SVG's mask.
 - **Gradients in VectorDrawable** need `<aapt:attr name="android:fillColor"><gradient …/></aapt:attr>`
-  per tile with absolute start/end coordinates computed from each tile's box; the SVG percentages
-  do not carry over.
+  per glyph with absolute start/end coordinates computed from each glyph's box; the SVG
+  `objectBoundingBox` percentages do not carry over.
 - **Glyphs** map to `android:fillType="evenOdd"` on `ic_category_tv` and `ic_category_videogame`
   (or `PathFillType.EvenOdd` in Compose `ImageVector`).
 - The Play Store listing icon is separate: 512 × 512 with alpha, not this foreground.

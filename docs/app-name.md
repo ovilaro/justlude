@@ -122,7 +122,7 @@ For the earlier shortlist, bundle id and domain availability were not checked.
 - App Store: no exact name; Google Play: owner check clear; web: no exact matches; domains:
   `entertendium.com` unregistered and other TLDs without DNS.
 
-## Rename record (2026-12-15)
+## Rename record (decided 2026-12-15; commit `2f784f6` on 2026-12-16)
 
 1. `ios/project.yml`: `CFBundleDisplayName` and `PRODUCT_NAME` set to Recreatium; test bundle
    ids set to `app.ovilaro.recreatium.tests` / `.uitests`, and `TEST_HOST` points at

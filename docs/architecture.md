@@ -82,7 +82,10 @@ recreatium/
 ├── .env / .env.example            # API keys (gitignored) + user agent
 ├── .github/workflows/             # pages.yml today; ios/android/server/contract at their phases
 ├── site/                          # GitHub Pages: landing page + privacy policy
-├── docs/                          # this file, STATUS, plans, parity, licences, QA, learning notes
+├── assets/                        # source art: icon masters, category glyphs and backgrounds
+├── tools/                         # local helpers: icon-kit (guides, size sheets, fallback builder)
+├── docs/                          # this file, STATUS, plans, app-name and icon records, parity,
+│                                  # licences, QA, learning notes
 ├── shared/                        # contract: openapi.yaml, schema.sql, item.schema.json,
 │                                  # fixtures/ (api, merge, export)
 ├── ios/
