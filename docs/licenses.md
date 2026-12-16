@@ -45,10 +45,10 @@ in either app binary.
 |---|---|---|---|
 | GitHub Actions (CI) | — | GitHub Terms of Service | `.github/workflows/contract.yml` runs `shared/scripts/verify_contract.py` on push and PR |
 | GitHub Pages hosting | — | GitHub Terms of Service | serves `site/` at <https://ovilaro.github.io/recreatium/> |
-| [`actions/checkout`](https://github.com/actions/checkout) | v4 | MIT | `.github/workflows/contract.yml`, `.github/workflows/pages.yml` |
-| [`actions/configure-pages`](https://github.com/actions/configure-pages) | v5 | MIT | `.github/workflows/pages.yml` |
-| [`actions/upload-pages-artifact`](https://github.com/actions/upload-pages-artifact) | v3 | MIT | `.github/workflows/pages.yml` |
-| [`actions/deploy-pages`](https://github.com/actions/deploy-pages) | v4 | MIT | `.github/workflows/pages.yml` |
+| [`actions/checkout`](https://github.com/actions/checkout) | v7 | MIT | `.github/workflows/contract.yml`, `.github/workflows/pages.yml` |
+| [`actions/configure-pages`](https://github.com/actions/configure-pages) | v6 | MIT | `.github/workflows/pages.yml` |
+| [`actions/upload-pages-artifact`](https://github.com/actions/upload-pages-artifact) | v5 | MIT | `.github/workflows/pages.yml` |
+| [`actions/deploy-pages`](https://github.com/actions/deploy-pages) | v5 | MIT | `.github/workflows/pages.yml` |
 
 ## Android — planned (AND0+)
 
