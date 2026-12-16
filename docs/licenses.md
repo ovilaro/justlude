@@ -29,15 +29,17 @@ Licence texts that ship: `ios/Mosaic/Resources/Acknowledgements/GRDB-LICENSE.txt
 | Homebrew | 7.0.20 | BSD-2-Clause | package manager |
 | Python 3 | 3.9+ | PSF-2.0 | `shared/scripts/verify_contract.py` |
 
-## Deployment — GitHub Pages (not shipped with the app)
+## CI and deployment — GitHub Actions / GitHub Pages (not shipped with the app)
 
-The pages are static HTML served by GitHub Pages; the workflow uses GitHub's actions under their
-own licences. No component here is included in either app binary.
+CI runs the contract verifier on `ubuntu-latest`; the pages are static HTML served by GitHub
+Pages. Both workflows use GitHub's actions under their own licences. No component here is included
+in either app binary.
 
 | Component | Version | Licence | Where |
 |---|---|---|---|
+| GitHub Actions (CI) | — | GitHub Terms of Service | `.github/workflows/contract.yml` runs `shared/scripts/verify_contract.py` on push and PR |
 | GitHub Pages hosting | — | GitHub Terms of Service | serves `site/` at <https://ovilaro.github.io/recreatium/> |
-| [`actions/checkout`](https://github.com/actions/checkout) | v4 | MIT | `.github/workflows/pages.yml` |
+| [`actions/checkout`](https://github.com/actions/checkout) | v4 | MIT | `.github/workflows/contract.yml`, `.github/workflows/pages.yml` |
 | [`actions/configure-pages`](https://github.com/actions/configure-pages) | v5 | MIT | `.github/workflows/pages.yml` |
 | [`actions/upload-pages-artifact`](https://github.com/actions/upload-pages-artifact) | v3 | MIT | `.github/workflows/pages.yml` |
 | [`actions/deploy-pages`](https://github.com/actions/deploy-pages) | v4 | MIT | `.github/workflows/pages.yml` |

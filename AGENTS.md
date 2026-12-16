@@ -75,9 +75,10 @@ is worse than a missing feature.
 
 - **Never commit secrets.** `.env` is gitignored; only `.env.example` is tracked. Never print a key
   in logs, tests, fixtures or error messages.
-- **Write for a public repository.** No hostnames, IPs, hardware models, provider accounts, SSH
-  details or absolute paths. Ops facts live in a private note — see `docs/publishing.md`. The only
-  exception is the gitignored `.machine/<hostname>.md`.
+- **Write for a public repository.** No *private ops* hostnames or IPs, hardware models, provider
+  accounts, SSH details or absolute paths; a public product URL (the Pages site, the source repo,
+  the hosted privacy policy) is fine. Ops facts live in a private note — see `docs/publishing.md`.
+  The only exception is the gitignored `.machine/<hostname>.md`.
 - **Signing is machine-local.** A team ID and provisioning profile belong in the gitignored
   `ios/Local.xcconfig`, never in `project.yml`, a commit or a log.
 - **Keep `README.md` and `AGENTS.md` honest.** Whenever a change alters what exists, what is next,

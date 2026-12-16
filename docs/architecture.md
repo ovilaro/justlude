@@ -231,6 +231,7 @@ outgrows a single row.
 | 0021 | Conflicts queue for the user; server `rev` governs everything automatic | a dirty row meeting a newer remote row is staged, not guessed; nothing is silently lost or overwritten |
 | 0022 | AGPL-3.0 stays; Apple distribution under a section 7 permission | external TestFlight is conveyance, the source is already public, and the permission removes the Apple-terms conflict without a relicence |
 | 0023 | UIKit root container, SwiftUI screens — **reversed in round 3** | the container let the navigation controller own the push, so the bar followed the interactive gesture (`hidesBottomBarWhenPushed`), and every screen stayed SwiftUI; the owner disliked the bar's fade on a slow interactive pop, so the shell is the SwiftUI `TabView` again with an always-visible bar and a pop on status change (QA round 3, option c) |
+| 0024 | Contract CI only for M1; iOS UI CI deferred | `ubuntu-latest` runs `verify_contract.py` on push/PR with no Node, Xcode or secrets; macOS runners are expensive and the development machine is modest, so app and UI tests run in the owner's device passes instead of CI |
 
 ---
 

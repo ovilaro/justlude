@@ -11,9 +11,10 @@ collection is encrypted on the device before it is uploaded, and the server cann
 payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
 Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
-category-glyph commits included), the package's 109 tests pass, and the device suite is green on
-the Recreatium build — **60 unit tests and 10 UI tests** (16 December); the hands-on device pass
-for the new name is still pending. **IOS8 is split**:
+category-glyph commits included), the package's **117 tests** pass, the contract verifier is
+green, and the device suite was last green on the Recreatium build — **60 unit tests and 10 UI
+tests** (16 December); the device run after the review and round-4 fixes, and the hands-on device
+pass for the name and app id, are still pending. **IOS8 is split**:
 IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until the
@@ -37,6 +38,8 @@ covers that fall back to Open Library's slow OLID redirect, and a status change 
 the new status tab. Neither blocks the cut on its own.
 **AND0** (Android) and **SER1** (sync service) have not started. The documents in
 [`docs/`](docs/) are the source of truth.
+
+[![Contract](https://github.com/ovilaro/recreatium/actions/workflows/contract.yml/badge.svg)](https://github.com/ovilaro/recreatium/actions/workflows/contract.yml)
 
 ---
 

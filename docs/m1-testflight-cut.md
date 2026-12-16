@@ -12,7 +12,8 @@ external reviews (11 and 12 December) found **no Critical or High defects**; the
 findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and `e59834b` — with
 the fast lane (117 tests) and the compile-only test build green. Both reviews ran on Linux and
 executed no tests — the device run (§1b step 4, §2) is what makes their "tested" claims real. §1
-(repo fixes) and the device/store steps still remain.
+(repo/site fixes) is **done**; the owner's device run and pass (§2) and the store steps (§3)
+remain.
 
 **Signing:** the paid team is set up on the development machine — membership, certificates and
 `ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
@@ -20,10 +21,13 @@ and team). Nothing about Apple blocks the archive. Details in the machine note.
 
 ---
 
-## 1. Repo fixes from the December review — ~2 h
+## 1. Repo fixes from the December review — ~2 h — **done**
 
 These are the three findings plus the two documentation consequences. They need no Apple account
-and can run at any point.
+and can run at any point. Done in the same pass: the landing-page revamp (`site/index.html` with
+one hero screenshot, `site/screenshots/shelf.jpg`) and the privacy contact address obfuscated in
+`site/privacy/index.html` (`data-mu`/`data-md` + script, `<noscript>` fallback). The Actions
+workflow run itself is verified on the first push.
 
 1. **`AGENTS.md` §3 wording.** "No hostnames" contradicts the tracked files that carry the public
    Pages URL (`Strings.swift`, `PrivacyPolicyTests.swift`, `docs/publishing.md`, `docs/STATUS.md`,

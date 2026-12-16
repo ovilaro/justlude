@@ -63,10 +63,10 @@ evolution is in [`icon-history.md`](icon-history.md).
 
 ## Next action
 
-**Finish the M1 TestFlight cut.** Round 4 and the 11 December review findings are fixed; the
-remaining work is the repo/site fixes in [`m1-testflight-cut.md`](m1-testflight-cut.md) §1, the
-owner's device pass (covering the fixes and the Recreatium rename / app-id change), then the
-external TestFlight prerequisites — test information, the privacy-policy URL
+**Finish the M1 TestFlight cut.** The repo and site fixes are done (code findings, round 4, contract
+CI, landing page, obfuscated privacy contact); what remains is the owner's device run and visual
+pass (covering the fixes and the Recreatium rename / app-id change), then the external TestFlight
+prerequisites — test information, the privacy-policy URL
 (<https://ovilaro.github.io/recreatium/privacy/>), App Privacy answers — and the first external
 build through Beta App Review. Pages is enabled and the hosted privacy URL resolves. The app/device
 suite has not been re-run since `0c5c02a`; that run happens with the device pass. Its private facts
@@ -78,7 +78,7 @@ live in the gitignored machine note.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — remaining repo/site fixes, device pass, store steps (rounds 1–4 and the icon/ribbon design pass closed; code findings fixed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — owner device run/pass, then store steps (rounds 1–4, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 
