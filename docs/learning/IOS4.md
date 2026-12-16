@@ -15,7 +15,9 @@ IOS4 built that shell as a SwiftUI `TabView`. QA round 2 #1 replaced it with a U
 `UITabBarController` (ADR 0023) so the bar would follow the interactive push; on a slow swipe the
 bar's fade still finished early, the owner disliked it, and round 3 reversed the decision: the
 shell is the `TabView` described above again, the bar stays visible on every screen, and a status
-change pops the detail so the bar never highlights a shelf the item has left. The lesson: owning
+change popped the detail so the bar never highlights a shelf the item has left (round 5 #1 later
+dropped every automatic reaction: the detail stays open and the user picks the new tab). The
+lesson: owning
 the container fixes *whether* the bar animates, not *how* — and an animation nobody asked for is
 worse than no animation.
 

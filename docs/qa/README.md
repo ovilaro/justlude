@@ -28,7 +28,7 @@ says why.
 |---|---|---|---|---|---|---|---|
 | [iOS round 5](ios-2026-12-16-m1-round-5.md) | Feature | iOS | 2026-12-16 | M1 (IOS0a–IOS8a) | `2f2ea2a` | 3 | 2 fixed (`6cf0798`), 1 wontfix |
 | [Icon and ribbons](ios-2026-12-15-icon-and-ribbons.md) | Design QA | iOS | 2026-12-15 | M1 (IOS0a–IOS8a) | `7be5894` | 4 | 4 fixed |
-| [iOS round 4](ios-2026-12-12-m1-round-4.md) | Feature | iOS | 2026-12-12 | M1 (IOS0a–IOS8a) | `a56caa8` | 2 | 2 fixed |
+| [iOS round 4](ios-2026-12-12-m1-round-4.md) | Feature | iOS | 2026-12-12 | M1 (IOS0a–IOS8a) | `a56caa8` | 2 | 1 fixed, 1 wontfix (reverted) |
 | [iOS round 3](ios-2026-12-12-m1-round-3.md) | Feature | iOS | 2026-12-12 | M1 (IOS0a–IOS8a) | `fd4fe40` | 2 | 2 fixed |
 | [iOS round 2](ios-2026-12-11-m1-round-2.md) | Feature | iOS | 2026-12-11 | M1 (IOS0a–IOS8a) | `19e29e2` | 4 | 4 fixed |
 | [iOS round 1](ios-2026-12-11-m1-round-1.md) | Feature | iOS | 2026-12-11 | M1 (IOS0a–IOS7) | `da470c0` | 8 | 8 fixed |

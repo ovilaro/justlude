@@ -5,11 +5,9 @@ import SwiftUI
 /// IOS5 fills the three status tabs with `CollectionView`; IOS8 expands Settings.
 /// The theme preference is applied here so every tab follows it.
 ///
-/// The bar is **always visible**, including on a pushed detail, and a status
-/// change pops the detail and selects the new status tab (QA round 3, option c;
-/// round 4 #2): the bar never animates on push or pop, so a slow interactive pop
-/// cannot desynchronise it, the detail never lingers while the item has left its
-/// shelf, and the shelf follows the item.
+/// The bar is **always visible**, including on a pushed detail (QA round 3,
+/// option c): the bar never animates on push or pop, so a slow interactive pop
+/// cannot desynchronise it.
 ///
 /// Since QA round 5 #1 a status change does nothing automatic: the detail stays
 /// open with the new status and, once the user goes back, the item is simply no

@@ -48,9 +48,10 @@ always-visible bar and a status change that pops the detail (fixed in `a56caa8`,
 repository settings (fixed as a repository setting, with no code change).
 
 Round 4, reviewing the round-3 build, raised **two items, both fixed in `e59834b`**: book covers
-now prefer Open Library cover IDs (the first search edition's `cover_i`, any other search
-edition's `cover_i`, then `book.edition.covers`) over the ~2 s OLID redirect, and a status change
-pops the detail and selects the new status tab. They are logged in
+now prefer Open Library cover IDs (the first search edition's positive `cover_i`, any other
+search edition's positive `cover_i`, then `book.edition.covers`) over the ~2 s OLID redirect, and a status change
+popped the detail and selected the new status tab (the tab selection was reverted in round 5).
+They are logged in
 [`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md). The three code findings from
 the 11 December external review (F-1 retry, F-2 failure mirror, F-3 picker copy) and the share-text
 revamp are fixed in `0c5c02a`. Round 5, on the post-fix device build (2026-12-16), raised **three
@@ -70,8 +71,8 @@ evolution is in [`icon-history.md`](icon-history.md).
 ## Next action
 
 **Finish the M1 TestFlight cut.** Rounds 4–5, the review findings and the repo/site fixes are done.
-What remains is the device run and visual check for the round-5 build (status change stays on
-the detail, disk-cached covers, new shared text), then the external TestFlight prerequisites — test
+What remains is the visual pass on the round-5 build (status change stays on the detail,
+disk-cached covers, new shared text), then the external TestFlight prerequisites — test
 information, the privacy-policy URL (<https://ovilaro.github.io/recreatium/privacy/>), App Privacy
 answers — and the first external build through Beta App Review. Pages is enabled and the hosted
 privacy URL resolves. The owner's visual pass and the store steps remain; their private facts
@@ -83,7 +84,7 @@ live in the gitignored machine note.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — device run and visual check for round 5, then store steps (rounds 1–5, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — visual pass on the round-5 build, then store steps (rounds 1–5, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 

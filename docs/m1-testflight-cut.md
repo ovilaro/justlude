@@ -4,17 +4,15 @@ The working plan for the M1 cut, written 2026-12-13. Machine-local facts (Apple 
 IDs, certificates, device inventory) live in the gitignored `.machine/<hostname>.md`, not here —
 this document is the public, sanitised copy.
 
-**State:** the iOS slice IOS0a–IOS8a is complete. MosaicCore fast lane **117 tests** green,
+**State:** the iOS slice IOS0a–IOS8a is complete. MosaicCore fast lane **119 tests** green,
 contract verifier green (1,303 checks), `build-for-testing` (no signing) green after the
 review/round-4/round-5 fixes; device suite green after round 5 — **68 unit + 10 UI tests, 0
-failures** (16 December); hosted privacy URL live. Two
-external reviews (11 and 12 December) found **no Critical or High defects**; their three code
-findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and `e59834b` — with
-the fast lane (117 tests) and the compile-only test build green. The device suite is green after
-the fixes — **68 unit + 10 UI tests, 0 failures** (16 December) — which is the run the Linux
-reviews could not execute themselves. §1
-(repo/site fixes) is **done**; the owner's device run and pass (§2) and the store steps (§3)
-remain.
+failures** (16 December) — which is the device run the Linux reviews could not execute
+themselves; hosted privacy URL live. Two external reviews (11 and 12 December) found **no
+Critical or High defects**; their three code findings (§1b), the two round-4 QA items (§1c) and
+round 5's three items are resolved — `0c5c02a`, `e59834b` and `6cf0798` — with the compile-only
+test build green. §1 (repo/site fixes) is **done**; the owner's visual pass on the round-5 build
+(§2) and the store steps (§3) remain.
 
 **Signing:** the paid team is set up on the development machine — membership, certificates and
 `ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
@@ -84,12 +82,13 @@ a flaky connection.
 4. **Verify on the Mac.** The review executed nothing (Linux, no toolchain): run
    `swift test --package-path ios/Packages/MosaicCore` and the full `xcodebuild test` app suite
    after the fixes, and record the results — this is also the run the review asked for. §1's
-   verification and this one collapse into the same run. — **done: fast lane 117 green, device
-   suite 66 + 10 green on 2026-12-16.**
+   verification and this one collapse into the same run. — **done: fast lane 119 green, device
+   suite 68 + 10 green on 2026-12-16.**
 
-## 1c. Round-4 QA items — decide, then fix (~1–2 h) — **fixed (`e59834b`)**
+## 1c. Round-4 QA items — decide, then fix (~1–2 h) — **item 1 fixed (`e59834b`); item 2 reverted in round 5 #1**
 
 Both items were accepted and fixed like §1b; they join the same test run and the §2 device pass.
+Item 2 was later reverted in round 5 #1 (the detail now stays open; see the round-5 QA file).
 
 1. **Cover IDs over the OLID redirect (item 1, fixed in `e59834b`).** Book covers pay a ~2 s
    `covers.openlibrary.org/b/olid/…` redirect versus ~0.5 s for a cover-ID URL, and the edition
@@ -114,9 +113,9 @@ Deciding `wontfix` on either item means skipping its fix but still closing the Q
 
 Install on a connected iPhone with the paid team — a one-year profile rather than a
 short-lived development one — which keeps the slow simulator out of it. Do it **before**
-uploading, so the TestFlight build is the one you approved. Round 4 already reviewed the
-round-3 build; this pass covers the §1b/§1c fixes and the Recreatium rename / app-id change,
-which needs a device pass either way.
+uploading, so the TestFlight build is the one you approved. Round 5 reviewed the build after the
+§1b/§1c fixes and the Recreatium rename / app-id change; this pass checks the round-5 build
+before uploading.
 
 - Round 5 build: a status change leaves the detail open; going back shows the item gone from the
   old shelf and the user picks the new tab; book covers load from disk after the first view (the
@@ -133,8 +132,7 @@ which needs a device pass either way.
 - The failure screen reads "Recreatium couldn't start" — force it by launching with the debug
   argument (`xcrun devicectl device process launch --device <udid> app.ovilaro.recreatium --
   -mosaicDatabasePath /dev/null/mosaic.sqlite`) — and the export dialog's default name reads
-  "Recreatium Collection". Both need checking on this pass (the previous name was checked on
-  14 December).
+  "Recreatium Collection". Both checked on the device on 16 December (round-5 QA §4).
 - Result: if something is found, open a dated `docs/qa/` round; if not, say "pass" in `STATUS.md`.
 
 ## 3. Store setup and the build — about 45 minutes
@@ -194,7 +192,7 @@ Store submission.
 - [ ] Contract verifier and fast lane green; licences current; no team ID or private host in any
       tracked file.
 - [x] The three code findings from the 11 December review (§1b) are fixed and their tests are
-      green (fast lane 117; device suite 68 unit + 10 UI green on 2026-12-16).
+      green (fast lane 119; device suite 68 unit + 10 UI green on 2026-12-16).
 
 ## 6. Deferred decisions from the 12 December review — record, don't schedule
 
