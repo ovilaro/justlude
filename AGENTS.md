@@ -34,8 +34,9 @@ change pops the detail and selects the new status tab. The three code findings f
 December review are fixed too, and **round 5** is closed as well (a status change does nothing
 automatic — the detail stays open and the user picks the new tab — book covers are cached on
 disk, and the shared text uses blank-line blocks with the year beside the title). The next task is the **M1 TestFlight cut**:
-the store steps — the owner's visual pass on the round-5 build is done; the cut's remaining
-work is written up in
+the external Beta App Review — the owner's visual pass on the round-5 build is done and
+**0.1.0 (1)** is uploaded, installed from TestFlight internally and is in Beta App Review
+(cut dated 2026-12-16, expires around 2027-03-16); the cut's remaining work is written up in
 [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The app was renamed **Recreatium**
 (bundle id `app.ovilaro.recreatium`) on 2026-12-15 (committed 2026-12-16), replacing JustLude;
 nothing had shipped.

@@ -137,12 +137,13 @@ For the earlier shortlist, bundle id and domain availability were not checked.
    description, homepage and `origin` remote updated; the privacy URL resolves.
 4. `assets/icon/svg/recreatium-*.svg` renamed from the previous `justlude-*` names; the icon
    artwork has no text, so only the filenames and prose changed.
-5. App Store Connect: not created yet — display name Recreatium, bundle ID
-   `app.ovilaro.recreatium`, SKU `ovilaro-recreatium-ios`, subtitle "Games & books collection".
+5. App Store Connect: the record was created on 16 December — display name Recreatium, bundle
+   ID `app.ovilaro.recreatium`, SKU `ovilaro-recreatium-ios`, subtitle "Games & books
+   collection"; build 0.1.0 (1) is uploaded and in Beta App Review.
 6. This dated entry completes the decision record.
 
 ## Follow-up
 
-No naming question remains. The remaining owner steps are the visual device pass for the renamed
-build and the first App Store Connect record; see
-[`m1-testflight-cut.md`](m1-testflight-cut.md).
+No naming question remains. The visual device pass for the renamed build is done and the App
+Store Connect record exists; 0.1.0 (1) is in Beta App Review. The remaining work is the review
+outcome and recording the shipped cut; see [`m1-testflight-cut.md`](m1-testflight-cut.md).

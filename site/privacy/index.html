@@ -65,7 +65,7 @@
   <header>
     <p class="app">Recreatium</p>
     <h1>Privacy Policy</h1>
-    <p class="date">Effective 15 December 2026</p>
+    <p class="date">Effective 16 December 2026</p>
   </header>
 
   <p class="summary">
@@ -115,16 +115,16 @@
 
   <h2>Deleting your data</h2>
   <p>
-    Deleting an item removes it from this device. Deleting the app removes the whole
-    collection from this device. Backup files you saved elsewhere are yours to keep or
-    delete.
+    Deleting an item removes it from your collection on this device. The local database
+    keeps a deleted marker (a tombstone) so the deletion is preserved, and exported backup
+    files include it. Deleting the app removes the whole database from this device. Backup
+    files you saved elsewhere are yours to keep or delete.
   </p>
 
   <h2>Contact</h2>
   <p>
     Questions about this policy or your data:
-    <a class="mail" data-mu="ovilaro" data-md="fastmail.com" hidden></a>.
-    <noscript><span>ovilaro [at] fastmail [dot] com</span></noscript>
+    <a class="mail" data-mu="ovilaro" data-md="fastmail.com">ovilaro [at] fastmail [dot] com</a>.
   </p>
 
   <h2>Changes</h2>
@@ -144,7 +144,6 @@ document.querySelectorAll('a.mail').forEach(function (el) {
   var addr = el.dataset.mu + '@' + el.dataset.md;
   el.href = 'mailto:' + addr;
   el.textContent = addr;
-  el.hidden = false;
 });
 </script>
 </body>

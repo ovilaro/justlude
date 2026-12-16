@@ -95,9 +95,10 @@ Before the first external build:
   #3). Pages is enabled (Settings → Pages → Source: GitHub Actions), so `site/**` pushes on `main`
   publish the page; the same URL goes in App Store Connect → App Information. QA round 3 #2
   records the one-time setup: before Pages was enabled, `configure-pages` got a 404 for the Pages
-  site (a repository setting, not code). The contact address on the page is reassembled by a
-  small script from `data-mu`/`data-md` attributes (with a `<noscript>` fallback showing it
-  bracketed), so the complete address is not present in the HTML source.
+  site (a repository setting, not code). The bracketed contact address on the page is
+  rewritten into a `mailto:` link by a small script from `data-mu`/`data-md` attributes, so
+  the complete address is not present in the HTML source and the contact remains readable if
+  the script does not run.
 - **App Privacy** answers that match the privacy manifest and the in-app statement: no account, no
   analytics, no tracking.
 - The first external build goes through **Beta App Review**. Builds expire after 90 days, so a cut

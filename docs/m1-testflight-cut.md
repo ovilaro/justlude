@@ -12,7 +12,12 @@ themselves; hosted privacy URL live. Two external reviews (11 and 12 December) f
 Critical or High defects**; their three code findings (§1b), the two round-4 QA items (§1c) and
 round 5's three items are resolved — `0c5c02a`, `e59834b` and `6cf0798` — with the compile-only
 test build green. §1 (repo/site fixes) and §2 (the owner's visual pass on the round-5 build) are
-**done**; the store steps (§3) remain.
+**done**. §3 steps 1–7 are done on 2026-12-16: the app id is registered, the App Store Connect
+record exists, **0.1.0 (1)** was archived and uploaded (expires around 2027-03-16) and installed
+from TestFlight as an internal tester; the App Privacy answers are published ("Data Not
+Collected"). Step 8: the external groups (AD and FR) exist and the build is **in Beta App
+Review** (submitted 2026-12-16, **Waiting for Review**). What remains is the review outcome and
+step 9 (record the cut as shipped).
 
 **Signing:** the paid team is set up on the development machine — membership, certificates and
 `ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
@@ -25,7 +30,7 @@ and team). Nothing about Apple blocks the archive. Details in the machine note.
 These are the three findings plus the two documentation consequences. They need no Apple account
 and can run at any point. Done in the same pass: the landing-page revamp (`site/index.html` with
 one hero screenshot, `site/screenshots/shelf.jpg`) and the privacy contact address obfuscated in
-`site/privacy/index.html` (`data-mu`/`data-md` + script, `<noscript>` fallback). The Actions
+`site/privacy/index.html` (`data-mu`/`data-md` + script; the bracketed address stays readable without it). The Actions
 workflow run itself is verified on the first push.
 
 1. **`AGENTS.md` §3 wording.** "No hostnames" contradicts the tracked files that carry the public
@@ -139,7 +144,7 @@ before uploading.
   checklist had passed on the same build. The round-5 findings themselves are in
   [`qa/ios-2026-12-16-m1-round-5.md`](qa/ios-2026-12-16-m1-round-5.md).
 
-## 3. Store setup and the build — about 45 minutes
+## 3. Store setup and the build — about 45 minutes — **steps 1–7 done, 8 in review, 9 dated (2026-12-16)**
 
 The bundle id is **`app.ovilaro.recreatium`** — formerly `app.ovilaro.mosaic`, then
 `app.ovilaro.justlude` (`d4e9414`, `6cb0e4e`), and renamed a third time on 15 December (committed
@@ -159,10 +164,11 @@ unused and needs no cleanup; account state lives in the machine note.
 6. **App Privacy answers:** "no data collected" — matches the manifest, the policy page and the
    in-app statement. Required for the App Store later; cheap to do now.
 7. **Internal first:** add the owner's Apple ID as an internal tester and install from
-   TestFlight — the real end-to-end proof of distribution signing.
+   TestFlight — the real end-to-end proof of distribution signing. **Done 2026-12-16.**
 8. **External:** add the external group and submit for **Beta App Review** (usually a day or
-   two).
-9. **Date the cut.** Builds expire after 90 days; note the date in `STATUS.md`.
+   two). **In Beta App Review (submitted 2026-12-16, groups AD and FR); Waiting for Review.**
+9. **Date the cut.** Builds expire after 90 days; note the date in `STATUS.md`. **Cut dated
+   2026-12-16 (build 0.1.0 (1), expires around 2027-03-16).**
 
 TestFlight external testing does **not** require App Store screenshots; those belong to the App
 Store submission.
@@ -189,11 +195,11 @@ Store submission.
 ## 5. Definition of done for M1
 
 - [x] The paid team is selected in Xcode and `Local.xcconfig` (gitignored) holds its team ID.
-- [ ] `app.ovilaro.recreatium` is registered under the paid team and the ASC record exists.
+- [x] `app.ovilaro.recreatium` is registered under the paid team and the ASC record exists.
 - [ ] A build installs from TestFlight on a device that is not the owner's.
 - [ ] `STATUS.md` says M1 shipped, with the build number and the expiry date.
 - [ ] README status line, layout and build steps match the repository; CI badge green.
-- [ ] Contract verifier and fast lane green; licences current; no team ID or private host in any
+- [x] Contract verifier and fast lane green; licences current; no team ID or private host in any
       tracked file.
 - [x] The three code findings from the 11 December review (§1b) are fixed and their tests are
       green (fast lane 119; device suite 68 unit + 10 UI green on 2026-12-16).

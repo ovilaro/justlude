@@ -13,8 +13,10 @@ payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), th
 Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
 category-glyph commits included), the package's **119 tests** pass, the contract verifier is
 green, and the device suite is green after round 5 — **68 unit tests and 10 UI tests, 0 failures**
-on the paired iPhone (16 December) and the owner's visual pass on the round-5 build passed; the
-TestFlight upload is still pending. **IOS8 is split**:
+on the paired iPhone (16 December) and the owner's visual pass on the round-5 build passed.
+**0.1.0 (1)** was uploaded to App Store Connect on 16 December and installed from TestFlight
+internally (expires around 16 March 2027); the external groups are set up and the build is in
+Beta App Review (waiting for review). **IOS8 is split**:
 IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until the
@@ -179,7 +181,7 @@ recreatium/
 | [`docs/data-contract.md`](docs/data-contract.md) | payload envelope, DDL, deterministic ids, merge rules, export format |
 | [`docs/ios-plan.md`](docs/ios-plan.md) | iOS implementation brief: decisions, phases, Liquid Glass UI, test plan |
 | [`docs/icon-history.md`](docs/icon-history.md) | app-icon and ribbon-glyph change history, with commits, QA links and current state |
-| [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md) | the remaining M1 cut: App Store Connect record, archive/upload and TestFlight |
+| [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md) | the M1 cut: uploaded 0.1.0 (1), Beta App Review status, expiry date and post-cut polish |
 | [`docs/android-plan.md`](docs/android-plan.md) | Android implementation brief: modules, Room, Retrofit, M3 Expressive |
 | [`docs/parity.md`](docs/parity.md) | the 27 Flutter defects not to reproduce, mapped to the phases that test them |
 | [`docs/qa/`](docs/qa/) | hands-on QA rounds, one file per platform and pass: options, decision, what shipped |

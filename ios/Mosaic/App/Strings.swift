@@ -257,9 +257,10 @@ enum Strings {
         """
     static let privacyDeletionTitle = "Deleting your data"
     static let privacyDeletionBody = """
-        Deleting an item removes it from this device. Deleting the app removes the whole \
-        collection from this device. Backup files you saved elsewhere are yours to keep \
-        or delete.
+        Deleting an item removes it from your collection on this device. The database keeps \
+        a deleted marker (a tombstone), and an export includes it. Deleting the app removes \
+        the whole database from this device. Backup files you saved elsewhere are yours to \
+        keep or delete.
         """
 
     static func themeName(_ preference: ThemePreference) -> String {
