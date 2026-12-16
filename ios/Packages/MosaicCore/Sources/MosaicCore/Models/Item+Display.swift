@@ -181,21 +181,18 @@ public enum DisplayDerivation {
 
     // MARK: Helpers
 
-    /// Book cover precedence (docs/data-contract.md §1.1): the first search
-    /// edition's `cover_i`, then any other search edition's `cover_i`, then the
-    /// detail edition's `covers`, and only then the first edition's OLID. The
-    /// cover-ID endpoint is roughly four times faster than the OLID redirect
-    /// (QA round 4 #1); `-1` in `covers` is Open Library's "no cover".
+    /// Book cover precedence (docs/data-contract.md §1.1): the first positive
+    /// `cover_i` across the search editions (in order), then the detail edition's
+    /// first positive `covers` entry, and only then the first edition's OLID.
+    /// The cover-ID endpoint is roughly four times faster than the OLID redirect
+    /// (QA round 4 #1); `-1` is Open Library's "no cover" in both places.
     private static func coverID(
         search: OpenLibrarySearchDoc,
         edition: OpenLibraryEdition?
     ) -> Int? {
         let editions = search.editions?.docs ?? []
-        if let firstID = editions.first?.coverI {
-            return firstID
-        }
-        if let otherID = editions.dropFirst().compactMap(\.coverI).first {
-            return otherID
+        if let coverID = editions.compactMap(\.coverI).first(where: { $0 > 0 }) {
+            return coverID
         }
         return edition?.covers?.first(where: { $0 > 0 })
     }

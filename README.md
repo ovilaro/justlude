@@ -12,9 +12,9 @@ payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), th
 (**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
 Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
 category-glyph commits included), the package's **117 tests** pass, the contract verifier is
-green, and the device suite was last green on the Recreatium build — **60 unit tests and 10 UI
-tests** (16 December); the device run after the review and round-4 fixes, and the hands-on device
-pass for the name and app id, are still pending. **IOS8 is split**:
+green, and the device suite is green after the review and round-4 fixes — **66 unit tests and 10
+UI tests, 0 failures** on the paired iPhone (16 December); the hands-on visual pass for the name
+and app id, and the TestFlight upload, are still pending. **IOS8 is split**:
 IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
 accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
 application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until the
@@ -33,9 +33,9 @@ row's control. Round 3, on the round-2 build, found **two follow-ups**: the bar 
 fast on a slow interactive pop (the shell is back on the SwiftUI `TabView` with an always-visible
 bar and a pop on status change, verified on the device and committed (`a56caa8`); ADR 0023
 reversed) and the Pages deploy failed until Pages was enabled in the repository settings (done, no
-code change). A fourth pass, on the round-3 build, raised **two items, both still proposed**: book
-covers that fall back to Open Library's slow OLID redirect, and a status change that should land on
-the new status tab. Neither blocks the cut on its own.
+code change). A fourth pass, on the round-3 build, raised **two items, both fixed** in `e59834b`:
+book covers now prefer Open Library cover IDs over the slow OLID redirect, and a status change
+pops the detail and selects the new status tab.
 **AND0** (Android) and **SER1** (sync service) have not started. The documents in
 [`docs/`](docs/) are the source of truth.
 

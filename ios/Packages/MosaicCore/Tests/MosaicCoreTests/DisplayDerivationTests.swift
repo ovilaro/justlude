@@ -158,6 +158,24 @@ struct DisplayDerivationTests {
         #expect(secondDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/id/222-S.jpg")
         #expect(secondDisplay.coverURL?.absoluteString == "https://covers.openlibrary.org/b/id/222-L.jpg")
 
+        // A non-positive search cover_i is "no cover" too: skip it and take the
+        // next positive ID, never a `/b/id/-1` URL.
+        let skippedNegative = OpenLibrarySearchDoc(
+            key: "/works/OL6X",
+            title: "Title",
+            editions: OpenLibraryEditions(docs: [
+                OpenLibraryEditionDoc(key: "/books/OL10X", coverI: -1),
+                OpenLibraryEditionDoc(key: "/books/OL11X", coverI: 333),
+            ])
+        )
+        let skippedDisplay = DisplayDerivation.book(
+            search: skippedNegative,
+            work: nil,
+            edition: OpenLibraryEdition(covers: [444])
+        )
+        #expect(skippedDisplay.thumbURL?.absoluteString == "https://covers.openlibrary.org/b/id/333-S.jpg")
+        #expect(skippedDisplay.coverURL?.absoluteString == "https://covers.openlibrary.org/b/id/333-L.jpg")
+
         // No search edition cover_i: the detail edition's first positive cover ID.
         let noCoverIDs = OpenLibrarySearchDoc(
             key: "/works/OL7W",

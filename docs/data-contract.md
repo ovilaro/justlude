@@ -117,9 +117,9 @@ coverURL = full.replaceFirst("thumb", "cover_big_2x")
 
 **Covers — books**, first match wins:
 
-1. first edition `cover_i` → `https://covers.openlibrary.org/b/id/{cover_i}-S.jpg`
+1. first search edition's positive `cover_i` → `https://covers.openlibrary.org/b/id/{cover_i}-S.jpg`
    (`-L.jpg` for cover)
-2. any other search edition's `cover_i` → the same cover-ID URLs
+2. any other search edition's positive `cover_i` → the same cover-ID URLs
 3. `book.edition.covers` first positive ID → the same cover-ID URLs (`-1` is Open
    Library's "no cover" and is skipped)
 4. first edition `key` OLID → `https://covers.openlibrary.org/b/olid/{olid}-S.jpg` / `-L.jpg`

@@ -25,7 +25,7 @@ resurrects a local tombstone, nothing is hard-deleted, and any malformed item re
 file with the database untouched. The confirmation and result name added / replaced / removed;
 a second import of the same file is a no-op. Device settings are never touched. `MosaicCore`
 carries `CollectionFile` and `CollectionTransferring`; the importer executes the shared
-`export/` vectors. The fast lane is green with **109 tests**; `build-for-testing` for
+`export/` vectors. The fast lane is green with **117 tests**; `build-for-testing` for
 `generic/platform=iOS` (no signing) is green after the Icon Composer bundle and category-glyph
 commits, and the device suite is green on the Recreatium build — **60 app unit tests and 10 UI
 tests** (2026-12-16). On 2026-12-15 the app was renamed **Recreatium** (from JustLude; committed
@@ -69,8 +69,9 @@ pass (covering the fixes and the Recreatium rename / app-id change), then the ex
 prerequisites — test information, the privacy-policy URL
 (<https://ovilaro.github.io/recreatium/privacy/>), App Privacy answers — and the first external
 build through Beta App Review. Pages is enabled and the hosted privacy URL resolves. The app/device
-suite has not been re-run since `0c5c02a`; that run happens with the device pass. Its private facts
-live in the gitignored machine note.
+suite is green on the device after the fixes — **66 unit + 10 UI tests, 0 failures** (16 December).
+What remains is the owner's visual pass and the store steps; their private facts live in the
+gitignored machine note.
 **AND1** waits for AND0; **SER1** needs Node 22 and pnpm on the dev host.
 
 ## Tracks

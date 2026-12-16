@@ -65,8 +65,8 @@ enum ShareFiles {
         return text
     }
 
-    /// Cuts a summary to `maxLength` characters at a clean boundary and marks it
-    /// with an ellipsis so a receiver knows the text continues.
+    /// Cuts a summary to `maxLength` characters (trimming trailing whitespace)
+    /// and marks it with an ellipsis so a receiver knows the text continues.
     static func truncated(_ value: String, maxLength: Int) -> String {
         guard value.count > maxLength else { return value }
         let prefix = value.prefix(maxLength)

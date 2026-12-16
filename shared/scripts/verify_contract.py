@@ -224,7 +224,7 @@ def derived_display(payload: dict) -> dict:
         if not isinstance(doc, dict):
             continue
         candidate = doc.get("cover_i")
-        if isinstance(candidate, (int, str)) and not isinstance(candidate, bool) and str(candidate) != "":
+        if isinstance(candidate, int) and not isinstance(candidate, bool) and candidate > 0:
             cover_id = candidate
             break
     if cover_id is None:

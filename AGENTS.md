@@ -31,9 +31,9 @@ detail), along with the 2026-12-15 design QA pass on the app icon and category r
 fixed items; see [`docs/icon-history.md`](docs/icon-history.md)) and **round 4, whose two items
 are fixed** — book covers prefer Open Library cover IDs over the OLID redirect, and a status
 change pops the detail and selects the new status tab. The three code findings from the 11
-December review are fixed too. The next task is the **M1 TestFlight cut**: the remaining repo/site
-fixes, one device pass covering the Recreatium rename and app-id change, and the store steps;
-the cut's remaining work is written up in
+December review are fixed too. The next task is the **M1 TestFlight cut**: one device pass
+covering the fixes, the Recreatium rename and the app-id change, and the store steps; the cut's
+remaining work is written up in
 [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The app was renamed **Recreatium**
 (bundle id `app.ovilaro.recreatium`) on 2026-12-15 (committed 2026-12-16), replacing JustLude;
 nothing had shipped.

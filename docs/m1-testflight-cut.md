@@ -10,8 +10,9 @@ review/round-4 fixes; device suite last green on the Recreatium build before tho
 + 10 UI, 16 December) and awaiting the owner's post-fix device run; hosted privacy URL live. Two
 external reviews (11 and 12 December) found **no Critical or High defects**; their three code
 findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and `e59834b` — with
-the fast lane (117 tests) and the compile-only test build green. Both reviews ran on Linux and
-executed no tests — the device run (§1b step 4, §2) is what makes their "tested" claims real. §1
+the fast lane (117 tests) and the compile-only test build green. The device suite is green after
+the fixes — **66 unit + 10 UI tests, 0 failures** (16 December) — which is the run the Linux
+reviews could not execute themselves. §1
 (repo/site fixes) is **done**; the owner's device run and pass (§2) and the store steps (§3)
 remain.
 
@@ -83,13 +84,14 @@ a flaky connection.
 4. **Verify on the Mac.** The review executed nothing (Linux, no toolchain): run
    `swift test --package-path ios/Packages/MosaicCore` and the full `xcodebuild test` app suite
    after the fixes, and record the results — this is also the run the review asked for. §1's
-   verification and this one collapse into the same run.
+   verification and this one collapse into the same run. — **done: fast lane 117 green, device
+   suite 66 + 10 green on 2026-12-16.**
 
 ## 1c. Round-4 QA items — decide, then fix (~1–2 h) — **fixed (`e59834b`)**
 
 Both items were accepted and fixed like §1b; they join the same test run and the §2 device pass.
 
-1. **Cover IDs over the OLID redirect (item 1, `proposed`).** Book covers pay a ~2 s
+1. **Cover IDs over the OLID redirect (item 1, fixed in `e59834b`).** Book covers pay a ~2 s
    `covers.openlibrary.org/b/olid/…` redirect versus ~0.5 s for a cover-ID URL, and the edition
    document already carries `covers: [id]` — it is stored verbatim but `OpenLibraryEdition`
    never decodes it. Fix: add `covers` to `OpenLibraryEdition` and extend the cover precedence
@@ -97,7 +99,7 @@ Both items were accepted and fixed like §1b; they join the same test run and th
    `cover_i` → `book.edition.covers` → OLID. Add fixtures for an OLID-only book and one whose
    cover comes from the edition, and add the new step to `data-contract.md` §1.1 (which
    `parity.md` row 16 points at) in the same change.
-2. **A status change selects the new status tab (item 2, `proposed`).** The pop lands on the
+2. **A status change selects the new status tab (item 2, fixed in `e59834b`).** The pop lands on the
    old shelf where the item no longer is. Fix: let the detail reach the shell (callback or
    selection binding through `CollectionView`) and after a successful change pop, then select
    `AppTab.bucket(newStatus)`. This deliberately reverses round 3's deferral: update
@@ -189,7 +191,7 @@ Store submission.
 - [ ] Contract verifier and fast lane green; licences current; no team ID or private host in any
       tracked file.
 - [x] The three code findings from the 11 December review (§1b) are fixed and their tests are
-      green (fast lane 117; the app suite run rides with the device pass in §2).
+      green (fast lane 117; device suite 66 unit + 10 UI green on 2026-12-16).
 
 ## 6. Deferred decisions from the 12 December review — record, don't schedule
 
