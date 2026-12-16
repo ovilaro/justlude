@@ -38,21 +38,40 @@ enum ShareItem: Transferable, Sendable {
 
 /// Text composition and the cover prefetch.
 enum ShareFiles {
-    /// Name, short description, summary and (for books) the Open Library page.
-    /// Empty fragments are omitted, never interpolated as `nil` or `"null"`.
+    /// Longest summary kept in the shared text; the detail screen still shows it
+    /// in full.
+    static let summaryMaxLength = 300
+
+    /// An intro line for the category, then `shortDesc` and a truncated summary
+    /// when present, then the app signature and landing link. Empty fragments are
+    /// omitted, never interpolated as `nil` or `"null"`.
     static func text(for item: Item) -> String {
         let display = item.display
-        var parts: [String] = [display.name]
+        let intro = switch item.category {
+        case .book: Strings.shareBookIntro
+        case .game: Strings.shareGameIntro
+        }
+        var lines: [String] = ["\(intro) \(display.name)"]
         if let shortDesc = nonEmpty(display.shortDesc) {
-            parts.append(shortDesc)
+            lines.append(shortDesc)
         }
         if let summary = nonEmpty(display.summary) {
-            parts.append(summary)
+            lines.append(truncated(summary, maxLength: summaryMaxLength))
         }
-        if let url = shareURL(for: item) {
-            parts.append(url.absoluteString)
+        var text = lines.joined(separator: "\n")
+        if let landing = Strings.landingURL {
+            text += "\n\n\(Strings.shareSignature)\n\(landing.absoluteString)"
         }
-        return parts.joined(separator: "\n")
+        return text
+    }
+
+    /// Cuts a summary to `maxLength` characters at a clean boundary and marks it
+    /// with an ellipsis so a receiver knows the text continues.
+    static func truncated(_ value: String, maxLength: Int) -> String {
+        guard value.count > maxLength else { return value }
+        let prefix = value.prefix(maxLength)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        return prefix + "…"
     }
 
     /// Text first, so an app that takes a single item takes the message; the
@@ -142,17 +161,5 @@ enum ShareFiles {
               !trimmed.isEmpty
         else { return nil }
         return trimmed
-    }
-
-    /// IGDB exposes no stable page URL in the stored object, so games carry no
-    /// link; a book links to its Open Library work.
-    private static func shareURL(for item: Item) -> URL? {
-        guard item.category == .book,
-              let content = try? item.payload.decodedBook(),
-              let key = content.search.key,
-              key.hasPrefix("/works/") || key.hasPrefix("/books/"),
-              let url = URL(string: "https://openlibrary.org" + key)
-        else { return nil }
-        return url
     }
 }

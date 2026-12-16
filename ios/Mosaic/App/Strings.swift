@@ -85,6 +85,11 @@ enum Strings {
     static let statusFailedTitle = "Couldn't change the status"
     static let statusFailedMessage = "The status was not changed. Please try again."
     static let share = "Share"
+    static let shareBookIntro = "You might be interested in this book:"
+    static let shareGameIntro = "You might be interested in this videogame:"
+    static let shareSignature = "Shared with \(appName)"
+    /// The public landing page; every share ends with it.
+    static let landingURL = URL(string: "https://ovilaro.github.io/recreatium/")
 
     static func deleteMessage(_ name: String) -> String {
         "This removes \(name) from your collection on this device."
@@ -189,6 +194,8 @@ enum Strings {
         """
     static let importReadFailedMessage =
         "That file couldn't be read. Nothing was changed."
+    static let importOpenFailedMessage =
+        "That file couldn't be opened. Nothing was changed."
     static let exportEmptyTitle = "Nothing to export"
     static let exportEmptyMessage = """
         Your collection is empty, so there is nothing to export.

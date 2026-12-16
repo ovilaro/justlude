@@ -210,7 +210,8 @@ enum DetailTestItems {
     static func game(
         name: String = "Celeste",
         detailState: DetailState = .complete,
-        coverURL: String? = nil
+        coverURL: String? = nil,
+        summary: String? = nil
     ) throws -> Item {
         var game: [String: JSONValue] = [
             "name": .string(name),
@@ -218,6 +219,9 @@ enum DetailTestItems {
         ]
         if let coverURL {
             game["cover"] = .object(["url": .string(coverURL)])
+        }
+        if let summary {
+            game["summary"] = .string(summary)
         }
 
         var payload = ItemPayload(

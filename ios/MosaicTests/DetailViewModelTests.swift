@@ -117,6 +117,23 @@ final class DetailViewModelTests: XCTestCase {
         XCTAssertEqual(detailUpdates.count, 1)
     }
 
+    func testAFailedDetailMirrorsTheStoreUpdatedAtAndDirty() async throws {
+        var item = try DetailTestItems.book()
+        item.dirty = false
+        item.updatedAt = Date(timeIntervalSince1970: 1_600_000_000)
+        let repository = DetailStubRepository(items: [item])
+        let service = DetailStubService(outcomes: [.failure(.timeout)])
+        let model = makeModel(item: item, repository: repository, service: service)
+
+        await model.load()
+
+        XCTAssertEqual(model.phase, .failed)
+        XCTAssertEqual(model.item?.detailState, .failed)
+        XCTAssertEqual(model.item?.dirty, true)
+        XCTAssertGreaterThan(model.item?.updatedAt ?? .distantPast, item.updatedAt)
+        XCTAssertEqual(model.item?.modifiedAt, item.modifiedAt)
+    }
+
     func testAStoredFailedItemDoesNotFetchUntilRetryIsTapped() async throws {
         let item = try DetailTestItems.book(detailState: .failed)
         let repository = DetailStubRepository(items: [item])

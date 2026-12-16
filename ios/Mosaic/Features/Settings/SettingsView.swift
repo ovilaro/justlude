@@ -11,7 +11,7 @@ struct SettingsView: View {
     @State private var showingImporter = false
     @State private var showingImportConfirmation = false
     @State private var exportCounts: (count: Int, deleted: Int)?
-    @State private var notice: Notice?
+    @State private var notice: SettingsNotice?
 
     @MainActor
     init(transfer: any CollectionTransferring) {
@@ -137,7 +137,7 @@ struct SettingsView: View {
         switch result {
         case .success:
             guard let exportCounts else { return }
-            notice = Notice(
+            notice = SettingsNotice(
                 title: Strings.exportCompleteTitle,
                 message: Strings.exportCompleteMessage(
                     exportCounts.count,
@@ -145,8 +145,8 @@ struct SettingsView: View {
                 )
             )
         case .failure(let error):
-            guard !isCancellation(error) else { return }
-            notice = Notice(
+            guard !isFilePickerCancellation(error) else { return }
+            notice = SettingsNotice(
                 title: Strings.exportFailedTitle,
                 message: Strings.exportFailedMessage
             )
@@ -160,8 +160,9 @@ struct SettingsView: View {
         case .success(let url):
             Task { await beginImport(url: url) }
         case .failure(let error):
-            guard !isCancellation(error) else { return }
-            notice = notice(for: .invalidFile)
+            // The picker/sandbox error happens before the file is read: it is
+            // never reported as an invalid collection file (December review F-3).
+            notice = importPickerFailureNotice(for: error)
         }
     }
 
@@ -175,7 +176,7 @@ struct SettingsView: View {
         do {
             data = try await readSelectedFile(at: url)
         } catch {
-            notice = Notice(
+            notice = SettingsNotice(
                 title: Strings.importFailedTitle,
                 message: Strings.importReadFailedMessage
             )
@@ -193,7 +194,7 @@ struct SettingsView: View {
     private func confirmImport() async {
         switch await model.confirmImport() {
         case .success(let summary):
-            notice = Notice(
+            notice = SettingsNotice(
                 title: Strings.importCompleteTitle,
                 message: Strings.importCompleteMessage(summary)
             )
@@ -204,35 +205,47 @@ struct SettingsView: View {
 
     // MARK: Copy
 
-    private func isCancellation(_ error: any Error) -> Bool {
-        (error as? CocoaError)?.code == .userCancelled
-    }
-
-    private func notice(for failure: SettingsDataViewModel.Failure) -> Notice {
+    private func notice(for failure: SettingsDataViewModel.Failure) -> SettingsNotice {
         switch failure {
         case .export:
-            Notice(title: Strings.exportFailedTitle, message: Strings.exportFailedMessage)
+            SettingsNotice(title: Strings.exportFailedTitle, message: Strings.exportFailedMessage)
         case .emptyExport:
-            Notice(title: Strings.exportEmptyTitle, message: Strings.exportEmptyMessage)
+            SettingsNotice(title: Strings.exportEmptyTitle, message: Strings.exportEmptyMessage)
         case .invalidFile:
-            Notice(title: Strings.importFailedTitle, message: Strings.importInvalidFileMessage)
+            SettingsNotice(title: Strings.importFailedTitle, message: Strings.importInvalidFileMessage)
         case .emptyFile:
-            Notice(title: Strings.importEmptyTitle, message: Strings.importEmptyMessage)
+            SettingsNotice(title: Strings.importEmptyTitle, message: Strings.importEmptyMessage)
         case .futureVersion:
-            Notice(
+            SettingsNotice(
                 title: Strings.importFailedTitle,
                 message: Strings.importFutureVersionMessage
             )
         case .store:
-            Notice(title: Strings.importFailedTitle, message: Strings.importStoreFailedMessage)
+            SettingsNotice(title: Strings.importFailedTitle, message: Strings.importStoreFailedMessage)
         }
     }
+}
 
-    private struct Notice: Identifiable {
-        let id = UUID()
-        var title: String
-        var message: String
-    }
+/// The alert a Settings operation shows.
+struct SettingsNotice: Equatable {
+    var title: String
+    var message: String
+}
+
+/// Maps a `.fileImporter` failure to its notice: a cancellation shows nothing,
+/// anything else is a picker or sandbox failure before the file was read, so it
+/// gets the "couldn't open" copy instead of the invalid-file notice.
+func importPickerFailureNotice(for error: any Error) -> SettingsNotice? {
+    guard !isFilePickerCancellation(error) else { return nil }
+    return SettingsNotice(
+        title: Strings.importFailedTitle,
+        message: Strings.importOpenFailedMessage
+    )
+}
+
+/// File pickers and document sheets report a user cancel as `CocoaError.userCancelled`.
+func isFilePickerCancellation(_ error: any Error) -> Bool {
+    (error as? CocoaError)?.code == .userCancelled
 }
 
 /// Reads a user-selected file off the main actor: a large backup must not block

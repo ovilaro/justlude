@@ -38,6 +38,9 @@ public struct OpenLibraryEditionHit: Sendable, Equatable {
 public struct OpenLibraryClient: BookSearching, Sendable {
     public static let pageSize = 50
     public static let defaultInterval: TimeInterval = 0.4
+    /// One bounded pause before retrying a transient 429/5xx response (December
+    /// review F-1).
+    public static let defaultRetryDelay: Duration = .milliseconds(500)
     public static let searchURL = URL(string: "https://openlibrary.org/search.json")
     public static let baseURL = URL(string: "https://openlibrary.org")
 
@@ -51,15 +54,18 @@ public struct OpenLibraryClient: BookSearching, Sendable {
     private let http: HTTPClient
     private let userAgent: String
     private let limiter: RateLimiter
+    private let retryDelay: Duration
 
     public init(
         http: HTTPClient,
         userAgent: String,
-        limiter: RateLimiter = RateLimiter(interval: OpenLibraryClient.defaultInterval)
+        limiter: RateLimiter = RateLimiter(interval: OpenLibraryClient.defaultInterval),
+        retryDelay: Duration = OpenLibraryClient.defaultRetryDelay
     ) {
         self.http = http
         self.userAgent = userAgent
         self.limiter = limiter
+        self.retryDelay = retryDelay
     }
 
     public func searchBooks(query: String, page: Int) async throws -> [OpenLibraryBookHit] {
@@ -129,8 +135,22 @@ public struct OpenLibraryClient: BookSearching, Sendable {
     }
 
     private func get(_ url: URL, operation: String) async throws -> Data {
+        // One limiter slot per logical call: a retry is the same request, not a
+        // second caller.
         try await limiter.acquire()
 
+        do {
+            return try await send(url: url, mayRetry: true)
+        } catch let error as APIError {
+            NetworkLog.failure(operation, error: error)
+            throw error
+        }
+    }
+
+    /// One bounded retry for a throttled or failing server (December review
+    /// F-1): only 429…599 is retried, only once, after a short pause, and never
+    /// once the task is cancelled. Everything else is final on the first try.
+    private func send(url: URL, mayRetry: Bool) async throws -> Data {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
@@ -141,9 +161,16 @@ public struct OpenLibraryClient: BookSearching, Sendable {
             try response.expectSuccess()
             return data
         } catch let error as APIError {
-            NetworkLog.failure(operation, error: error)
-            throw error
+            guard mayRetry, Self.isTransient(error) else { throw error }
+            try await Task.sleep(for: retryDelay)
+            try Task.checkCancellation()
+            return try await send(url: url, mayRetry: false)
         }
+    }
+
+    private static func isTransient(_ error: APIError) -> Bool {
+        guard case let .httpStatus(status) = error else { return false }
+        return (429...599).contains(status)
     }
 
     private func detailURL(path: String, olid: String) throws -> URL {

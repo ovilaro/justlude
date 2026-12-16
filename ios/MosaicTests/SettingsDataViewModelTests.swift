@@ -152,6 +152,30 @@ final class SettingsDataViewModelTests: XCTestCase {
             XCTAssertFalse(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
     }
+
+    // MARK: Picker failures (December review F-3)
+
+    func testAPickerFailureNeverBlamesTheFile() {
+        let pickerError = NSError(
+            domain: NSCocoaErrorDomain,
+            code: NSFileReadNoPermissionError
+        )
+
+        let notice = importPickerFailureNotice(for: pickerError)
+
+        XCTAssertEqual(
+            notice,
+            SettingsNotice(
+                title: Strings.importFailedTitle,
+                message: Strings.importOpenFailedMessage
+            )
+        )
+        XCTAssertNotEqual(notice?.message, Strings.importInvalidFileMessage)
+    }
+
+    func testACancelledPickerShowsNoNotice() {
+        XCTAssertNil(importPickerFailureNotice(for: CocoaError(.userCancelled)))
+    }
 }
 
 private enum TestError: Error, Equatable {

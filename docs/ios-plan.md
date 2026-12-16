@@ -632,8 +632,12 @@ Every screen stays SwiftUI.
   share sheet's export never touches the network. The share is two items: the text first, as a
   `String` item so receivers take it as a message body, and the prefetched cover as a separate
   JPEG item behind an `exportingCondition`; text alone when the prefetch failed (round 2 #2).
-  The text carries name, `shortDesc`, summary, and the Open Library page for a book (the stored
-  IGDB object has no page URL, so a game's text omits it). Never `nil`, never a crash.
+  The text opens with a category line ("You might be interested in this book:" / "this
+  videogame:"), then `shortDesc` and the summary when present — the summary is capped at 300
+  characters with an ellipsis in the share only; the detail screen keeps it in full. It ends
+  with a blank line, "Shared with Recreatium" and the landing page
+  `https://ovilaro.github.io/recreatium/`; the Open Library link is not included. Never `nil`,
+  never a crash.
 
 ### 9.7 Settings and the sync screens
 

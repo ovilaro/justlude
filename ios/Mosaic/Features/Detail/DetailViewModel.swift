@@ -169,14 +169,19 @@ final class DetailViewModel {
         } catch {
             log(error, operation: "detail")
             let apiError = error as? APIError
+            let now = Date()
             do {
                 try await repository.setDetailState(
                     id: current.id,
                     state: .failed,
-                    now: Date()
+                    now: now
                 )
+                // Mirror the store write like the success path: same `updatedAt`
+                // and `dirty`, `modifiedAt` untouched because it is user-facing.
                 var updated = current
                 updated.detailState = .failed
+                updated.updatedAt = now
+                updated.dirty = true
                 item = updated
             } catch {
                 // The banner below is still honest about the detail failure.

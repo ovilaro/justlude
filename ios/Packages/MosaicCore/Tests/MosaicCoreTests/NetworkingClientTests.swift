@@ -27,11 +27,14 @@ struct NetworkingClientTests {
         )
     }
 
-    private func makeOpenLibraryClient() -> OpenLibraryClient {
+    private func makeOpenLibraryClient(
+        retryDelay: Duration = .zero
+    ) -> OpenLibraryClient {
         OpenLibraryClient(
             http: makeHTTP(),
             userAgent: userAgent,
-            limiter: RateLimiter(interval: 0)
+            limiter: RateLimiter(interval: 0),
+            retryDelay: retryDelay
         )
     }
 
@@ -387,5 +390,193 @@ struct NetworkingClientTests {
         #expect(captured.all.count == 2)
         #expect(captured.all.allSatisfy { $0.headers["User-Agent"] == userAgent })
         #expect(captured.all.allSatisfy { $0.method == "GET" })
+    }
+
+    // MARK: Open Library retry (December review F-1)
+
+    @Test("a throttled Open Library request is retried once and succeeds")
+    func openLibraryRetriesAThrottle() async throws {
+        let counter = LockedCounter()
+        let search = try Fixtures.data("api/ol-search.json")
+
+        StubURLProtocol.install { _ in
+            if counter.increment("requests") == 1 {
+                return .init(status: 429, json: "{}")
+            }
+            return .init(body: search)
+        }
+        defer { StubURLProtocol.reset() }
+
+        let hits = try await makeOpenLibraryClient().searchBooks(query: "Dune", page: 0)
+
+        #expect(!hits.isEmpty)
+        #expect(counter.value("requests") == 2)
+        #expect(OpenLibraryClient.defaultRetryDelay == .milliseconds(500))
+    }
+
+    @Test("a 5xx Open Library response gets the one retry too")
+    func openLibraryRetriesAServerError() async throws {
+        let counter = LockedCounter()
+        let search = try Fixtures.data("api/ol-search.json")
+
+        StubURLProtocol.install { _ in
+            if counter.increment("requests") == 1 {
+                return .init(status: 503, json: "{}")
+            }
+            return .init(body: search)
+        }
+        defer { StubURLProtocol.reset() }
+
+        let hits = try await makeOpenLibraryClient().searchBooks(query: "Dune", page: 0)
+
+        #expect(!hits.isEmpty)
+        #expect(counter.value("requests") == 2)
+    }
+
+    @Test("a second 429 still fails cleanly after one retry")
+    func openLibraryThrottleTwiceFails() async throws {
+        let counter = LockedCounter()
+
+        StubURLProtocol.install { _ in
+            counter.increment("requests")
+            return .init(status: 429, json: "{}")
+        }
+        defer { StubURLProtocol.reset() }
+
+        do {
+            _ = try await makeOpenLibraryClient().searchBooks(query: "Dune", page: 0)
+            Issue.record("A repeated 429 was reported as success")
+        } catch let error as APIError {
+            #expect(error == .httpStatus(429))
+        }
+        #expect(counter.value("requests") == 2)
+    }
+
+    @Test("a non-transient status is not retried")
+    func openLibraryDoesNotRetryAFinalError() async throws {
+        let counter = LockedCounter()
+
+        StubURLProtocol.install { _ in
+            counter.increment("requests")
+            return .init(status: 404, json: "{}")
+        }
+        defer { StubURLProtocol.reset() }
+
+        do {
+            _ = try await makeOpenLibraryClient().searchBooks(query: "Dune", page: 0)
+            Issue.record("A 404 was reported as success")
+        } catch let error as APIError {
+            #expect(error == .httpStatus(404))
+        }
+        #expect(counter.value("requests") == 1)
+    }
+
+    @Test("a cancelled Open Library request is not retried")
+    func openLibraryDoesNotRetryACancellation() async throws {
+        let counter = LockedCounter()
+
+        StubURLProtocol.install { _ in
+            counter.increment("requests")
+            throw URLError(.cancelled)
+        }
+        defer { StubURLProtocol.reset() }
+
+        do {
+            _ = try await makeOpenLibraryClient().searchBooks(query: "Dune", page: 0)
+            Issue.record("A cancelled request was reported as success")
+        } catch let error as APIError {
+            #expect(error == .cancelled)
+        }
+        #expect(counter.value("requests") == 1)
+    }
+
+    @Test("cancelling during the retry pause sends no second request")
+    func openLibraryCancelDuringRetryPause() async throws {
+        let counter = LockedCounter()
+
+        StubURLProtocol.install { _ in
+            counter.increment("requests")
+            return .init(status: 429, json: "{}")
+        }
+        defer { StubURLProtocol.reset() }
+
+        let client = OpenLibraryClient(
+            http: makeHTTP(),
+            userAgent: userAgent,
+            limiter: RateLimiter(interval: 0),
+            retryDelay: .seconds(5)
+        )
+        let task = Task {
+            try await client.searchBooks(query: "Dune", page: 0)
+        }
+        let deadline = Date().addingTimeInterval(2)
+        while counter.value("requests") == 0, Date() < deadline {
+            try? await Task.sleep(for: .milliseconds(10))
+        }
+        #expect(counter.value("requests") == 1)
+        task.cancel()
+        let result = await task.result
+        if case .success = result {
+            Issue.record("A cancelled request succeeded")
+        }
+        #expect(counter.value("requests") == 1)
+    }
+
+    @Test("the retry does not take a second rate-limiter slot")
+    func openLibraryRetryKeepsOneLimiterSlot() async throws {
+        let clock = CountingRateClock()
+        let counter = LockedCounter()
+        let search = try Fixtures.data("api/ol-search.json")
+
+        StubURLProtocol.install { _ in
+            if counter.increment("requests") == 1 {
+                return .init(status: 503, json: "{}")
+            }
+            return .init(body: search)
+        }
+        defer { StubURLProtocol.reset() }
+
+        let client = OpenLibraryClient(
+            http: makeHTTP(),
+            userAgent: userAgent,
+            limiter: RateLimiter(interval: 0.4, clock: clock),
+            retryDelay: .zero
+        )
+        _ = try await client.searchBooks(query: "Dune", page: 0)
+
+        #expect(counter.value("requests") == 2)
+        // One acquire is immediate; a second slot would have waited 0.4 s.
+        #expect(clock.waits.isEmpty)
+    }
+}
+
+/// A limiter clock that records waits and advances itself, so the retry test can
+/// prove how many limiter slots a call took without sleeping.
+private final class CountingRateClock: RateLimitClock, @unchecked Sendable {
+    private let lock = NSLock()
+    private var current = Date(timeIntervalSince1970: 1_000_000)
+    private var recorded: [TimeInterval] = []
+
+    func now() -> Date {
+        lock.lock()
+        defer { lock.unlock() }
+        return current
+    }
+
+    func sleep(until date: Date) async throws {
+        record(date)
+    }
+
+    private func record(_ date: Date) {
+        lock.lock()
+        defer { lock.unlock() }
+        recorded.append(max(0, date.timeIntervalSince(current)))
+        current = max(current, date)
+    }
+
+    var waits: [TimeInterval] {
+        lock.lock()
+        defer { lock.unlock() }
+        return recorded
     }
 }

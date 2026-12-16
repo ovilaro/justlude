@@ -10,6 +10,11 @@ import XCTest
 /// is a second item; a missing or failing cover leaves the text share intact.
 @MainActor
 final class ItemShareTests: XCTestCase {
+    private let trailer = """
+        Shared with Recreatium
+        https://ovilaro.github.io/recreatium/
+        """
+
     // MARK: Text
 
     func testTextOmitsEmptyFragments() throws {
@@ -17,23 +22,72 @@ final class ItemShareTests: XCTestCase {
 
         // The short description is present; the summary is nil and must not be
         // rendered as an empty line, "nil" or "null".
-        XCTAssertEqual(ShareFiles.text(for: game), "Celeste\n(2020)")
-        XCTAssertFalse(ShareFiles.text(for: game).contains("null"))
-        XCTAssertFalse(ShareFiles.text(for: game).contains("\n\n"))
-        XCTAssertFalse(ShareFiles.text(for: game).hasSuffix("\n"))
-    }
-
-    func testTextIncludesTheBookLinkAndTrimsTheShortDescription() throws {
-        let item = try DetailTestItems.book(name: "Dune")
-
+        let text = ShareFiles.text(for: game)
         XCTAssertEqual(
-            ShareFiles.text(for: item),
+            text,
             """
-            Dune
-            Frank Herbert, (1965)
-            https://openlibrary.org/works/\(DetailTestItems.bookOLID)
+            You might be interested in this videogame: Celeste
+            (2020)
+
+            \(trailer)
             """
         )
+        XCTAssertFalse(text.contains("null"))
+        XCTAssertFalse(text.contains("\n\n\n"))
+        XCTAssertFalse(text.hasSuffix("\n"))
+    }
+
+    func testABookTextUsesTheBookIntroAndDropsTheOpenLibraryLink() throws {
+        let item = try DetailTestItems.book(name: "Dune")
+
+        let text = ShareFiles.text(for: item)
+        XCTAssertEqual(
+            text,
+            """
+            You might be interested in this book: Dune
+            Frank Herbert, (1965)
+
+            \(trailer)
+            """
+        )
+        XCTAssertFalse(text.contains("openlibrary.org"))
+    }
+
+    func testAShortSummaryIsKeptInFull() throws {
+        let item = try DetailTestItems.game(name: "Celeste", summary: "A climb up a mountain.")
+
+        let text = ShareFiles.text(for: item)
+        XCTAssertEqual(
+            text,
+            """
+            You might be interested in this videogame: Celeste
+            (2020)
+            A climb up a mountain.
+
+            \(trailer)
+            """
+        )
+    }
+
+    func testALongSummaryIsTruncatedWithAnEllipsis() throws {
+        let summary = String(repeating: "a", count: ShareFiles.summaryMaxLength) + "TAIL"
+        let item = try DetailTestItems.game(name: "Celeste", summary: summary)
+
+        let text = ShareFiles.text(for: item)
+
+        XCTAssertTrue(text.contains(String(repeating: "a", count: ShareFiles.summaryMaxLength) + "…"))
+        XCTAssertFalse(text.contains("TAIL"))
+        XCTAssertFalse(text.contains(String(repeating: "a", count: ShareFiles.summaryMaxLength + 1)))
+    }
+
+    func testASummaryAtExactlyTheLimitHasNoEllipsis() throws {
+        let summary = String(repeating: "b", count: ShareFiles.summaryMaxLength)
+        let item = try DetailTestItems.game(name: "Celeste", summary: summary)
+
+        let text = ShareFiles.text(for: item)
+
+        XCTAssertFalse(text.contains("…"))
+        XCTAssertTrue(text.contains(summary))
     }
 
     // MARK: Items
@@ -106,7 +160,15 @@ final class ItemShareTests: XCTestCase {
 
         XCTAssertNil(jpeg, "A failed download must not produce a cover item")
         XCTAssertEqual(ShareFiles.items(for: item, cover: jpeg).count, 1)
-        XCTAssertEqual(ShareFiles.text(for: item), "Celeste\n(2020)")
+        XCTAssertEqual(
+            ShareFiles.text(for: item),
+            """
+            You might be interested in this videogame: Celeste
+            (2020)
+
+            \(trailer)
+            """
+        )
     }
 
     // MARK: Helpers
