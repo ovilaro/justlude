@@ -107,6 +107,18 @@ Before the first external build:
 The About screen and its licence and acknowledgement texts ship in every build; a release that
 hides them is a regression.
 
+**M1 shipped (2026-12-16).** Public TestFlight beta: build **0.1.0 (1)**, cut 16 December 2026 and
+expiring around 16 March 2027, join at <https://testflight.apple.com/join/fTuqdZyM> (external
+groups AD and FR). Test Information, App Privacy ("Data Not Collected") and the DSA non-trader
+declaration are in App Store Connect.
+
+**Recorded decision — IGDB client secret (12 December review, §6 of the cut doc).** The build
+embeds the IGDB client ID and secret in `Secrets.swift`, generated from the gitignored `.env`;
+the reviewer's point that a client secret in a binary can be extracted is correct. That is
+accepted for M1 — a free personal TestFlight beta — and recorded rather than left open: before
+the App Store phase (M3, IOS9) IGDB authentication moves behind a small proxy so the binary ships
+no client secret. The Open Library `User-Agent` contact address ships by design.
+
 ## 6. Ongoing habits
 
 - `.env` mirrored only by `.env.example` with obvious placeholders.

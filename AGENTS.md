@@ -33,15 +33,16 @@ are fixed** — book covers prefer Open Library cover IDs over the OLID redirect
 change pops the detail and selects the new status tab. The three code findings from the 11
 December review are fixed too, and **round 5** is closed as well (a status change does nothing
 automatic — the detail stays open and the user picks the new tab — book covers are cached on
-disk, and the shared text uses blank-line blocks with the year beside the title). The next task is the **M1 TestFlight cut**:
-the external Beta App Review — the owner's visual pass on the round-5 build is done and
-**0.1.0 (1)** is uploaded, installed from TestFlight internally and is in Beta App Review
-(cut dated 2026-12-16, expires around 2027-03-16); the cut's remaining work is written up in
-[`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The app was renamed **Recreatium**
-(bundle id `app.ovilaro.recreatium`) on 2026-12-15 (committed 2026-12-16), replacing JustLude;
-nothing had shipped.
-**IOS8 is split**: IOS8a closes M1; IOS8b (danger zone, sync settings polish, accessibility) comes
-after IOS10. The Android app and the sync service have not started.
+disk, and the shared text uses blank-line blocks with the year beside the title). **M1 shipped** on
+2026-12-16 as a public TestFlight beta: **0.1.0 (1)**, join at
+<https://testflight.apple.com/join/fTuqdZyM>, expires around 2027-03-16; the cut is written up in
+[`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md). The next task is **M2 — live sync**:
+**SER1** (sync-service scaffold) through SER3, then **IOS10**; **AND0** (Android) can run in
+parallel. The app was renamed **Recreatium** (bundle id `app.ovilaro.recreatium`) on 2026-12-15
+(committed 2026-12-16), replacing JustLude; nothing had shipped before the beta.
+**IOS8 is split**: IOS8a closed M1 (shipped to TestFlight); IOS8b (danger zone, sync settings
+polish, accessibility) comes after IOS10. The Android app and the sync service have not started
+(`AND0` can start in parallel with M2).
 [`docs/STATUS.md`](docs/STATUS.md) is the authority for the current phase and next action; keep
 this summary in step with it. Do not assume a file exists because a plan names it.
 

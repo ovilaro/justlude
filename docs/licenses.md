@@ -29,6 +29,12 @@ Licence texts that ship: `ios/Mosaic/Resources/Acknowledgements/GRDB-LICENSE.txt
 | Homebrew | 7.0.20 | BSD-2-Clause | package manager |
 | Python 3 | 3.9+ | PSF-2.0 | `shared/scripts/verify_contract.py` |
 
+## Distribution — TestFlight and App Store Connect (not shipped with the app)
+
+| Component | Version | Licence | Where |
+|---|---|---|---|
+| TestFlight and App Store Connect | — | Apple Developer Program License Agreement | beta distribution, App Privacy answers and store metadata; no component ships in the app |
+
 ## CI and deployment — GitHub Actions / GitHub Pages (not shipped with the app)
 
 CI runs the contract verifier on `ubuntu-latest`; the pages are static HTML served by GitHub

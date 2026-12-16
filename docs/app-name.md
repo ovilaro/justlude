@@ -139,11 +139,13 @@ For the earlier shortlist, bundle id and domain availability were not checked.
    artwork has no text, so only the filenames and prose changed.
 5. App Store Connect: the record was created on 16 December — display name Recreatium, bundle
    ID `app.ovilaro.recreatium`, SKU `ovilaro-recreatium-ios`, subtitle "Games & books
-   collection"; build 0.1.0 (1) is uploaded and in Beta App Review.
+   collection"; build 0.1.0 (1) shipped on public TestFlight on 16 December (approved by
+   Beta App Review; expires around 2027-03-16).
 6. This dated entry completes the decision record.
 
 ## Follow-up
 
-No naming question remains. The visual device pass for the renamed build is done and the App
-Store Connect record exists; 0.1.0 (1) is in Beta App Review. The remaining work is the review
-outcome and recording the shipped cut; see [`m1-testflight-cut.md`](m1-testflight-cut.md).
+No naming question remains. M1 shipped on 16 December as a public TestFlight beta: 0.1.0 (1)
+was approved by Beta App Review and the public link is
+<https://testflight.apple.com/join/fTuqdZyM> (expires around 2027-03-16). The next task is M2;
+see [`m1-testflight-cut.md`](m1-testflight-cut.md) and [`STATUS.md`](STATUS.md).

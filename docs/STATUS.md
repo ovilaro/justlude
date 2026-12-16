@@ -13,6 +13,10 @@ Last updated: **2026-12-16**
 
 ## Where the project is
 
+**M1 shipped (2026-12-16): public TestFlight beta — Recreatium `0.1.0 (1)`.** Beta App Review
+approved; the public link is live: <https://testflight.apple.com/join/fTuqdZyM> (external groups AD
+and FR). The build expires around **2027-03-16**. The client state it was cut from:
+
 **IOS8a is done: Settings, About, export and import.** The Settings tab is a real
 `Features/Settings/*`: Appearance (White / Black / System), an About screen with the version,
 "Powered by IGDB", Open Library, the AGPL licence, the shipped GRDB and Inter acknowledgement
@@ -70,26 +74,20 @@ evolution is in [`icon-history.md`](icon-history.md).
 
 ## Next action
 
-**Finish the M1 TestFlight cut.** Rounds 4–5, the review findings, the repo/site fixes and the
-owner's visual pass on the round-5 build are done (pass, 16 December). The store is set up and
-the cut is dated **2026-12-16**: `app.ovilaro.recreatium` is registered, the App Store Connect
-record exists, the App Privacy answers are published ("Data Not Collected"), the beta test
-information is in, **0.1.0 (1)** was archived and uploaded and **installed from TestFlight** on
-the owner's phone (the end-to-end proof of distribution signing) — the build expires around
-**2027-03-16**. External testing is set up (groups AD and FR) and the build is **in Beta App
-Review** (submitted 16 December, **Waiting for Review**). What remains is the review
-outcome, then recording M1 as shipped with the expiry date, followed by the post-cut polish
-(README hero paragraph, IGDB-secret note). Pages is enabled and the hosted privacy URL resolves; Contract and Pages are
-green on `1157061`. The private store facts live in the gitignored machine note.
-**AND1** waits for AND0; **SER1** needs Node 22 and pnpm on the dev host.
+**M1 is shipped.** The TestFlight cut is closed — see *Where the project is*. The post-cut polish
+is done too: the README status-first hero and "why" paragraph, and the IGDB-secret decision noted
+in `docs/publishing.md`. The next task is **M2 — live sync**: **SER1** (sync-service scaffold,
+Postgres and health endpoints on the dev host) through SER3, then **IOS10**; **AND0** (Android:
+Gradle, modules, theme, CI) can run in parallel. **SER1** needs Node 22 + pnpm on a laptop (not on
+the Mac) and the Docker dev host; AND1 waits for AND0.
 
 ## Tracks
 
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — Beta App Review (submitted, waiting for review), then record the shipped cut (rounds 1–5, the visual pass, the icon/ribbon design pass, review findings, repo/site fixes, record, upload and internal TestFlight done; build 0.1.0 (1), expires ~2027-03-16) | — |
-| Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
+| iOS | `docs/ios-plan.md` §11 | **M2 — IOS10** (sync client, after SER1–SER3); IOS8b and IOS9 follow in M3 (App Store) | SER1–SER3 |
+| Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI (can run in parallel with M2) | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 
 ## Sequencing rules

@@ -1,5 +1,21 @@
 # Recreatium
 
+**Status:** **M1 is shipped** — a public TestFlight beta, **0.1.0 (1)**, cut on 16 December 2026
+(expires around 16 March 2027): [**join the TestFlight beta**](https://testflight.apple.com/join/fTuqdZyM).
+The shared contract (**IOS0a**), the iOS scaffold (**IOS0b**), the iOS models and payload
+(**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell (**IOS4**), the
+collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and Settings/About/export-import
+(**IOS8a**) are done. The package's **119 tests** pass, the contract verifier is green, and the
+device suite is green after round 5 — **68 unit tests and 10 UI tests, 0 failures** on the paired
+iPhone (16 December); the owner's visual pass on the round-5 build passed. **IOS8 is split**:
+IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
+accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
+application code yet — **M2** (live sync: `SER1` then `IOS10`) is next, with `AND0` able to run in
+parallel. The app was named **Mosaic** until 2026-12-14 and **JustLude** until the 2026-12-15
+decision; it is now **Recreatium**, a blend of *recreation* and *compendium* that reads as a
+personal leisure collection, with bundle id `app.ovilaro.recreatium`. Nothing had shipped before,
+so the identifiers changed with the name. The Flutter reference app keeps the name Mosaic.
+
 A local-first catalog for your games and books. Native **iOS** and **Android** clients, an
 optional **end-to-end encrypted** sync service, and no account required.
 
@@ -7,22 +23,11 @@ Search IGDB and Open Library, add a game or book to *Not Started*, *In Progress*
 browse a masonry shelf of cover art, and keep everything on your device. Sync is opt-in: your
 collection is encrypted on the device before it is uploaded, and the server cannot read it.
 
-**Status:** the shared contract (**IOS0a**), the iOS scaffold (**IOS0b**), the iOS models and
-payload (**IOS1**), the local store (**IOS2**), the network layer (**IOS3**), the app shell
-(**IOS4**), the collection shelf (**IOS5**), search (**IOS6**), detail (**IOS7**) and
-Settings/About/export-import (**IOS8a**) are done. The app builds (the Icon Composer bundle and
-category-glyph commits included), the package's **119 tests** pass, the contract verifier is
-green, and the device suite is green after round 5 — **68 unit tests and 10 UI tests, 0 failures**
-on the paired iPhone (16 December) and the owner's visual pass on the round-5 build passed.
-**0.1.0 (1)** was uploaded to App Store Connect on 16 December and installed from TestFlight
-internally (expires around 16 March 2027); the external groups are set up and the build is in
-Beta App Review (waiting for review). **IOS8 is split**:
-IOS8a (Settings, About, export/import) closes M1; IOS8b (danger zone, sync settings polish,
-accessibility) comes after IOS10 in M3. The M1 slice is **IOS0a–IOS8a**; no Android or server
-application code. The project was named **Mosaic** until 2026-12-14 and **JustLude** until the
-2026-12-15 decision; it is now **Recreatium**, a blend of *recreation* and *compendium* that reads
-as a personal leisure collection, with bundle id `app.ovilaro.recreatium`. Nothing had shipped,
-so the identifiers changed with the name. The Flutter reference app keeps the name Mosaic.
+**Why this exists.** Recreatium is a native SwiftUI rewrite of the Flutter Mosaic — the same
+offline-first collection of games and books, rebuilt for iOS with system controls, Liquid Glass
+on chrome only and a local GRDB store. One `shared/` contract (payload schema, SQL schema,
+deterministic ids and merge fixtures) drives the iOS client, the Android client and the sync
+service, so the clients cannot silently drift apart.
 
 Five feature QA passes on 2026-12-11, 2026-12-12 and 2026-12-16, plus a design QA pass on 2026-12-15 over the
 app icon and category ribbons (four issues, all fixed): round 1 found **eight UI/UX issues** in the
@@ -181,7 +186,7 @@ recreatium/
 | [`docs/data-contract.md`](docs/data-contract.md) | payload envelope, DDL, deterministic ids, merge rules, export format |
 | [`docs/ios-plan.md`](docs/ios-plan.md) | iOS implementation brief: decisions, phases, Liquid Glass UI, test plan |
 | [`docs/icon-history.md`](docs/icon-history.md) | app-icon and ribbon-glyph change history, with commits, QA links and current state |
-| [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md) | the M1 cut: uploaded 0.1.0 (1), Beta App Review status, expiry date and post-cut polish |
+| [`docs/m1-testflight-cut.md`](docs/m1-testflight-cut.md) | the M1 cut: shipped on public TestFlight (0.1.0 (1)), expiry date and post-cut notes |
 | [`docs/android-plan.md`](docs/android-plan.md) | Android implementation brief: modules, Room, Retrofit, M3 Expressive |
 | [`docs/parity.md`](docs/parity.md) | the 27 Flutter defects not to reproduce, mapped to the phases that test them |
 | [`docs/qa/`](docs/qa/) | hands-on QA rounds, one file per platform and pass: options, decision, what shipped |
@@ -244,9 +249,9 @@ working when those trees exist.
 
 | Track | Phases | Milestone |
 |---|---|---|
-| iOS | IOS0a–IOS11 | TestFlight after the M1 QA rounds; App Store after IOS9 |
-| Sync service | SER1–SER9 | two devices converging |
-| Android | AND0–AND9 | offline app, then sync |
+| iOS | IOS0a–IOS11 | **M1 shipped** as TestFlight (**0.1.0 (1)**, 16 December 2026); M3 App Store after IOS9 |
+| Sync service | SER1–SER9 | M2 — two devices converging (next) |
+| Android | AND0–AND9 | offline app (`AND0` can run in parallel), then sync |
 
 ## Licence
 

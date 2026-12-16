@@ -1003,7 +1003,7 @@ rather than one long march:
 
 | Milestone | Content | Why now |
 |---|---|---|
-| **M1 — TestFlight** | IOS0a–IOS7 + IOS8a (Settings, About, export/import). Complete offline collection app that can restore itself from a file. | a complete, shippable offline app months before the service exists |
+| **M1 — TestFlight** *(shipped 2026-12-16, build 0.1.0 (1))* | IOS0a–IOS7 + IOS8a (Settings, About, export/import). Complete offline collection app that can restore itself from a file. | a complete, shippable offline app months before the service exists |
 | **M2 — live sync** | service SER1–SER7, then IOS10 (client). Two paired simulators converge. | the headline technical story |
 | **M3 — App Store** | IOS8b (danger zone, sync settings polish, accessibility), IOS9 QA, store metadata | public release, AGPL publication |
 | **M4 — release polish** | IOS11 packaging, SER8–SER9 observability/DR, Android next | the finished packaging + second platform |

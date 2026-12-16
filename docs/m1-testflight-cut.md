@@ -1,4 +1,4 @@
-# M1 — TestFlight cut: remaining work
+# M1 — TestFlight cut: shipped on public TestFlight (2026-12-16)
 
 The working plan for the M1 cut, written 2026-12-13. Machine-local facts (Apple accounts, team
 IDs, certificates, device inventory) live in the gitignored `.machine/<hostname>.md`, not here —
@@ -11,13 +11,14 @@ failures** (16 December) — which is the device run the Linux reviews could not
 themselves; hosted privacy URL live. Two external reviews (11 and 12 December) found **no
 Critical or High defects**; their three code findings (§1b), the two round-4 QA items (§1c) and
 round 5's three items are resolved — `0c5c02a`, `e59834b` and `6cf0798` — with the compile-only
-test build green. §1 (repo/site fixes) and §2 (the owner's visual pass on the round-5 build) are
-**done**. §3 steps 1–7 are done on 2026-12-16: the app id is registered, the App Store Connect
-record exists, **0.1.0 (1)** was archived and uploaded (expires around 2027-03-16) and installed
-from TestFlight as an internal tester; the App Privacy answers are published ("Data Not
-Collected"). Step 8: the external groups (AD and FR) exist and the build is **in Beta App
-Review** (submitted 2026-12-16, **Waiting for Review**). What remains is the review outcome and
-step 9 (record the cut as shipped).
+test build green. **M1 is shipped** on 2026-12-16: §1 (repo/site fixes) and §2 (the owner's
+visual pass on the round-5 build) are done; the app id is registered and the App Store Connect
+record exists; **0.1.0 (1)** was archived, uploaded (expires around 2027-03-16) and installed from
+TestFlight internally; the App Privacy answers are published ("Data Not Collected"); external
+groups AD and FR exist; Beta App Review approved the build and the public link is live:
+<https://testflight.apple.com/join/fTuqdZyM>. The cut date and expiry are recorded in
+`docs/STATUS.md`. Every §1–§3 step and §4's README hero are done; only the deferred IOS9
+decisions remain as noted in §6.
 
 **Signing:** the paid team is set up on the development machine — membership, certificates and
 `ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
@@ -144,7 +145,7 @@ before uploading.
   checklist had passed on the same build. The round-5 findings themselves are in
   [`qa/ios-2026-12-16-m1-round-5.md`](qa/ios-2026-12-16-m1-round-5.md).
 
-## 3. Store setup and the build — about 45 minutes — **steps 1–7 done, 8 in review, 9 dated (2026-12-16)**
+## 3. Store setup and the build — about 45 minutes — **done (2026-12-16)**
 
 The bundle id is **`app.ovilaro.recreatium`** — formerly `app.ovilaro.mosaic`, then
 `app.ovilaro.justlude` (`d4e9414`, `6cb0e4e`), and renamed a third time on 15 December (committed
@@ -166,9 +167,10 @@ unused and needs no cleanup; account state lives in the machine note.
 7. **Internal first:** add the owner's Apple ID as an internal tester and install from
    TestFlight — the real end-to-end proof of distribution signing. **Done 2026-12-16.**
 8. **External:** add the external group and submit for **Beta App Review** (usually a day or
-   two). **In Beta App Review (submitted 2026-12-16, groups AD and FR); Waiting for Review.**
+   two). **Approved; groups AD and FR; public link live:
+   <https://testflight.apple.com/join/fTuqdZyM>.**
 9. **Date the cut.** Builds expire after 90 days; note the date in `STATUS.md`. **Cut dated
-   2026-12-16 (build 0.1.0 (1), expires around 2027-03-16).**
+   2026-12-16 (build 0.1.0 (1), expires around 2027-03-16) — recorded in `STATUS.md`.**
 
 TestFlight external testing does **not** require App Store screenshots; those belong to the App
 Store submission.
@@ -188,17 +190,18 @@ Store submission.
 1. **Screenshots — done.** Thirteen device captures are committed under `docs/screenshots/`
    (520 px wide, JPEG, 2.2 MB total) and all of them render in the README, dark theme last; the
    originals stay in the gitignored `.machine/`.
-2. **README hero:** the status line already tells the truth and the gallery is in; add one
-   paragraph on *why* (native rewrite of the Flutter Mosaic; contract-first so both clients cannot
-   drift).
+2. **README hero — done.** Status line first (with the public TestFlight link), the "Why this
+   exists" paragraph (native rewrite of the Flutter Mosaic; contract-first so both clients cannot
+   drift), the gallery in place; the IGDB-secret decision is recorded in `docs/publishing.md`.
 
 ## 5. Definition of done for M1
 
 - [x] The paid team is selected in Xcode and `Local.xcconfig` (gitignored) holds its team ID.
 - [x] `app.ovilaro.recreatium` is registered under the paid team and the ASC record exists.
-- [ ] A build installs from TestFlight on a device that is not the owner's.
-- [ ] `STATUS.md` says M1 shipped, with the build number and the expiry date.
-- [ ] README status line, layout and build steps match the repository; CI badge green.
+- [x] A build installs from TestFlight on a device that is not the owner's — installed on an
+      external tester's device through the public link (16 December).
+- [x] `STATUS.md` says M1 shipped, with the build number and the expiry date.
+- [x] README status line, layout and build steps match the repository; CI badge green.
 - [x] Contract verifier and fast lane green; licences current; no team ID or private host in any
       tracked file.
 - [x] The three code findings from the 11 December review (§1b) are fixed and their tests are
