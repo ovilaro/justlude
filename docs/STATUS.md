@@ -70,13 +70,16 @@ evolution is in [`icon-history.md`](icon-history.md).
 
 ## Next action
 
-**Finish the M1 TestFlight cut.** Rounds 4–5, the review findings and the repo/site fixes are done.
-What remains is the visual pass on the round-5 build (status change stays on the detail,
-disk-cached covers, new shared text), then the external TestFlight prerequisites — test
-information, the privacy-policy URL (<https://ovilaro.github.io/recreatium/privacy/>), App Privacy
-answers — and the first external build through Beta App Review. Pages is enabled and the hosted
-privacy URL resolves. The owner's visual pass and the store steps remain; their private facts
-live in the gitignored machine note.
+**Finish the M1 TestFlight cut.** Rounds 4–5, the review findings, the repo/site fixes and the
+owner's visual pass on the round-5 build are done (pass, 16 December — status change stays on the
+detail, disk-cached covers, new shared text, plus the privacy link, themes, airplane mode, export
+name and failure screen re-checked). What remains is the store: register `app.ovilaro.recreatium`,
+create the App Store Connect record, archive 0.1.0 (build 1) and upload, Test Information (beta
+description, feedback address, the privacy-policy URL
+<https://ovilaro.github.io/recreatium/privacy/>), App Privacy answers, the internal tester, then
+the external group through Beta App Review. Pages is enabled and the hosted privacy URL resolves;
+the Contract and Pages workflows are green on `1157061`. The private store facts live in the
+gitignored machine note.
 **AND1** waits for AND0; **SER1** needs Node 22 and pnpm on the dev host.
 
 ## Tracks
@@ -84,7 +87,7 @@ live in the gitignored machine note.
 | Track | Plan | Next task | Blocked by |
 |---|---|---|---|
 | Contract | `docs/data-contract.md` | — **export vectors done** (§8.2 fixtures + verifier); the replace rules are implemented by IOS8a, AND2 will execute the same vectors | — |
-| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — visual pass on the round-5 build, then store steps (rounds 1–5, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
+| iOS | `docs/ios-plan.md` §11 | **Finish the M1 TestFlight cut** — App Store Connect record, archive/upload and TestFlight (rounds 1–5, the visual pass, the icon/ribbon design pass, review findings and repo/site fixes closed) | — |
 | Android | `docs/android-plan.md` §12 | **AND0** — Gradle, modules, theme, CI | nothing (AND1 needs IOS0a, done) |
 | Sync service | `docs/server-plan.md` §7 | **SER1** — scaffold, Postgres, health endpoints on the dev host | Node 22 + pnpm on a laptop; dev host with Docker |
 

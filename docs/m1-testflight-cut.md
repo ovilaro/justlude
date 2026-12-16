@@ -11,8 +11,8 @@ failures** (16 December) — which is the device run the Linux reviews could not
 themselves; hosted privacy URL live. Two external reviews (11 and 12 December) found **no
 Critical or High defects**; their three code findings (§1b), the two round-4 QA items (§1c) and
 round 5's three items are resolved — `0c5c02a`, `e59834b` and `6cf0798` — with the compile-only
-test build green. §1 (repo/site fixes) is **done**; the owner's visual pass on the round-5 build
-(§2) and the store steps (§3) remain.
+test build green. §1 (repo/site fixes) and §2 (the owner's visual pass on the round-5 build) are
+**done**; the store steps (§3) remain.
 
 **Signing:** the paid team is set up on the development machine — membership, certificates and
 `ios/Local.xcconfig` all in place (`xcodegen generate` run, the build resolves the new bundle id
@@ -109,7 +109,7 @@ Item 2 was later reverted in round 5 #1 (the detail now stays open; see the roun
 
 Deciding `wontfix` on either item means skipping its fix but still closing the QA row.
 
-## 2. Owner visual pass on the fixed build — 30–45 min
+## 2. Owner visual pass on the fixed build — 30–45 min — **pass (2026-12-16)**
 
 Install on a connected iPhone with the paid team — a one-year profile rather than a
 short-lived development one — which keeps the slow simulator out of it. Do it **before**
@@ -134,6 +134,10 @@ before uploading.
   -mosaicDatabasePath /dev/null/mosaic.sqlite`) — and the export dialog's default name reads
   "Recreatium Collection". Both checked on the device on 16 December (round-5 QA §4).
 - Result: if something is found, open a dated `docs/qa/` round; if not, say "pass" in `STATUS.md`.
+  **Result: pass** on the round-5 build — the owner confirmed the covers from disk, the shared
+  text for books and games, and the detail staying open on a status change; the rest of the
+  checklist had passed on the same build. The round-5 findings themselves are in
+  [`qa/ios-2026-12-16-m1-round-5.md`](qa/ios-2026-12-16-m1-round-5.md).
 
 ## 3. Store setup and the build — about 45 minutes
 
