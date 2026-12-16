@@ -48,10 +48,10 @@ always-visible bar and a status change that pops the detail (fixed in `a56caa8`,
 60+10 green; ADR 0023 reversed) — and the Pages deploy failed until Pages was enabled in the
 repository settings (fixed as a repository setting, with no code change).
 
-Round 4, reviewing the round-3 build, raised **two items, both fixed**: book covers now prefer Open
-Library cover IDs (the first search edition's `cover_i`, any other search edition's `cover_i`,
-then `book.edition.covers`) over the ~2 s OLID redirect, and a status change pops the detail and
-selects the new status tab. They are logged in
+Round 4, reviewing the round-3 build, raised **two items, both fixed in `e59834b`**: book covers
+now prefer Open Library cover IDs (the first search edition's `cover_i`, any other search
+edition's `cover_i`, then `book.edition.covers`) over the ~2 s OLID redirect, and a status change
+pops the detail and selects the new status tab. They are logged in
 [`qa/ios-2026-12-12-m1-round-4.md`](qa/ios-2026-12-12-m1-round-4.md). The three code findings from
 the 11 December external review (F-1 retry, F-2 failure mirror, F-3 picker copy) and the share-text
 revamp are fixed in `0c5c02a`; the MosaicCore fast lane is green with **117 tests** and

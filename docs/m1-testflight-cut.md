@@ -9,8 +9,8 @@ contract verifier green (1,303 checks), `build-for-testing` (no signing) green a
 review/round-4 fixes; device suite last green on the Recreatium build before those fixes (60 unit
 + 10 UI, 16 December) and awaiting the owner's post-fix device run; hosted privacy URL live. Two
 external reviews (11 and 12 December) found **no Critical or High defects**; their three code
-findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and the round-4 fix
-commit — with the fast lane and the compile-only test build green. Both reviews ran on Linux and
+findings (§1b) and the two round-4 QA items (§1c) are **fixed** — `0c5c02a` and `e59834b` — with
+the fast lane (117 tests) and the compile-only test build green. Both reviews ran on Linux and
 executed no tests — the device run (§1b step 4, §2) is what makes their "tested" claims real. §1
 (repo fixes) and the device/store steps still remain.
 
@@ -81,7 +81,7 @@ a flaky connection.
    after the fixes, and record the results — this is also the run the review asked for. §1's
    verification and this one collapse into the same run.
 
-## 1c. Round-4 QA items — decide, then fix (~1–2 h) — **done (both fixed)**
+## 1c. Round-4 QA items — decide, then fix (~1–2 h) — **fixed (`e59834b`)**
 
 Both items were accepted and fixed like §1b; they join the same test run and the §2 device pass.
 
